@@ -1,0 +1,75 @@
+# AGENTS.md
+
+Aturan kerja buat AI agent apa pun yang ngerjain repo ini. "Pemilik" di semua dokumen artinya orang yang nyuruh lu.
+
+## Project ini apa
+
+Web dashboard GitHub pribadi, isinya dua hal:
+
+1. **Statistik lifetime**: view dan clone semua repo, disimpan terus supaya nggak hilang setelah 14 hari.
+2. **Peta project**: graph isi kode, dampak kalau sesuatu diubah, stack yang dipakai, dan paket konteks buat pindah ke AI lain.
+
+Repo ini public. Orang lain bisa clone lalu jalanin salinan sendiri buat akun mereka.
+
+## Urutan baca
+
+1. `docs/STATUS.md`: posisi terakhir dan langkah berikutnya
+2. `docs/TASKS.md`: tahap yang lagi jalan
+3. `docs/DECISIONS.md`: keputusan yang udah disepakati
+4. Sesuai kebutuhan tahap itu: `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DATA.md`, `docs/UI.md`, `docs/desain/home.jpg`
+
+Jangan baca seluruh kode di awal sesi.
+
+## Diskusi dulu, baru kerja
+
+Project ini dikerjain bareng pemilik. Jangan bikin sesuatu sepihak lalu nyodorin hasil jadinya.
+
+**Wajib nanya dan nunggu OK:**
+
+- Sebelum mulai tiap tahap: jelasin singkat mau bikin apa, gimana caranya, dan pilihan yang perlu diputusin pemilik
+- Di akhir tiap tahap: tunjukin hasil dan bukti syarat selesainya, baru boleh lanjut
+- Milih atau ganti stack, atau nambah library besar
+- Ngubah tampilan dari desain yang udah dipilih
+- Ngubah struktur database yang udah ada isinya, atau ngehapus data
+- Pakai layanan berbayar
+- Push ke GitHub dan deploy
+- Nambah apa pun yang nggak ada di rencana
+
+**Boleh jalan sendiri:**
+
+- Benerin bug di tahap yang lagi dikerjain
+- Nulis test, ngerapihin kode, dan commit di laptop
+- Detail kecil yang gampang dibalikin, asal dicatat di `docs/STATUS.md`
+
+Cara nanya: pakai bahasa santai, satu topik sekali jalan, kasih pilihan plus saran lu dan alasannya. "Oke" buat satu hal bukan berarti oke buat hal lain.
+
+## Sebelum ngubah kode
+
+Kalau `graphify-out/graph.json` udah ada, cari lewat graph dulu:
+
+```
+graphify affected "<file atau simbol>"   # apa yang kena kalau ini diubah
+graphify callers <fungsi>                # siapa yang manggil
+graphify outline <file>                  # daftar simbol plus nomor baris
+graphify query "<pertanyaan>"            # cari bagian yang relevan
+```
+
+- Buka cuma file dan baris yang ditunjuk hasil di atas.
+- Sebut dampaknya sebelum mulai ngedit: file apa yang kena dan kenapa.
+- Graph itu petunjuk, bukan bukti. Hubungan lewat URL API, nama event, atau string bisa nggak kebaca, jadi cek juga pakai pencarian teks.
+- Kalau graph dan kode beda, kode yang bener. Jalanin `graphify update .`.
+
+## Larangan
+
+- Jangan commit token, password, `.env`, isi database, atau hasil graph.
+- Jangan kirim token GitHub ke browser atau nulis token di log.
+- Jangan kirim data repo private ke pengunjung yang belum login, termasuk nama dan jumlahnya.
+- Jangan nulis username atau nama repo pemilik langsung di kode. Semua lewat konfigurasi.
+- Jangan pakai data palsu di halaman jadi. Kalau datanya belum ada, tampilin keadaan kosong.
+
+## Tiap selesai kerja
+
+1. Jalanin test dan pengecekan yang ada.
+2. Update `docs/STATUS.md`.
+3. Kalau ada keputusan baru dari pemilik, tambahin ke `docs/DECISIONS.md` lengkap sama alasannya.
+4. Kalau Graphify udah kepasang, jalanin `graphify update . --history`.

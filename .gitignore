@@ -1,0 +1,57 @@
+# Rahasia: jangan pernah masuk git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Database lokal dan hasil export statistik
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+/data/
+/exports/
+
+# Hasil Graphify, bisa berisi struktur repo private
+graphify-out/
+.worktrees/
+
+# JavaScript dan TypeScript
+node_modules/
+.next/
+.nuxt/
+.svelte-kit/
+dist/
+build/
+out/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Hosting
+.vercel/
+.netlify/
+.wrangler/
+
+# Log dan file sementara
+*.log
+tmp/
+.cache/
+
+# Editor dan sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
