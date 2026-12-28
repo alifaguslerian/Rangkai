@@ -23,7 +23,8 @@ Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 - [x] Perintah tarik data manual. **Jalanin dari laptop langsung ke Neon secepatnya**, jangan nunggu web atau deploy.
 - [x] Cek visibilitas tiap penarikan. Uji status private, belum diketahui, dan verifikasi public yang melewati 48 jam.
 - [x] Export dan import statistik, termasuk perintah backup manual ke folder laptop di luar repo.
-- [ ] Jadwal harian di hosting. Deploy setelah pemilik OK, pakai Neon yang sama tanpa pindah data.
+- [x] Siapkan konfigurasi cron harian, endpoint terproteksi, dan logika cek keterlambatan di server. Uji lokal.
+- [ ] Setelah pemilik OK deploy, aktifkan jadwal di hosting dengan Neon yang sama dan buktikan minimal satu eksekusi otomatis.
 - [x] Test buat aturan simpan di `DATA.md`.
 
 **Selesai kalau:**
@@ -36,6 +37,7 @@ Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 ## Tahap 3: Home
 
 - [ ] Login.
+- [ ] Setelah login pemilik, sambungkan cek umur data, penarikan ulang setelah 24 jam, dan peringatan setelah 3 hari.
 - [ ] Profil, total, rentang waktu, batang harian, kompas, catatan tempel, project.
 - [ ] Versi pengunjung dan versi pemilik, tombol "Tarik sekarang" khusus pemilik. Uji batas 48 jam termasuk saat collector mati.
 - [ ] Tempat graph disiapin, tapi graph-nya dipasang di tahap 5.

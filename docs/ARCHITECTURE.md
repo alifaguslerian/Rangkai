@@ -44,7 +44,7 @@ Rakitin/
 │  ├─ DECISIONS.md
 │  ├─ STATUS.md
 │  └─ desain/home.jpg
-├─ web/                 # halaman dan API
+├─ app/                 # halaman dan API Next.js App Router
 ├─ collector/
 ├─ graph-sync/
 ├─ database/            # struktur tabel
@@ -94,6 +94,14 @@ Snapshot dikompres gzip per commit. Pecah kiriman besar jadi bagian maksimal sek
 Pakai font lokal sesuai UI.md. Hindari ORM dan UI kit tambahan. Next.js, Sigma.js, dan Graphology berlisensi MIT, Graphify Apache-2.0. Periksa lisensi dan sertakan pemberitahuan yang diwajibkan saat menambah dependensi atau font.
 
 Acuan paket gratis saat pemilihan stack, cek lagi sebelum deploy. [Neon Free](https://neon.com/pricing) menyediakan 1 GB per project dan 100 CU-hours per bulan per project. [Vercel Cron](https://vercel.com/docs/cron-jobs/usage-and-pricing) mengizinkan sekali sehari di Hobby. [Batas bawaan request](https://vercel.com/docs/functions/limitations) 4,5 MB. Kapasitas gratis terbatas.
+
+## Jadwal penarikan
+
+- Vercel pakai root repo. `vercel.json` menjadwalkan GET `/api/cron/collect` setiap hari pada `0 1 * * *` UTC. Target 08.00 WIB, jendela Hobby 08.00–08.59 WIB. Durasi maksimal fungsi 300 detik.
+- Untuk production, isi DATABASE_URL, GITHUB_TOKEN dan CRON_SECRET di konfigurasi server. Gunakan secret acak tersendiri minimal 16 karakter. Jangan pakai awalan NEXT_PUBLIC_. Jalankan collector manual sekali untuk menyiapkan tabel sebelum mengaktifkan jadwal.
+- Endpoint memeriksa Authorization Bearer sesuai [panduan Vercel](https://vercel.com/docs/cron-jobs/manage-cron-jobs). Respons kosong tanpa cache. Sukses 204, akses ditolak 401, penarikan lain berjalan 409, gagal sebagian 502, konfigurasi atau layanan gagal 503.
+- Penarikan memakai dua koneksi. Satu memegang kunci transaksi PostgreSQL selama proses, satu lagi menyimpan hasil per metrik. Kunci yang putus menghentikan penulis.
+- Di Tahap 3, hanya setelah sesi pemilik terverifikasi, panggil `runCollection('owner-open')` dari server. `readCollectionState` memakai waktu sukses terakhir paling lama di antara semua pasangan repo public dan jenis traffic. Pasangan tanpa sukses dianggap perlu ditarik. Jangan berikan secret cron ke browser.
 
 ## Keandalan
 
