@@ -3,25 +3,25 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-28
-**Tahap sekarang:** Tahap 1 selesai. Tahap 2 menunggu OK pemilik.
+**Tahap sekarang:** Tahap 2A disetujui, menunggu kredensial untuk penarikan pertama.
 
 ## Udah jadi
 
-Nama Rakitin, satu pemilik per instalasi dan stack A disetujui. Tabel di ARCHITECTURE.md dan keputusan D-021, D-029 sampai D-041 sudah dicatat. Belum ada kode fitur atau penarikan data.
+Stack A dan satu pemilik per instalasi disetujui. Collector TypeScript, skema empat tabel PostgreSQL dan perintah manual tersedia. GitHub Free, hanya repo public milik sendiri tanpa fork (D-042). `npm run check` dan 5 tes simulasi lulus. Belum ada data asli. Skema belum diuji di PostgreSQL.
 
 ## Langkah berikutnya
 
-Setelah OK Tahap 2, prioritaskan collector manual dari laptop langsung ke Neon. Jangan tunggu web atau deploy. Lanjutkan backup manual di luar repo, uji pemulihan terpisah, lalu minta OK deploy untuk cron dengan database yang sama.
+Setelah pemilik mengisi DATABASE_URL (Neon khusus Rakitin) dan GITHUB_TOKEN di .env lokal, jalankan `npm run collect` dari root. Cek hasil di Neon dan laporkan sebelum lanjut ke 2B. Jangan cetak rahasia. Belum ada izin deploy atau push.
 
 ## Perlu ditanyain ke pemilik
 
-- Ada repo private yang mau dilacak, dan akunnya udah GitHub Pro? (tahap 2)
+- D-022 masih terbuka untuk repo kolaborasi. Belum ikut penarikan 2A.
 - Lisensi (tahap 7)
 - Usulan dan detail di `DECISIONS.md` yang belum dikonfirmasi, sesuai tahapnya
 
 ## Keputusan kecil yang diambil agent
 
-Kosong.
+Node 22.18+ dengan dukungan TypeScript bawaan, tanpa transpiler tambahan. Skema dibuat saat perintah pertama dijalankan. Setelah daftar public lengkap berhasil diterima, repo public lama yang hilang dari daftar ditandai arsip dan visibilitasnya jadi unknown. Riwayatnya tetap disimpan.
 
 ## Ditemukan, belum dikerjain
 

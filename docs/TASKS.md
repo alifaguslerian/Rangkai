@@ -18,7 +18,7 @@ Kerjain berurutan, satu tahap sekali jalan.
 
 Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 
-- [ ] Kerangka project, `.gitignore`, `.env.example`.
+- [x] Kerangka project, `.gitignore`, `.env.example`.
 - [ ] Tabel repo, traffic harian, penarikan.
 - [ ] Perintah tarik data manual. **Jalanin dari laptop langsung ke Neon secepatnya**, jangan nunggu web atau deploy.
 - [ ] Cek visibilitas tiap penarikan. Uji status private, belum diketahui, dan verifikasi public yang melewati 48 jam.
