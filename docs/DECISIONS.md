@@ -70,6 +70,7 @@ Catatan di atas tetap sebagai riwayat. D-021 sudah disetujui. D-023 dikonfirmasi
 | D-040 | Paket berisi peta ringkas dan cara menjalankan `graphify affected`. Tes file X memberi AI akses folder project | Dampak spesifik bisa dicek tanpa memuat seluruh graph dalam paket |
 | D-041 | Bahas cara menjaga posisi node di Tahap 6 | Tekniknya diputuskan saat mengerjakan riwayat |
 | D-042 | 28 Desember 2026, Tahap 2A hanya menarik traffic repo public milik sendiri, tanpa fork. Tunda repo private | Pemilik masih memakai GitHub Free dan ingin menyelamatkan data yang tersedia dulu |
+| D-043 | 28 Desember 2026, pemilik menyetujui pembersihan satu kali atas 30 baris nol keliru setelah verifikasi ulang | Tanggal di luar rentang GitHub harus tetap tanpa data. Jangan hapus nol yang sah |
 
 ## Format keputusan baru
 
