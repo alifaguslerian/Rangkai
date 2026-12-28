@@ -7,10 +7,10 @@ Kerjain berurutan, satu tahap sekali jalan.
 
 ## Tahap 1: Pilih tech stack
 
-- [ ] Baca semua dokumen di `docs/` dan lihat `docs/desain/home.jpg`.
-- [ ] Usulin stack sesuai syarat di `ARCHITECTURE.md`, plus satu alternatif dan bedanya.
-- [ ] Sebutin hal yang masih ambigu atau bertentangan di dokumen.
-- [ ] Setelah disetujui, isi tabel di `ARCHITECTURE.md` dan catat di `DECISIONS.md`.
+- [x] Baca semua dokumen di `docs/` dan lihat `docs/desain/home.jpg`.
+- [x] Usulin stack sesuai syarat di `ARCHITECTURE.md`, plus satu alternatif dan bedanya.
+- [x] Sebutin hal yang masih ambigu atau bertentangan di dokumen.
+- [x] Setelah disetujui, isi tabel di `ARCHITECTURE.md` dan catat di `DECISIONS.md`.
 
 **Selesai kalau:** tiap syarat dijawab dan pemilik setuju. Belum ada kode fitur.
 
@@ -20,9 +20,10 @@ Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 
 - [ ] Kerangka project, `.gitignore`, `.env.example`.
 - [ ] Tabel repo, traffic harian, penarikan.
-- [ ] Perintah tarik data manual. **Jalanin sekali di lokal secepatnya**, jangan nunggu deploy.
-- [ ] Export dan import data statistik.
-- [ ] Jadwal harian di hosting. Deploy setelah pemilik OK, lalu pindahin data lokal lewat export dan import.
+- [ ] Perintah tarik data manual. **Jalanin dari laptop langsung ke Neon secepatnya**, jangan nunggu web atau deploy.
+- [ ] Cek visibilitas tiap penarikan. Uji status private, belum diketahui, dan verifikasi public yang melewati 48 jam.
+- [ ] Export dan import statistik, termasuk perintah backup manual ke folder laptop di luar repo.
+- [ ] Jadwal harian di hosting. Deploy setelah pemilik OK, pakai Neon yang sama tanpa pindah data.
 - [ ] Test buat aturan simpan di `DATA.md`.
 
 **Selesai kalau:**
@@ -36,7 +37,7 @@ Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 
 - [ ] Login.
 - [ ] Profil, total, rentang waktu, batang harian, kompas, catatan tempel, project.
-- [ ] Versi pengunjung dan versi pemilik.
+- [ ] Versi pengunjung dan versi pemilik, tombol "Tarik sekarang" khusus pemilik. Uji batas 48 jam termasuk saat collector mati.
 - [ ] Tempat graph disiapin, tapi graph-nya dipasang di tahap 5.
 
 **Selesai kalau:**
@@ -59,9 +60,10 @@ Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 Kerjain per bagian, tiap bagian ditunjukin ke pemilik:
 
 - [ ] **5a. graph-sync** dan endpoint penerima, plus perintah buat hubungin project.
+- [ ] **5a.** Ukur ulang ukuran snapshot terkompresi per commit di project pemilik. Uji backup statistik otomatis mingguan ke luar repo tanpa bergantung pada aktivitas Git.
 - [ ] **5b. Halaman Graph.** Contoh tampilan disetujui dulu. Tampilan semua node, tampilan per bagian, klik node, pencarian, tombol config dan library.
 - [ ] **5c. "Kalau ini diubah?"** dan tombol salin.
-- [ ] **5d. Graph gabungan** dipasang di Home.
+- [ ] **5d. Graph gabungan** dipasang di Home. Uji lima besar lifetime tanpa pengganti dan info graph yang belum ada khusus pemilik.
 
 **Selesai kalau:**
 - Commit dan `git pull` sama-sama bikin graph ke-update, dites di Windows.
@@ -75,12 +77,12 @@ Kerjain per bagian, tiap bagian ditunjukin ke pemilik:
 
 - [ ] Paket konteks, target maksimal 4.000 token.
 - [ ] Perintah buat nambahin `DECISIONS.md`, `STATUS.md`, dan aturan agent ke project lain, tanpa nimpa file yang udah ada.
-- [ ] Rekonstruksi riwayat project lama dan slider riwayat.
+- [ ] Bahas cara menjaga posisi node dengan pemilik sebelum implementasi riwayat. Rekonstruksi riwayat project lama dan slider riwayat.
 - [ ] Ukur token.
 
 **Cara ukur token:** pilih 3 tugas kecil di satu project. Kerjain masing-masing dua kali di sesi baru, model yang sama: sekali tanpa graph, sekali dengan graph dan aturan `AGENTS.md`. Catat token, file yang dibaca, dan hasilnya bener atau nggak. Jangan pakai angka dari `graphify benchmark`, karena pembandingnya "baca seluruh isi project".
 
-**Selesai kalau:** hasil ukur ada di `STATUS.md`, dan AI lain yang cuma dikasih paket konteks bisa jawab tiga pertanyaan di `PRD.md` bagian "Ukuran berhasil".
+**Selesai kalau:** hasil ukur ada di `STATUS.md`. AI lain bisa menjelaskan project dan progres dari paket saja, lalu menjawab dampak file X dengan akses folder project dan petunjuk `graphify affected` dari paket.
 
 ## Tahap 7: Siap dipakai orang lain
 

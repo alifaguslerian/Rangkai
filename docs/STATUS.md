@@ -3,19 +3,18 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-28
-**Tahap sekarang:** Tahap 1, belum mulai
+**Tahap sekarang:** Tahap 1 selesai. Tahap 2 menunggu OK pemilik.
 
 ## Udah jadi
 
-Rancangan hasil diskusi sama pemilik, ada di `docs/`. Belum ada kode.
+Nama Rakitin, satu pemilik per instalasi dan stack A disetujui. Tabel di ARCHITECTURE.md dan keputusan D-021, D-029 sampai D-041 sudah dicatat. Belum ada kode fitur atau penarikan data.
 
 ## Langkah berikutnya
 
-Tahap 1: usulin stack ke pemilik, diskusiin, lalu isi tabel di `ARCHITECTURE.md` setelah disetujui.
+Setelah OK Tahap 2, prioritaskan collector manual dari laptop langsung ke Neon. Jangan tunggu web atau deploy. Lanjutkan backup manual di luar repo, uji pemulihan terpisah, lalu minta OK deploy untuk cron dengan database yang sama.
 
 ## Perlu ditanyain ke pemilik
 
-- Nama project (tahap 1)
 - Ada repo private yang mau dilacak, dan akunnya udah GitHub Pro? (tahap 2)
 - Lisensi (tahap 7)
 - Usulan dan detail di `DECISIONS.md` yang belum dikonfirmasi, sesuai tahapnya
@@ -26,7 +25,7 @@ Kosong.
 
 ## Ditemukan, belum dikerjain
 
-Kosong.
+Graphify lokal 0.9.133 menolak opsi `--history`. Pembaruan biasa berhasil tanpa menyimpan riwayat. Target graph-sync 0.9.136 sesuai DATA.md. Belum ada perubahan instalasi. Ukur snapshot di Tahap 5 dan bahas posisi node di Tahap 6.
 
 ## Hasil ukur token
 

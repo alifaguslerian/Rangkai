@@ -25,6 +25,16 @@ Batasan dari GitHub:
 6. Fork nggak ikut secara default.
 7. Simpan juga angka unique 14 hari dari API beserta waktu ambilnya.
 
+### Visibilitas
+
+Cek visibilitas tiap repo setiap penarikan. Catat waktu terakhir **berhasil** memverifikasi status secara terpisah dari keberhasilan menarik traffic. Kegagalan cek nggak memperbarui waktu itu.
+
+Pengunjung cuma boleh menerima data repo yang terakhir terverifikasi public paling lama 48 jam lalu. Status private langsung disembunyikan, begitu juga status yang belum pernah jelas. Terapkan saat melayani permintaan, termasuk pada cache, detail, total, peringkat, bahasa, kompas, catatan, dan graph gabungan. Repo yang disembunyikan tetap tersimpan untuk pemilik.
+
+### Backup statistik
+
+Perintah manual menyimpan export statistik di laptop di luar repo sejak Tahap 2. Di Tahap 5, graph-sync mengunduh export lewat akses khusus yang terautentikasi seminggu sekali. Backup bisa berisi data private. Uji pemulihan ke database kosong terpisah.
+
 ### Repo di akun orang lain
 
 Repo kolaborasi di akun temen atau organisasi **nggak masuk total lifetime**. Kalau ditampilin, taruh di kelompok terpisah. Jenis token buat repo kayak gini bisa beda, jadi cek dulu ke dokumentasi GitHub dan tanya pemilik sebelum dikerjain.
@@ -46,6 +56,7 @@ Repo kolaborasi di akun temen atau organisasi **nggak masuk total lifetime**. Ka
 ### Batang harian
 
 - Satu batang satu hari, isinya view, ditumpuk per project.
+- Pilihan rentang cuma mengubah grafik batang. Total, lima besar berdasarkan view lifetime, graph gabungan, kompas, dan catatan tetap.
 - Rentang lebih dari 180 hari: satu batang satu minggu, dan keterangannya ikut berubah.
 - Urutan tumpukan tetap: project dengan total terbesar paling atas.
 - Label angka cuma di dua puncak tertinggi, isinya **total view hari itu**, bukan total lifetime. Format angka Indonesia: `2.405`.
@@ -62,6 +73,7 @@ Repo kolaborasi di akun temen atau organisasi **nggak masuk total lifetime**. Ka
 - Sudut jarum = `log2(rasio)` dibatasi -1 sampai 1, dikali 120 derajat. Tegak lurus ke atas artinya biasa aja, kiri sepi, kanan rame.
 - Tampilin juga tulisannya, misalnya "1,3x dari biasanya".
 - Butuh minimal 14 hari data sebelum 7 hari terakhir. Kalau kurang, tulis "Datanya belum cukup" dan jarum nggak ditampilin.
+- Kalau tersedia 14–27 hari dari 28 hari pembanding, pakai rata-rata hari yang ada. Hari dengan 0 view ikut dihitung, hari tanpa data nggak ikut.
 - Kalau rata-rata sebelumnya 0: ada view berarti paling rame, nggak ada view berarti paling sepi. Rasionya nggak ditulis.
 
 ### Catatan tempel
@@ -71,6 +83,7 @@ Jumlah project yang punya minimal 1 view di 7 hari terakhir.
 ### Graph gabungan
 
 - Isinya node dari lima project teratas, satu warna satu project.
+- Tentukan lima besar dari view lifetime sebelum cek ketersediaan graph. Lewati yang belum punya graph tanpa mengambil pengganti dari peringkat berikutnya. Tunjukkan daftar yang belum terhubung cuma ke pemilik.
 - Pakai node tingkat file dari jenis `app`. Maksimal sekitar 600 node buat Home, dibagi sesuai ukuran project, ambil yang paling banyak hubungannya.
 - Node **coklat** = teknologi yang dipakai minimal dua project, misalnya React. Garisnya nyambung ke file yang makai. Ini yang bikin graph antar project beneran nyatu.
 - Jangan bikin garis palsu antar project. Kalau nggak ada teknologi yang sama, project cukup ditata berdekatan sampai kelihatan satu gumpalan.
@@ -142,6 +155,7 @@ graphify history timeline <node>       # riwayat satu node
 - Buat project lama: checkout beberapa commit dari yang tertua ke terbaru di **git worktree terpisah**, lalu jalanin `graphify update . --history --force` di tiap commit. Jangan pernah checkout di folder kerja pemilik.
 - Default ambil maksimal 50 commit yang jaraknya rata.
 - `history.json` cepat gede: 2,2 MB buat 5 commit di repo contoh. Kirim per commit, jangan kirim filenya utuh tiap kali.
+- Simpan satu snapshot terkompresi per commit. Hasil ukur pemilik di repo contoh dengan 1.330 node sekitar 53 KB per snapshot, atau sekitar 53 MB untuk 1.000 commit dengan ukuran serupa, di luar indeks dan data lain. Ukur ulang di project pemilik pada Tahap 5.
 
 ## 4. graph-sync
 
@@ -164,9 +178,9 @@ Nama dan bentuk tabel final diusulin agent di tahap 2. Yang wajib ada:
 
 | Entitas | Isi |
 |---|---|
-| Repo | ID GitHub, nama, deskripsi, public atau private, status arsip, warna |
+| Repo | ID GitHub, nama, deskripsi, public atau private, waktu verifikasi visibilitas terakhir yang berhasil, status arsip, warna |
 | Traffic harian | repo, tanggal, jenis, jumlah, unique |
 | Penarikan | waktu, repo, rentang tanggal, berhasil atau gagal, pesan error |
-| Snapshot graph | repo, commit, waktu, versi Graphify, isi graph |
+| Snapshot graph | repo, commit, waktu, versi Graphify, isi graph terkompresi |
 | Dokumen project | repo, jenis (README, DECISIONS, STATUS), isi, commit |
 | Stack | repo, nama, versi, kategori, file asalnya |

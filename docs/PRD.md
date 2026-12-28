@@ -1,4 +1,4 @@
-# PRD
+# PRD Rakitin
 
 ## Masalah
 
@@ -29,9 +29,10 @@
 ## Fitur
 
 ### Home
+- Pengunjung cuma lihat repo yang terverifikasi public dalam 48 jam terakhir. Pemilik bisa menekan "Tarik sekarang".
 - Profil GitHub.
 - Total lifetime view dan clone, plus "sejak tanggal berapa".
-- Graph gabungan beberapa project.
+- Graph gabungan dari lima project dengan view lifetime tertinggi. Lewati yang belum punya graph tanpa pengganti dan beri tahu pemilik mana yang belum terhubung.
 - Batang view harian per project, dengan pilihan 14 hari, 90 hari, 1 tahun, semua.
 - Kompas keramaian dan catatan tempel.
 - Lima project teratas, lalu daftar semua project yang bisa dicari dan diurutin.
@@ -60,20 +61,21 @@ Satu file `.md` pendek, urutannya:
 3. Keputusan yang udah dikunci beserta alasannya
 4. Stack dan cara jalaninnya
 5. Peta bagian utama: isinya apa dan nyambung ke mana
-6. Cara nyari detail lewat graph, supaya AI baru nggak baca semua file
+6. Cara menjalankan `graphify affected "<file atau simbol>"` dari folder project untuk cek dampak spesifik
 
 Nomor 4 dan 5 dibikin otomatis. Nomor 1 sampai 3 diambil dari README, `STATUS.md`, dan `DECISIONS.md` project itu, yang ditulis agent tiap selesai kerja.
 
 ### Data
 - Tarik view dan clone tiap hari, simpan permanen. Repo baru otomatis ikut.
 - Export dan import semua data statistik, karena data ini nggak bisa ditarik ulang.
+- Backup statistik ke folder laptop di luar repo lewat perintah manual, lalu otomatis mingguan lewat graph-sync.
 
 ## User flow
 
 **Pasang pertama kali**
 1. Clone repo, isi konfigurasi: token GitHub, password, database.
 2. Jalanin. Aplikasi ngecek token dan ngasih tau kalau ada izin yang kurang.
-3. Penarikan pertama jalan, 14 hari terakhir langsung muncul.
+3. Jalankan penarikan pertama dari laptop langsung ke database yang dikonfigurasi. Untuk instalasi pemilik, pakai Neon yang sama dengan hosting.
 
 **Hubungin project ke graph**
 1. Di folder project, jalanin satu perintah.
@@ -102,5 +104,5 @@ Nomor 4 dan 5 dibikin otomatis. Nomor 1 sampai 3 diambil dari README, `STATUS.md
 
 - 30 hari jalan tanpa ada tanggal yang bolong.
 - Orang lain bisa jalanin di lokal cuma dengan ngikutin README.
-- AI baru yang cuma dikasih paket konteks bisa jawab: project ini apa, sekarang sampai mana, dan apa yang kena kalau file X diubah.
+- Dari paket konteks saja, AI baru bisa menjelaskan project dan progresnya. Untuk menjawab dampak perubahan file X, AI diberi akses ke folder project dan menjalankan `graphify affected` sesuai petunjuk paket.
 - Token: hemat berapa pun diterima, tapi diukur.

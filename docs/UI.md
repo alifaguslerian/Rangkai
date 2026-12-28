@@ -70,6 +70,7 @@ Ukuran acuan di layar 1440px:
 ```
 
 ### Graph gabungan
+- Pakai lima besar berdasarkan view lifetime. Kalau ada yang belum punya graph, lewati tanpa pengganti. Pemilik bisa lihat nama project yang belum terhubung, termasuk saat semuanya belum punya graph.
 - Satu gumpalan besar di tengah, agak ke kanan, ukurannya sekitar separuh lebar layar. Beberapa gugusan kecil nyebar di pinggir.
 - Garis tipis dan melengkung, warnanya ngikutin project. Node bulat penuh, makin banyak hubungan makin gede.
 - Bagian bawahnya numpuk dikit sama batang harian. Itu cuma hiasan, bukan data.
@@ -79,6 +80,7 @@ Ukuran acuan di layar 1440px:
 - Pengunjung: diam, tanpa nama, nggak bisa diklik.
 
 ### Batang harian
+- Pilihan 14 hari, 90 hari, 1 tahun, dan semua cuma mengubah grafik batang. Angka lifetime dan urutan project tetap.
 - Selebar layar. Tiap batang garis tipis dengan titik di ujung tiap bagian project.
 - Garis dasar tipis di bawah, tanggal tiap awal bulan.
 - Sorot satu batang: muncul tanggal dan angka per project.
@@ -148,5 +150,5 @@ Pratinjau isi, perkiraan jumlah token, tombol salin dan download `.md`.
 | Project cuma satu atau dua | Kolom project nggak kelihatan bolong |
 | Traffic repo private ditolak | "Butuh GitHub Pro buat repo private", cuma buat pemilik |
 | Token salah atau kedaluwarsa | Izin yang kurang dan cara benerinnya, cuma buat pemilik |
-| Penarikan telat | Kapan terakhir berhasil, plus tombol tarik sekarang buat pemilik |
+| Penarikan telat | Kapan terakhir berhasil. Tombol "Tarik sekarang" selalu tersedia buat pemilik, termasuk saat data masih baru |
 | Ada tanggal tanpa data | Celah di batang, bukan angka 0 |

@@ -49,6 +49,27 @@ Diisi supaya dokumen lengkap. Tunjukin ke pemilik waktu masuk tahapnya.
 | D-027 | Graph di Home maksimal sekitar 600 node | Tahap 5 |
 | D-028 | Di halaman Graph warna artinya bagian, bukan project | Tahap 5 |
 
+## Konfirmasi pemilik, 28 Desember 2026
+
+Catatan di atas tetap sebagai riwayat. D-021 sudah disetujui. D-023 dikonfirmasi untuk rumus pembanding dan dilengkapi D-036. D-022 dan D-024 sampai D-028 tetap dibahas sesuai tahapnya. Peringkat lifetime sudah pasti, aturan pembagian warna D-024 masih terbuka.
+
+| No | Keputusan | Alasan |
+|---|---|---|
+| D-021 | Satu pemilik per instalasi. Orang lain deploy salinan sendiri, tanpa daftar akun | Token dan database tiap pemilik terpisah |
+| D-029 | Nama project Rakitin | Nama pilihan pemilik |
+| D-030 | Stack A sesuai tabel ARCHITECTURE.md. Next.js, TypeScript, Neon PostgreSQL, Sigma.js dan Vercel | Collector bisa dipakai bersama web dan CLI, cocok dengan Vercel, ruang database gratis lebih besar dari alternatif SvelteKit dan Supabase |
+| D-031 | Tarik pertama dari laptop langsung ke Neon yang juga dipakai hosting | Selamatkan data sebelum lewat 14 hari tanpa migrasi saat deploy |
+| D-032 | Snapshot graph terkompresi per commit. Ukur ulang di Tahap 5 | Contoh 1.330 node sekitar 53 KB per snapshot, sekitar 53 MB per 1.000 commit |
+| D-033 | Backup export statistik ke laptop di luar repo. Manual sejak Tahap 2, otomatis mingguan lewat graph-sync di Tahap 5 | Riwayat lama nggak bisa ditarik ulang dan backup bisa berisi data private |
+| D-034 | Cek visibilitas tiap penarikan. Sembunyikan dari pengunjung jika verifikasi lebih dari 48 jam lalu. Pemilik bisa tarik sekarang | Batasi paparan data usang saat status repo berubah atau cek gagal |
+| D-035 | Tetap simpan angka harian terbesar per repo, tanggal UTC, dan jenis | Penarikan berulang nggak menggandakan atau menurunkan angka tersimpan |
+| D-036 | Kompas membandingkan 7 hari dengan 28 hari sebelumnya. Untuk 14–27 hari pembanding pakai rata-rata yang tersedia | Hari tanpa data nggak dianggap nol |
+| D-037 | Lima besar selalu dari view lifetime. Rentang cuma memengaruhi grafik batang | Peringkat dan total tetap konsisten saat rentang berubah |
+| D-038 | Lewati project lima besar yang belum punya graph, tanpa pengganti. Tunjukkan yang belum terhubung ke pemilik | Graph tetap mewakili lima besar dan pemilik tahu apa yang perlu dihubungkan |
+| D-039 | Uji kesetaraan hasil dampak dengan `graphify affected` pada graph yang sama | Hasil dashboard harus cocok dengan alat yang dipakai agent |
+| D-040 | Paket berisi peta ringkas dan cara menjalankan `graphify affected`. Tes file X memberi AI akses folder project | Dampak spesifik bisa dicek tanpa memuat seluruh graph dalam paket |
+| D-041 | Bahas cara menjaga posisi node di Tahap 6 | Tekniknya diputuskan saat mengerjakan riwayat |
+
 ## Format keputusan baru
 
 ```
