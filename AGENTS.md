@@ -43,6 +43,12 @@ Project ini dikerjain bareng pemilik. Jangan bikin sesuatu sepihak lalu nyodorin
 
 Cara nanya: pakai bahasa santai, satu topik sekali jalan, kasih pilihan plus saran lu dan alasannya. "Oke" buat satu hal bukan berarti oke buat hal lain.
 
+## Kapan pakai skill dan sub-agent
+
+- Di awal pekerjaan dan saat pindah bagian, cek kebutuhan tugas yang lagi dikerjain. Panggil cuma skill yang relevan saat dibutuhkan. Kalau cukup dikerjain langsung, lanjut aja.
+- Pakai sub-agent kalau ada bagian yang jelas dan bisa dikerjain mandiri, misalnya review risiko pemulihan data atau investigasi bug terpisah. Pilih peran dan jumlah secukupnya. Jangan panggil semua atau mengulang kerja yang sama.
+- Kasih sub-agent batas tugas, file yang boleh diubah, dan hasil yang diharapkan. Aturan privasi dan persetujuan pemilik tetap berlaku. Agent utama cek hasilnya sebelum digabung.
+
 ## Sebelum ngubah kode
 
 Kalau `graphify-out/graph.json` udah ada, cari lewat graph dulu:

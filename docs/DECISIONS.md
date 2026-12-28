@@ -71,6 +71,8 @@ Catatan di atas tetap sebagai riwayat. D-021 sudah disetujui. D-023 dikonfirmasi
 | D-041 | Bahas cara menjaga posisi node di Tahap 6 | Tekniknya diputuskan saat mengerjakan riwayat |
 | D-042 | 28 Desember 2026, Tahap 2A hanya menarik traffic repo public milik sendiri, tanpa fork. Tunda repo private | Pemilik masih memakai GitHub Free dan ingin menyelamatkan data yang tersedia dulu |
 | D-043 | 28 Desember 2026, pemilik menyetujui pembersihan satu kali atas 30 baris nol keliru setelah verifikasi ulang | Tanggal di luar rentang GitHub harus tetap tanpa data. Jangan hapus nol yang sah |
+| D-044 | 28 Desember 2026, backup manual JSON gzip bertanggal ke Documents/Rakitin/backups di folder pengguna. Validasi dan uji restore di database kosong terpisah | Salinan di luar repo bisa dipulihkan tanpa menimpa data utama |
+| D-045 | 28 Desember 2026, pilih skill dan sub-agent sesuai kebutuhan tiap bagian, secukupnya | Hindari pemanggilan yang nggak relevan dan pekerjaan dobel |
 
 ## Format keputusan baru
 

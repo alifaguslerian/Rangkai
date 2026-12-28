@@ -35,6 +35,15 @@ Pengunjung cuma boleh menerima data repo yang terakhir terverifikasi public pali
 
 Perintah manual menyimpan export statistik di laptop di luar repo sejak Tahap 2. Di Tahap 5, graph-sync mengunduh export lewat akses khusus yang terautentikasi seminggu sekali. Backup bisa berisi data private. Uji pemulihan ke database kosong terpisah.
 
+Jalankan dari root dengan Node.js 22.18+ dan dependensi terpasang.
+
+1. Isi `DATABASE_URL` di `.env`. Jalankan `npm run backup`. File `rakitin-<waktu UTC>.json.gz` masuk ke `Documents/Rakitin/backups` di folder pengguna. Simpan path yang dicetak. Gzip mengompres data tanpa mengenkripsinya.
+2. Untuk pemulihan, isi `RESTORE_DATABASE_URL` dengan koneksi PostgreSQL ke database terpisah yang kosong tanpa tabel. Biarkan `DATABASE_URL` tetap menunjuk sumber.
+3. Jalankan `npm run restore -- "<path file.json.gz>" --verify-only` buat uji. Semua baris dibandingkan lalu transaksi dibatalkan.
+4. Untuk menyimpan hasil pemulihan, jalankan `npm run restore -- "<path file.json.gz>"`. Kalau validasi gagal, transaksi dibatalkan. Perintah ini nggak mengganti koneksi aplikasi.
+
+Format `rakitin-statistics` versi 1 memuat repositories, traffic_daily, traffic_snapshots dan collection_runs dalam satu transaksi baca. Bigint dan waktu disimpan sebagai teks. Batas JSON sebelum kompresi 256 MiB. Restore memakai skema di `database/001-traffic.sql`, menjaga ID penarikan dan mengatur nomor berikutnya.
+
 ### Repo di akun orang lain
 
 Repo kolaborasi di akun temen atau organisasi **nggak masuk total lifetime**. Kalau ditampilin, taruh di kelompok terpisah. Jenis token buat repo kayak gini bisa beda, jadi cek dulu ke dokumentasi GitHub dan tanya pemilik sebelum dikerjain.
