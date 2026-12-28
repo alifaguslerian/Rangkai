@@ -20,6 +20,13 @@ test('tanggal UTC dan nol hanya di dalam jendela yang berhasil ditarik', () => {
   expect(result.uniques).toBe(2)
 })
 
+test('jendela lengkap yang tertinggal tidak ditambahi nol sampai hari ini', () => {
+  const dates = windowDays(new Date('2025-12-24T00:00:00Z'))
+  const views = dates.map(day => ({ timestamp: day + 'T00:00:00Z', count: 0, uniques: 0 }))
+  const result = normalize({ count: 0, uniques: 0, views }, 'views', now)
+  expect(result.days.map(([day]) => day)).toEqual(dates)
+})
+
 test('respons rusak tidak diubah jadi nol', () => {
   expect(() => normalize(data, 'clones', now)).toThrow()
   expect(() => normalize({ ...data, views: [] }, 'views', now)).toThrow()

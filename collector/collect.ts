@@ -42,11 +42,11 @@ export async function collect(db: Client, token: string) {
     for (const kind of kinds) {
       const now = new Date()
       const days = windowDays(now)
-      const log = (error: string | null, first = days[0]) => db.query(
+      const log = (error: string | null, first = days[0], last = days.at(-1)) => db.query(
         `INSERT INTO collection_runs
           (github_repo_id,kind,fetched_at,first_day,last_day,success,error_message)
           VALUES ($1,$2,$3,$4,$5,$6,$7)`,
-        [repo.id, kind, now, first, days.at(-1), error === null, error])
+        [repo.id, kind, now, first, last, error === null, error])
       try {
         const result = await traffic(token, repo, kind, now)
         await transaction(db, async () => {
@@ -61,7 +61,7 @@ export async function collect(db: Client, token: string) {
           await db.query(`INSERT INTO traffic_snapshots
             (github_repo_id,kind,fetched_at,total,uniques) VALUES ($1,$2,$3,$4,$5)`,
             [repo.id, kind, now, result.total, result.uniques])
-          await log(null, result.days[0][0])
+          await log(null, result.days[0][0], result.days.at(-1)![0])
         })
       } catch (error) {
         failed++

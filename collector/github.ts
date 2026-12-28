@@ -66,20 +66,24 @@ export function normalize(body: Counts & Partial<Record<Kind, (Counts & { timest
   const rows = body?.[kind]
   const invalid = new CollectionError('Data traffic GitHub tidak valid.')
   if (!valid(body) || !Array.isArray(rows)) throw invalid
-  const days = new Map(windowDays(now).map(day => [day, { count: 0, uniques: 0 }]))
-  const seen = new Set<string>()
+  const expected = windowDays(now)
+  const days = new Map<string, Counts>()
   let total = 0
   for (const row of rows) {
     if (!valid(row) || !Number.isFinite(Date.parse(row.timestamp))) throw invalid
     const day = dateKey(Date.parse(row.timestamp))
-    if (seen.has(day)) throw invalid
-    seen.add(day)
-    // GitHub juga bisa mengembalikan hari di batas awal jendela berjalan.
-    if (!days.has(day) && day !== dateKey(now.getTime() - 14 * dayMs)) throw invalid
+    if (days.has(day) || day > expected.at(-1)!) throw invalid
     days.set(day, { count: row.count, uniques: row.uniques })
     total += row.count
   }
   if (total !== body.count) throw invalid
+  // Respons lengkap bisa tertinggal. Jangan mengarang nol setelah rentang GitHub.
+  const dates = [...days.keys()].sort()
+  if (dates.length < 14 && (!dates.length || dates[0] >= expected[0])) {
+    for (const day of expected) {
+      if (!days.has(day)) days.set(day, { count: 0, uniques: 0 })
+    }
+  }
   return { total, uniques: body.uniques, days: [...days].sort(([a], [b]) => a.localeCompare(b)) }
 }
 

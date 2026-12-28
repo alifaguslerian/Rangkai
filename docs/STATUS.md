@@ -3,15 +3,15 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-28
-**Tahap sekarang:** Tahap 2A disetujui, menunggu kredensial untuk penarikan pertama.
+**Tahap sekarang:** Penarikan 2A berhasil. Tunggu keputusan soal baris nol sebelum lanjut 2B.
 
 ## Udah jadi
 
-Stack A dan satu pemilik per instalasi disetujui. Collector TypeScript, skema empat tabel PostgreSQL dan perintah manual tersedia. GitHub Free, hanya repo public milik sendiri tanpa fork (D-042). `npm run check` dan 5 tes simulasi lulus. Belum ada data asli. Skema belum diuji di PostgreSQL.
+Collector TypeScript dan empat tabel PostgreSQL sudah jalan dari laptop ke Neon. Hanya repo public milik sendiri tanpa fork (D-042). Setelah perbaikan tanggal, seluruh penarikan berhasil dan total harian cocok dengan jumlah snapshot terbaru. TypeScript dan 6 tes simulasi lulus.
 
 ## Langkah berikutnya
 
-Setelah pemilik mengisi DATABASE_URL (Neon khusus Rakitin) dan GITHUB_TOKEN di .env lokal, jalankan `npm run collect` dari root. Cek hasil di Neon dan laporkan sebelum lanjut ke 2B. Jangan cetak rahasia. Belum ada izin deploy atau push.
+Respons GitHub bisa berisi 14 hari lengkap yang tertinggal. Percobaan pertama menambahkan nol untuk 28 Desember 2026 di luar sebagian rentang. Kode sudah diperbaiki. Cek ulang setelah tanggal itu tercakup respons baru. Jangan hapus data tanpa OK. Belum ada izin 2B, deploy atau push.
 
 ## Perlu ditanyain ke pemilik
 
