@@ -37,11 +37,12 @@ Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 
 ## Tahap 3: Home
 
-- [ ] Login.
-- [ ] Setelah login pemilik, sambungkan cek umur data, penarikan ulang setelah 24 jam, dan peringatan setelah 3 hari.
-- [ ] Profil, total, rentang waktu, batang harian, kompas, catatan tempel, project.
-- [ ] Versi pengunjung dan versi pemilik, tombol "Tarik sekarang" khusus pemilik. Uji batas 48 jam termasuk saat collector mati.
-- [ ] Tempat graph disiapin, tapi graph-nya dipasang di tahap 5.
+- [x] Login. Sandi permanen diatur pemilik sebelum digunakan.
+- [x] Setelah login pemilik, sambungkan cek umur data, penarikan ulang setelah 24 jam, dan peringatan setelah 3 hari.
+- [x] Profil, total, rentang waktu, batang harian, kompas, catatan tempel, project.
+- [x] Versi pengunjung dan versi pemilik, tombol "Tarik sekarang" khusus pemilik. Uji batas 48 jam termasuk saat collector mati.
+- [x] Tempat graph disiapin, tapi graph-nya dipasang di tahap 5.
+- [ ] Pemilik meninjau tampilan adaptif dan membandingkan dengan desain.
 
 **Selesai kalau:**
 - Dibandingin sebelahan sama `docs/desain/home.jpg`, pemilik bilang cocok.

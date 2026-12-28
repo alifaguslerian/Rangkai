@@ -1,0 +1,161 @@
+.page {
+  width: min(92%, 1536px);
+  margin: auto;
+  padding: clamp(30px, 3.1vw, 54px) 0 24px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(14px, 1.04vw, 16px);
+  line-height: 1.5;
+  letter-spacing: -.015em;
+}
+.header, .profile, .filters div, .hero, .observation, .compass, .counts, .tools, .footer { display: flex; align-items: center }
+.header, .hero, .footer, .tools { justify-content: space-between }
+.header { align-items: flex-start; gap: 2rem }
+.profile { position: relative; gap: 16px; max-width: 52%; overflow-wrap: anywhere }
+.profile h1, .page strong { font-size: clamp(16px, 1.18vw, 19px); letter-spacing: -.035em; font-weight: 600 }
+.profile p, .filters, .footer, .page small, .chart h2, .empty { color: var(--muted) }
+.profile p { margin-top: 2px; max-width: 56ch }
+.avatar {
+  flex: none;
+  border-radius: 50%;
+  width: clamp(48px, 3.6vw, 60px);
+  aspect-ratio: 1;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 19px;
+  transition: transform .2s;
+}
+.avatar:hover { transform: scale(1.045) }
+.accountStatus { position: absolute; top: calc(100% + 8px); font-size: 13px }
+.filters { text-align: right }
+.filters div { justify-content: flex-end; gap: 0; margin-top: 2px }
+.filters button { padding: 5px 0; white-space: nowrap; position: relative }
+.filters button + button { margin-left: 2.15em }
+.filters button + button::before { content: '·'; position: absolute; left: -1.24em; color: var(--muted); font-weight: 400 }
+.filters button[aria-pressed=true] { color: var(--ink); font-weight: 650 }
+.filters button:hover, .footer a:hover, .toggle:hover, .menu button:hover, .top a:hover strong, .list a:hover strong {
+  text-decoration: underline; text-underline-offset: .3em
+}
+.hero { padding: clamp(42px, 4.5vw, 78px) 0 clamp(24px, 2.8vw, 52px); gap: 4vw }
+.stats { min-width: 0 }
+.views, .clones { line-height: 1; letter-spacing: -.065em; overflow-wrap: anywhere }
+.views { font-size: clamp(76px,6.4vw,112px); font-weight: 700 }
+.clones { font-size: clamp(40px,3.2vw,56px); font-weight: 600; margin-top: 24px }
+.stats p { font-size: clamp(16px,1.25vw,20px); margin-top: 9px; letter-spacing: -.03em }
+.observation { gap: clamp(40px,6vw,104px); margin: 0 5.8% 0 auto }
+.compass { gap: clamp(16px,1.8vw,32px); color: var(--muted); white-space: nowrap }
+.compass svg { width: clamp(120px,11.5vw,185px); color: var(--gold) }
+.compass div { font-size: clamp(16px,1.25vw,20px); color: var(--ink); letter-spacing: -.03em }
+.page small { font-size: 1em; display: block; font-weight: 400; letter-spacing: -.01em }
+.compass small { font-size: 14px; margin-top: 5px }
+.needle { transform: rotate(var(--angle)); animation: measure .7s ease-out }
+@keyframes measure { from { transform: rotate(0) } }
+.note {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  font: 400 clamp(14px,1.08vw,18px)/1.42 'IBM Plex Mono', monospace;
+  padding: 1.15em 1.45em 1.3em 1.18em;
+  background: #e5cfa8;
+  box-shadow: 0 3px 4px #53381221, 0 1px 1px #53381220;
+  transform: rotate(-3deg);
+  transition: transform .22s ease;
+}
+.note::before { content:''; position:absolute; inset:0; background:url('/grain.svg'); mix-blend-mode:multiply; opacity:.23; z-index:-1 }
+.note::after {
+  content: '';
+  position: absolute;
+  width: 36%;
+  height: 1.42em;
+  right: -10%;
+  top: 2%;
+  background: #dfc7a5db;
+  box-shadow: inset 0 0 0 1px #a4875014;
+  z-index: 1;
+  transform: rotate(39deg);
+  clip-path: polygon(0 0,100% 0,97% 12%,100% 28%,97% 40%,99% 56%,97% 69%,100% 80%,98% 100%,0 100%,3% 85%,0 72%,2% 57%,0 47%,3% 30%,0 17%);
+}
+.note:hover { transform: translateY(-3px) rotate(-2deg) }
+.chart { position: relative; margin: 0 -1.2vw 0; padding-top: 21px }
+.chart h2 { position: absolute; top: 0; right: 1.2vw; font-weight: 400; font-size: 1em }
+.top { display: grid; grid-template-columns: repeat(var(--count),minmax(0,1fr)); gap: 3.8vw; margin-top: 26px }
+.top a { display: block; min-width: 0; overflow-wrap: anywhere }
+.page i { width: 11px; height: 11px; display: block; border-radius: 50%; flex-shrink: 0 }
+.top i { margin-bottom: 12px }
+.identity small { margin-top: 2px; font-size: 14px }
+.counts { font-size: clamp(22px,1.7vw,28px); gap: clamp(20px,2vw,40px); margin-top: 15px; font-weight: 600; letter-spacing: -.04em; flex-wrap: wrap }
+.counts small { font-size: 14px; margin-top: 1px }
+.toggle { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 10px; margin: 38px auto 16px; padding: 10px }
+.toggle span { font-size: 18px }
+.list { animation: appear .25s ease-out; margin: 20px 0 44px }
+.tools { gap: 16px; flex-wrap: wrap; margin: 0 0 20px }
+.tools label { color: var(--muted) }
+.tools input, .tools select, .dialog input { border: 0; padding: 10px 0; background: none; border-bottom: 1px solid #aa9486; border-radius: 0 }
+.tools select { color: var(--ink); margin-left: 14px }
+.tools input { width: min(100%,360px) }
+.list a { display: grid; grid-template-columns: 12px 2fr 1fr 1fr 1fr; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid #aa94864d; overflow-wrap: anywhere }
+.list strong { font-size: 1em }
+.list a span { color: var(--muted) }
+.list a span:nth-last-child(-n+2) { text-align: right; font-variant-numeric: tabular-nums }
+.footer { margin-top: auto; padding-top: 40px; font-size: 13px }
+.warning { margin-top: 30px }
+.dialog { padding: 0; border: 0; width: min(390px, 92%); color: var(--ink); background: var(--paper) }
+.dialog[open] { animation: appear .2s ease-out }
+@keyframes appear { from { opacity: 0; transform: translateY(6px) } }
+.dialog::backdrop { background: #1f1a144a }
+.dialog section { padding: 36px }
+.dialog h2 { font-size: 21px; font-weight: 600; margin-bottom: 24px; letter-spacing: -.035em }
+.close { position: absolute; right: 14px; top: 10px; font-size: 24px; width: 36px }
+.dialog input { width: 100%; display: block; margin-top: 5px }
+.dialog form button { margin-top: 24px; background: var(--ink); color: var(--paper); padding: 10px 18px }
+.dialog p { font-size: 14px; margin-top: 16px }
+.menu button { display: block; padding: 10px 0 }
+@media (max-width: 1080px) {
+  .observation { gap: 5vw; margin-right: 3% }
+  .compass { flex-direction: column; text-align: center; gap: 8px }
+  .top { gap: 2vw }
+}
+@media (min-width: 801px) and (max-width: 980px) {
+  .top a { display: grid; grid-template-rows: auto 1fr auto }
+  .identity strong { font-size: 14px }
+}
+@media (max-width: 800px) {
+  .page { width: 90% }
+  .profile { max-width: none }
+  .header { flex-direction: column; gap: 24px }
+  .filters { text-align: left }
+  .filters div { justify-content: flex-start }
+  .hero { padding-top: 28px }
+  .observation { gap: 3vw; margin-right: 0 }
+  .note { font-size: 13px }
+  .top { grid-template-columns: 1fr; gap: 22px; margin-top: 12px }
+  .top a { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 15px }
+  .top i { margin: 0; width: 10px; height: 10px }
+  .counts { margin: 0; text-align: right; font-size: 20px; gap: 16px }
+  .counts span { min-width: 44px }
+  .counts small, .identity small { font-size: 13px }
+}
+@media (max-width: 620px) {
+  .page { padding-top: 24px }
+  .hero { flex-direction: column; align-items: stretch; gap: 32px; padding: 32px 0 28px }
+  .observation { margin: 0; justify-content: space-between; padding-right: 4% }
+  .compass svg { width: 106px }
+  .compass div { font-size: 14px }
+  .compass small { font-size: 12px }
+  .stats { display: grid; grid-template-columns: 1.5fr 1fr; align-items: baseline; column-gap: 14px }
+  .stats p { font-size: 14px; margin: 3px 0 }
+  .clones { grid-area: 1/2; margin: 0 }
+  .views { font-size: 66px }
+  .note { font-size: clamp(11px,3.35vw,14px) }
+  .filters { font-size: 13px }
+  .filters button + button { margin-left: 1.9em }
+  .filters button + button::before { left: -1.1em }
+  .profile { margin-bottom: 6px }
+  .accountStatus { top: calc(100% + 3px); font-size: 12px }
+  .list a { grid-template-columns: 10px 1fr auto; gap: 4px 12px }
+  .list a span:first-of-type { grid-area: 2/2; font-size: 13px }
+  .list a span:last-child { grid-area: 2/3 }
+  .list a i { width: 9px; height: 9px }
+  .footer { padding-top: 24px }
+}

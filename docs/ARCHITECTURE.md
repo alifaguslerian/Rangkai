@@ -95,6 +95,12 @@ Pakai font lokal sesuai UI.md. Hindari ORM dan UI kit tambahan. Next.js, Sigma.j
 
 Acuan paket gratis saat pemilihan stack, cek lagi sebelum deploy. [Neon Free](https://neon.com/pricing) menyediakan 1 GB per project dan 100 CU-hours per bulan per project. [Vercel Cron](https://vercel.com/docs/cron-jobs/usage-and-pricing) mengizinkan sekali sehari di Hobby. [Batas bawaan request](https://vercel.com/docs/functions/limitations) 4,5 MB. Kapasitas gratis terbatas.
 
+## Menjalankan Home
+
+Setelah penarikan pertama, jalankan SQL di database/002-owner.sql dan database/003-colors.sql pada database aplikasi. Jalankan `npm run password` di terminal interaktif untuk membuat hash scrypt lokal di .env. Input disembunyikan. Mulai ulang server setelah mengganti sandi. Gunakan `npm run dev` untuk pengembangan atau `npm run build` dan `npm run start` untuk melihat hasil build.
+
+Di Vercel, simpan OWNER_PASSWORD_HASH sebagai secret production. Jangan kirim sandi atau hash ke browser. Tanpa hash, Home publik tetap tersedia dan login ditolak. Sesi berlaku tujuh hari. Batas login bersama sepuluh percobaan per lima menit. Backup statistik tidak menyertakan sesi, batas login, atau warna.
+
 ## Jadwal penarikan
 
 - Vercel pakai root repo. `vercel.json` menjadwalkan GET `/api/cron/collect` setiap hari pada `0 1 * * *` UTC. Target 08.00 WIB, jendela Hobby 08.00–08.59 WIB. Durasi maksimal fungsi 300 detik.

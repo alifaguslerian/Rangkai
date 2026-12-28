@@ -75,6 +75,12 @@ Catatan di atas tetap sebagai riwayat. D-021 sudah disetujui. D-023 dikonfirmasi
 | D-045 | 28 Desember 2026, pilih skill dan sub-agent sesuai kebutuhan tiap bagian, secukupnya | Hindari pemanggilan yang nggak relevan dan pekerjaan dobel |
 | D-046 | 28 Desember 2026, Vercel Cron harian pukul 08.00 WIB (01.00 UTC), bisa berjalan sampai 08.59 WIB di Hobby | Penarikan setelah pergantian tanggal UTC saat laptop mati. Deploy tetap butuh persetujuan terpisah |
 | D-047 | 28 Desember 2026, deploy production lewat integrasi GitHub di Vercel Hobby. Pemilik sendiri yang push, agent hanya commit lokal | Setiap push pemilik ke main memicu deployment otomatis. Pemilik mengendalikan waktu rilis |
+| D-048 | 28 Desember 2026, Home adaptif selama graph belum tersedia. Setelah ada graph, ikuti home.jpg | Ruang tetap terisi tanpa graph palsu |
+| D-049 | Default Semua, D-025 disetujui. Batang tipis adaptif, mingguan di atas 180 hari | Grafik terbaca untuk riwayat pendek maupun panjang |
+| D-050 | Inisial sebagai avatar dan akses dialog login. Menu pemilik berisi tarik sekarang, backup dan keluar | Pertahankan komposisi profil referensi |
+| D-051 | Daftar semua project dibuka di halaman yang sama dengan pencarian dan pengurutan. Branding footer kecil dengan tautan GitHub. Logo ditunda | Fokus pada lima besar tanpa menambah navigasi |
+| D-052 | Animasi halus saat masuk dan berinteraksi, hormati reduced motion | Jaga karakter tenang referensi |
+| D-053 | Pemilik mengizinkan tiga tabel baru di Neon untuk sesi, batas percobaan login dan warna | Login dan warna konsisten lintas proses tanpa mengubah tabel statistik |
 
 ## Format keputusan baru
 

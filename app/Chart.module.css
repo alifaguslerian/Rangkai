@@ -1,0 +1,97 @@
+.wrap, .empty {
+  position: relative;
+  height: 240px;
+  color: #595146;
+}
+.empty { display: grid; place-items: center; font-size: 14px; }
+.scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 100%;
+  scrollbar-width: thin;
+}
+.plot {
+  display: flex;
+  height: calc(100% - 84px);
+  margin: 32px 0 52px;
+  border-bottom: 1px solid #aa9486;
+  padding: 0 5px;
+}
+.column {
+  appearance: none;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  position: relative;
+  flex: 1 0 0;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: crosshair;
+  container-type: inline-size;
+}
+.column:focus-visible { outline: 1px dashed currentColor; outline-offset: -1px; }
+.column:is(:hover, :focus-visible) { background-color: #aa948615; }
+.stem {
+  width: clamp(1.1px, 12cqi, 2px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transform-origin: bottom;
+  animation: rise .4s cubic-bezier(.22,.8,.32,1) backwards;
+}
+.segment {
+  position: relative;
+  background: currentColor;
+}
+.segment::before, .zero {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: clamp(3px, 48cqi, 7px);
+  aspect-ratio: 1;
+  background-color: currentColor;
+  border-radius: 50%;
+}
+.zero { top: 100%; width: 4px; color: #aa9486; }
+.tick, .peak {
+  position: absolute;
+  left: 50%;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.tick { top: calc(100% + 12px); }
+.peak { bottom: calc(100% + 9px); transform: translateX(-50%); color: #1f1a14; }
+.tooltip {
+  position: absolute;
+  top: 0;
+  transform: translate(-50%, -76%);
+  width: 216px;
+  z-index: 4;
+  pointer-events: none;
+  font-size: 12px;
+  line-height: 1.65;
+  padding: 12px 15px;
+  background: #f5efe3;
+  border: 1px solid #aa9486;
+  color: #1f1a14;
+}
+.tooltip strong { display: block; margin-bottom: 6px; }
+.tooltip div { display: flex; gap: 7px; align-items: center; }
+.tooltip span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tooltip b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.tooltip i { flex: 0 0 6px; height: 6px; border-radius: 50%; }
+.sum { border-top: 1px solid #aa9486; padding-top: 4px; margin-top: 6px; }
+@keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .stem { animation: none; } }
+@media (max-width: 650px) {
+  .wrap, .empty { height: 210px; }
+  .tick, .peak { font-size: 12px; }
+}
