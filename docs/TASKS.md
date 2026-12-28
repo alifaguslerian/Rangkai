@@ -24,7 +24,8 @@ Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 - [x] Cek visibilitas tiap penarikan. Uji status private, belum diketahui, dan verifikasi public yang melewati 48 jam.
 - [x] Export dan import statistik, termasuk perintah backup manual ke folder laptop di luar repo.
 - [x] Siapkan konfigurasi cron harian, endpoint terproteksi, dan logika cek keterlambatan di server. Uji lokal.
-- [ ] Setelah pemilik OK deploy, aktifkan jadwal di hosting dengan Neon yang sama dan buktikan minimal satu eksekusi otomatis.
+- [x] Setelah pemilik OK deploy, aktifkan jadwal di hosting dengan Neon yang sama.
+- [ ] Buktikan minimal satu eksekusi otomatis lewat log Vercel dan catatan penarikan Neon. Uji manual tidak dihitung.
 - [x] Test buat aturan simpan di `DATA.md`.
 
 **Selesai kalau:**

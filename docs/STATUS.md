@@ -3,9 +3,11 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-28
-**Tahap sekarang:** 2D siap lokal. Menunggu persetujuan deploy Vercel dan bukti cron production berjalan otomatis.
+**Tahap sekarang:** 2D sudah deploy production. Menunggu bukti cron berjalan otomatis.
 
 ## Udah jadi
+
+Vercel Hobby production READY dari commit 0bdfa70 di main lewat integrasi GitHub. Cron /api/cron/collect aktif dengan jadwal 0 1 * * * UTC. Uji manual lewat Vercel pada 28 Desember 2026 pukul 16.34 WIB berhasil untuk kedua metrik semua repo yang dilacak di Neon. Halaman Home belum dibuat, jadi root masih 404.
 
 Collector laptop ke Neon berjalan untuk repo public milik sendiri tanpa fork (D-042). Baris nol keliru sudah dibersihkan sesuai D-043. Dua penarikan ulang berhasil tanpa perubahan jumlah baris atau total. Semua 28 angka harian satu repo cocok dengan halaman Traffic GitHub untuk 14–27 Desember 2026.
 
@@ -15,7 +17,7 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Minta OK deploy Vercel Hobby. Konfigurasi production sesuai ARCHITECTURE.md, cek log Vercel dan waktu penarikan Neon setelah jadwal 08.00–08.59 WIB. Penarikan dan backup masih manual dengan npm run collect dan npm run backup. Belum ada izin deploy atau push.
+Cek log Vercel dan waktu penarikan Neon untuk jendela otomatis pertama 29 Desember 2026 pukul 08.00–08.59 WIB (01.00–01.59 UTC). Tunjukkan bukti ke pemilik sebelum Tahap 3. Backup masih manual dengan npm run backup. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
 Tahap 3 perlu menyambungkan owner-open dan peringatan ke Home setelah login. Gunakan publicRepoIds dari database/public.ts untuk respons pengunjung.
 

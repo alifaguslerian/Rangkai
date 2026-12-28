@@ -74,6 +74,7 @@ Catatan di atas tetap sebagai riwayat. D-021 sudah disetujui. D-023 dikonfirmasi
 | D-044 | 28 Desember 2026, backup manual JSON gzip bertanggal ke Documents/Rakitin/backups di folder pengguna. Validasi dan uji restore di database kosong terpisah | Salinan di luar repo bisa dipulihkan tanpa menimpa data utama |
 | D-045 | 28 Desember 2026, pilih skill dan sub-agent sesuai kebutuhan tiap bagian, secukupnya | Hindari pemanggilan yang nggak relevan dan pekerjaan dobel |
 | D-046 | 28 Desember 2026, Vercel Cron harian pukul 08.00 WIB (01.00 UTC), bisa berjalan sampai 08.59 WIB di Hobby | Penarikan setelah pergantian tanggal UTC saat laptop mati. Deploy tetap butuh persetujuan terpisah |
+| D-047 | 28 Desember 2026, deploy production lewat integrasi GitHub di Vercel Hobby. Pemilik sendiri yang push, agent hanya commit lokal | Setiap push pemilik ke main memicu deployment otomatis. Pemilik mengendalikan waktu rilis |
 
 ## Format keputusan baru
 
