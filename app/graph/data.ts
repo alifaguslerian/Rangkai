@@ -1,0 +1,44 @@
+import { promisify } from 'node:util'
+import { gunzip } from 'node:zlib'
+import type { Client } from 'pg'
+import type { GraphData, GraphLink, GraphNode } from './types.ts'
+
+const decompress = promisify(gunzip)
+type Row = { full_name: string, commit_sha: string | null, payload_gzip: Buffer | null }
+
+// null = repo tidak ditemukan, undefined = repo belum terhubung ke graph-sync.
+export async function readGraph(db: Client, name: string): Promise<GraphData | null | undefined> {
+  if (!/^[A-Za-z0-9_.-]{1,100}$/.test(name) || name === '.' || name === '..') return null
+  const { rows } = await db.query<Row>(`
+    SELECT r.full_name, g.commit_sha, g.payload_gzip
+    FROM (
+      SELECT github_repo_id, full_name FROM repositories
+      WHERE lower(split_part(full_name,'/',2))=lower($1)
+      ORDER BY archived, verified_at DESC NULLS LAST LIMIT 1
+    ) r
+    LEFT JOIN LATERAL (
+      SELECT commit_sha, payload_gzip FROM graph_snapshots
+      WHERE github_repo_id=r.github_repo_id
+      ORDER BY committed_at DESC, received_at DESC, commit_sha DESC LIMIT 1
+    ) g ON true`, [name])
+  const row = rows[0]
+  if (!row) return null
+  if (!row.commit_sha || !row.payload_gzip) return undefined
+
+  // Isi snapshot sudah divalidasi saat diunggah. Pilih hanya field untuk kanvas.
+  const bytes = await decompress(row.payload_gzip, { maxOutputLength: 64 * 1024 * 1024 })
+  const data = JSON.parse(bytes.toString('utf8'))
+  if (data.graph?.schema_version !== 1 || data.built_at_commit !== row.commit_sha)
+    throw new Error('Snapshot graph tidak sesuai.')
+  return {
+    repo: row.full_name,
+    sha: row.commit_sha,
+    nodes: data.nodes.map((n: GraphNode) => ({
+      id: n.id, label: n.label, community: n.community ?? -1, community_name: n.community_name ?? '',
+      source_file: n.source_file ?? '', source_location: n.source_location ?? '', kind: n.kind,
+    })),
+    links: data.links.map((l: GraphLink) => ({
+      source: l.source, target: l.target, relation: l.relation, confidence: l.confidence ?? '',
+    })),
+  }
+}

@@ -3,9 +3,13 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-29
-**Tahap sekarang:** Tahap 5A selesai lokal, tunggu tinjauan pemilik sebelum mockup Tahap 5B.
+**Tahap sekarang:** Tahap 5B selesai lokal, tunggu tinjauan pemilik sebelum Tahap 5C.
 
 ## Udah jadi
+
+Tahap 5B mengaktifkan Buka graph di Detail Project khusus pemilik. Halaman /graph/[name] dan GET /api/graph/[name] memeriksa sesi secara terpisah dan memberi 404 ke pengunjung. Snapshot terbaru dibaca dari Neon tanpa dokumen dan dependensi. Sigma.js dan Graphology memakai posisi yang dihitung di Web Worker. Lisensi di public/graph-licenses.txt.
+
+Build, TypeScript, 55 tes Vitest dan 8 tes Python lulus. Chrome lokal 1440 dan 390 px memakai sesi sementara dengan snapshot 006af32. Awalnya 388 node dan 693 garis, setelah konfigurasi dan library diaktifkan 498 node dan 939 garis. Hover, klik, panel, pencarian, per bagian, ganti nama lalu muat ulang, filter dan zoom diuji. Geser dan zoom diuji pula dengan data sintetis 5.000 node dan 15.000 garis. Uji project terbesar milik pemilik masih menunggu project itu terhubung. Screenshot di tmp/live5-{all,hover,node,groups,mobile,mobile-panel}.png.
 
 Tahap 5A memakai Graphify 0.9.136 dan parser SQL di .venv. Dua tabel graph_snapshots dan graph_parts terpasang di Neon. Rakitin terhubung lewat hook lokal. Commit 1c0b2d2 memuat 390 node dan 659 garis, snapshot gzip 21.704 byte termasuk dokumen serta dependensi, setara sekitar 21,7 MB per 1.000 snapshot seukuran ini sebelum overhead database. Panduan di graph-sync/README.md.
 
@@ -29,7 +33,7 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Tahap 5B perlu contoh tampilan Graph disetujui dulu. Tombol graph dan paket konteks hanya tampil untuk pemilik dan belum aktif. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
+Bahas Tahap 5C untuk dampak dan salin. Paket konteks tetap menunggu Tahap 6. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
 Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada.
 
@@ -40,6 +44,8 @@ Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan 
 - Usulan dan detail di `DECISIONS.md` yang belum dikonfirmasi, sesuai tahapnya
 
 ## Keputusan kecil yang diambil agent
+
+Nama bagian bawaan dari Graphify. Nama ubahan disimpan di localStorage browser per repo dengan penanda file dominan atau ID node, bukan nomor komunitas. Perubahan file dominan bisa membuat nama kembali ke bawaan. Belum ada sinkronisasi nama antarperangkat atau perubahan skema Neon.
 
 RAKITIN_URL masih mengarah ke server lokal port 3105. Jika mati, antrean menunggu pemicu berikutnya atau sync manual. Saat rilis, set GRAPH_SYNC_KEY dan BACKUP_SYNC_KEY di server sesuai .env lokal, lalu ganti RAKITIN_URL di laptop ke HTTPS production. Belum ada perubahan environment Vercel. Jadwal cek backup pukul 09.00 terpisah dari cron traffic, dengan fallback ke exporter Node hanya jika server lokal menolak koneksi.
 

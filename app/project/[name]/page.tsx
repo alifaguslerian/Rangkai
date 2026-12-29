@@ -80,7 +80,7 @@ export default async function Detail({ params }: { params: Promise<{ name: strin
   return <main className={s.page}>
     <header><a href="/">←　Kembali ke Home</a>
       {owner && <nav>
-        <button disabled title="Tersedia di Tahap 5">Buka graph　↗</button>
+        <a href={'/graph/' + encodeURIComponent(name)}>Buka graph　↗</a>
         <button disabled title="Tersedia di Tahap 6">Paket konteks　↗</button>
       </nav>}
     </header>

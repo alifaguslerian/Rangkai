@@ -94,6 +94,14 @@ Pada 29 Desember 2026 pemilik menyetujui mockup Detail Project karena tampilanny
 
 Pada 29 Desember 2026 pemilik menyetujui hasil Tahap 4, pemasangan Graphify 0.9.136 di environment khusus Rakitin agar riwayat bisa dipakai tanpa mengganti versi global, serta dua tabel baru di Neon untuk snapshot dan bagian kiriman. Tabel statistik tetap utuh. Hanya commit lokal.
 
+### D-057 — Label di kanvas Graph
+
+Pemilik meminta kanvas hanya memperlihatkan titik dan garis supaya teks tidak memenuhi peta. Nama node dan bagian muncul saat kursor diarahkan ke titik lalu hilang saat kursor pergi. Klik atau ketuk tetap membuka detail.
+
+### D-058 — Persetujuan Graph Tahap 5B
+
+Pada 29 Desember 2026 pemilik menyetujui mockup revisi sesuai D-057. Kanvas tanpa label permanen memberi ruang untuk melihat hubungan antartitik. Implementasi disetujui sampai commit lokal saja.
+
 ## Format keputusan baru
 
 ```
