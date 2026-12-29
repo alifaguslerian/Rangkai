@@ -86,6 +86,10 @@ Catatan di atas tetap sebagai riwayat. D-021 sudah disetujui. D-023 dikonfirmasi
 
 Pemilik menyetujui tampilan adaptif pada 29 Desember 2026 karena ruang tengah bisa dipakai kompas dan catatan untuk sementara. Saat graph tersedia, keduanya kembali ke bawah angka clone sesuai home.jpg.
 
+### D-055 — Detail Project
+
+Pada 29 Desember 2026 pemilik menyetujui mockup Detail Project karena tampilannya sudah cocok. Pakai gaya kertas Home, catatan commit terakhir, grafik view dan clone berdampingan, teknologi beserta file asal dan struktur folder, lalu README. Kolom ditumpuk di layar kecil.
+
 ## Format keputusan baru
 
 ```

@@ -3,9 +3,13 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-29
-**Tahap sekarang:** Tahap 4, tunggu persetujuan contoh Detail Project di tmp/detail.png sebelum implementasi.
+**Tahap sekarang:** Tahap 4 selesai lokal, menunggu tinjauan pemilik.
 
 ## Udah jadi
+
+Detail Project tersedia lewat kedua daftar di Home. Statistik dari Neon, commit, struktur folder, dependensi dan README dari GitHub. Uji Chrome pada tiga repo publik menghasilkan kombinasi Next.js dengan Socket.IO, Next.js dengan PostgreSQL, serta Astro dengan Tailwind CSS. File asal ditautkan ke commit yang diperiksa. Lebar 320, 390, 820 dan 1440 px tidak meluber. Screenshot di tmp/detail-1440.png dan tmp/detail-390.png.
+
+Build dan 44 tes lulus. Pada build lokal, data uji di tabel sementara Neon menghasilkan HTTP 404 yang sama untuk repo privat, verifikasi berumur 49 jam dan nama yang tidak terdaftar. Penarikan privat tetap ditunda sesuai D-042.
 
 Cron /api/cron/collect aktif dengan jadwal 0 1 * * * UTC. Pada 29 Desember 2026, log request Vercel mencatat HTTP 204 pukul 08.21.55 WIB dan Neon mencatat kedua metrik berhasil pukul 08.22.06–08.22.54 WIB. Pemilik menyetujui Home adaptif.
 
@@ -19,7 +23,7 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Setelah contoh disetujui, hubungkan Home ke Detail Project dan uji pada tiga repo. Backup masih manual. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
+Bahas Tahap 5a setelah pemilik menyetujui hasil Tahap 4. Tombol graph dan paket konteks hanya tampil untuk pemilik dan belum aktif. Backup masih manual. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
 Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada.
 
@@ -31,13 +35,15 @@ Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan 
 
 ## Keputusan kecil yang diambil agent
 
-Terapkan D-024 dan D-026 sesuai DATA.md dan UI.md atas arahan langsung mengerjakan UI. Warna disimpan per kelompok akses. Sementara Detail belum tersedia, klik project menuju GitHub. Graph gabungan menunggu Tahap 5. Pakai SOURCE_REPO_URL untuk footer lokal atau metadata Git Vercel. Font lokal dari Fontsource.
+Detail memakai marked untuk membaca Markdown, React merender elemen terpilih tanpa HTML mentah dan gambar berupa tautan. Pengunjung memakai API GitHub anonim. Jika kuota habis atau koneksi gagal, statistik tetap tersedia sesuai verifikasi Neon. Batas per halaman 15 detik untuk GitHub, 2.000 folder, 16 manifest masing-masing 128 KiB, README 512 KiB. Deteksi berdasarkan pola dependensi yang dikenal, konfigurasi dinamis bisa terlewat.
+
+Terapkan D-024 dan D-026 sesuai DATA.md dan UI.md atas arahan langsung mengerjakan UI. Warna disimpan per kelompok akses. Graph gabungan menunggu Tahap 5. Pakai SOURCE_REPO_URL untuk footer lokal atau metadata Git Vercel. Font lokal dari Fontsource.
 
 Node 22.18+ dengan dukungan TypeScript bawaan, tanpa transpiler tambahan. Skema dibuat saat perintah pertama dijalankan. Setelah daftar public lengkap berhasil diterima, repo public lama yang hilang dari daftar ditandai arsip dan visibilitasnya jadi unknown. Riwayatnya tetap disimpan.
 
 Restore membaca RESTORE_DATABASE_URL terpisah dan hanya menerima database kosong. Batas JSON 256 MiB berlaku saat export dan import. Mode --verify-only membatalkan transaksi setelah verifikasi.
 
-Next.js App Router di app/ dari root repo. CRON_SECRET acak tersimpan di .env lokal yang diabaikan Git. Kunci transaksi terpisah dari transaksi per metrik. Belum ada halaman Home.
+Next.js App Router di app/ dari root repo. CRON_SECRET acak tersimpan di .env lokal yang diabaikan Git. Kunci transaksi terpisah dari transaksi per metrik.
 
 ## Ditemukan, belum dikerjain
 

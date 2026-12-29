@@ -60,12 +60,12 @@ function Projects({ projects }: { projects: Project[] }) {
   const [sort, setSort] = useState<'views' | 'clones' | 'name'>('views')
   const filtered = projects.filter(p => p.name.toLowerCase().includes(query.trim().toLowerCase()))
     .sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name, 'id') : b[sort] - a[sort])
-  const href = (p: Project) => 'https://github.com/' + p.fullName
+  const href = (p: Project) => '/project/' + encodeURIComponent(p.name)
   const language = (p: Project) => [p.language || '—', p.private ? 'privat' : ''].filter(Boolean).join(', ')
   if (!projects.length) return <p className={s.empty}>Belum ada project untuk ditampilkan.</p>
   return <section aria-label="Project">
     <div className={s.top} style={{ '--count': Math.min(5, projects.length) } as CSSProperties}>
-      {projects.slice(0,5).map(p => <a key={p.fullName} href={href(p)} title={'Buka ' + p.name + ' di GitHub'}>
+      {projects.slice(0,5).map(p => <a key={p.fullName} href={href(p)} title={'Buka detail ' + p.name}>
         <i style={{ backgroundColor: p.color }} />
         <div className={s.identity}><strong>{p.name}</strong><small>{language(p)}</small></div>
         <div className={s.counts}>

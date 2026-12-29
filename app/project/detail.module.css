@@ -1,0 +1,105 @@
+.page {
+  max-width: 1660px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 42px 6% 65px;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.page header, .identity, .page footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.page header { margin-bottom: 52px; font-weight: 550 }
+.page nav { display: flex; gap: 40px }
+.page nav button { cursor: not-allowed; font-weight: 400; opacity: 1; color: var(--muted) }
+.page a:hover, .readme a { text-decoration: underline; text-underline-offset: 4px }
+.page h1 { font-size: clamp(32px,4vw,54px); font-weight: 650; letter-spacing: -.06em }
+.page h1 i {
+  display: inline-block;
+  width: .3em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-right: .3em;
+  vertical-align: middle;
+}
+.page p { font-size: 16px; color: var(--muted); max-width: 710px }
+.identity p { margin-bottom: 24px }
+.identity aside {
+  flex: none;
+  position: relative;
+  padding: 19px 30px 19px 20px;
+  margin-right: 16px;
+  background: #e5cfa8;
+  font: 16px/1.55 'IBM Plex Mono', monospace;
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 4px #38251129;
+}
+.identity aside::after {
+  content: '';
+  position: absolute;
+  right: -15px;
+  top: 5px;
+  width: 69px;
+  height: 19px;
+  background: #dac29fbd;
+  transform: rotate(36deg);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 36px 9%;
+  margin: 54px 0 82px;
+}
+.grid:has(.metric) { margin-bottom: 0 }
+.metric > div { height: 187px }
+.total { font-size: clamp(44px,4.5vw,60px); font-weight: 650; line-height: 1.2; letter-spacing: -.06em; margin-right: 14px }
+.page h2 { font-size: 24px; font-weight: 600; letter-spacing: -.04em; margin-bottom: 20px }
+.row {
+  display: grid;
+  grid-template-columns: 23% 1fr minmax(0,auto);
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #aa948644;
+}
+.row > span, .row a, .row small, .page footer { color: var(--muted) }
+.row b { font-weight: 550 }
+.row a, .row small { font-size: 13px; max-width: 13em }
+.tree { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 40px }
+.tree summary { cursor: pointer; list-style: none }
+.tree summary::before, .tree a::before { content: '└─ '; font: 16px monospace; color: #aa9486 }
+.tree details[open] > summary { font-weight: 600 }
+.tree details div { margin-left: 12px }
+.tree a { display: block }
+.readme { border-top: 1px solid #aa94866b; padding-top: 30px }
+.readme > :not(h2) { max-width: 800px; margin: 0 0 16px }
+.readme h3 { font-size: 20px; font-weight: 600 }
+.readme :is(h4,h5) { font-size: 17px }
+.readme pre { overflow: auto; padding: 14px; background: #aa948619 }
+.readme code { font-family: 'IBM Plex Mono', monospace; font-size: .9em }
+.readme table { border-collapse: collapse }
+.readme :is(td,th) { border: 1px solid #aa94866b; padding: 6px 12px; text-align: left }
+.page footer { margin-top: 60px; font-size: 13px }
+@media (max-width: 1100px) {
+  .grid { column-gap: 5% }
+  .row { grid-template-columns: 95px 1fr; row-gap: 2px }
+  .row a, .row small { grid-column: 2; max-width: none }
+}
+@media (max-width: 800px) {
+  .page { padding: 28px 5% 40px }
+  .page header { flex-wrap: wrap; gap: 16px; margin-bottom: 36px }
+  .page nav { gap: 22px; font-size: 14px }
+  .grid { grid-template-columns: minmax(0,1fr); margin: 40px 0 }
+  .metric + .metric { margin-top: -16px }
+  .tree { column-gap: 18px }
+}
+@media (max-width: 600px) {
+  .identity { flex-direction: column; align-items: start; gap: 16px }
+  .identity aside { align-self: end; font-size: 14px; padding: 10px 24px 10px 14px }
+  .identity p { font-size: 15px; margin: 8px 0 14px }
+}

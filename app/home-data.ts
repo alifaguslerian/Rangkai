@@ -3,7 +3,7 @@ import { collectorClient, readCollectionState } from '../collector/schedule.ts'
 import { publicRepoIds } from '../database/public.ts'
 import type { Day, HomeData } from './home-types.ts'
 
-const colors = ['#7498D6', '#6EBBA9', '#F4A351', '#E98375', '#B079B0', '#AA9486']
+export const colors = ['#7498D6', '#6EBBA9', '#F4A351', '#E98375', '#B079B0', '#AA9486']
 const dayMs = 86400000
 
 type Row = {

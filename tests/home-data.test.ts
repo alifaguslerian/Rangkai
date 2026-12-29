@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import pg from 'pg'
 import { expect, test } from 'vitest'
 import { colorSlots, readHome, summarize } from '../app/home-data.ts'
+import { readProject } from '../app/project/data.ts'
 
 const now = Date.parse('2026-12-28T12:00Z')
 const day = (age: number) => new Date(now - age * 86400000).toISOString().slice(0, 10)
@@ -65,6 +66,10 @@ test.skipIf(!process.env.RAKITIN_TEST_URL)('Home membatasi total, waktu, dan war
       db.query(transactions.get(sql) ?? sql, args) } as unknown as pg.Client
     expect((await readHome(isolated, false)).rows).toHaveLength(1)
     await schema('003-colors')
+    expect(await readProject(db, 'private', false)).toBeNull()
+    expect(await readProject(db, 'stale', false)).toBeNull()
+    expect(await readProject(db, 'private', true)).toMatchObject({ views: [{ values: [9] }] })
+    expect(await readProject(db, 'VISIBLE', false)).toMatchObject({ views: [{ values: [3] }], clones: [] })
     const owner = await readHome(isolated, true)
     const visitor = await readHome(isolated, false)
     expect(owner.slots).toEqual(['2', '3', '1', null, null])

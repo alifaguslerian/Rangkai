@@ -53,9 +53,9 @@ Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 
 ## Tahap 4: Detail project
 
-- [ ] Contoh tampilan disetujui pemilik dulu.
-- [ ] Identitas, statistik, struktur folder, README.
-- [ ] Deteksi stack.
+- [x] Contoh tampilan disetujui pemilik dulu.
+- [x] Identitas, statistik, struktur folder, README.
+- [x] Deteksi stack.
 
 **Selesai kalau:** dicoba di 3 repo dengan stack berbeda, tiap item stack bisa nunjukin file asalnya, dan alamat detail repo private ngasih "nggak ketemu" ke pengunjung.
 

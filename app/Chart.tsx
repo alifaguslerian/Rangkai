@@ -50,16 +50,16 @@ export function chartBuckets(days: Day[], range: number) {
   return result
 }
 
-type Props = { days: Day[], projects: Project[], range: number }
+type Props = { days: Day[], projects: Pick<Project, "name" | "color">[], range: number, metric?: "view" | "clone" }
 
-export default function Chart({ days, projects, range }: Props) {
+export default function Chart({ days, projects, range, metric }: Props) {
   const buckets = useMemo(() => chartBuckets(days, range), [days, range])
   const [hover, setHover] = useState<number | null>(null)
   const [focus, setFocus] = useState(0)
   const scroller = useRef<HTMLDivElement>(null)
   const [tipX, setTipX] = useState(0)
   const n = buckets.length
-  if (!n) return <div className={css.empty}>Belum ada data view.</div>
+  if (!n) return <div className={css.empty}>Belum ada data {metric ?? 'view'}.</div>
 
   const peaks = buckets.filter(b => b.total).sort((a, b) => b.total! - a.total!).slice(0, 2)
   const max = peaks[0]?.total || 1
@@ -92,11 +92,11 @@ export default function Chart({ days, projects, range }: Props) {
 
   return <div className={css.wrap} onMouseLeave={() => setHover(null)}>
     <div className={css.scroll} ref={scroller} onScroll={() => setHover(null)}>
-      <div className={css.plot} key={range} role="group" aria-label={weekly ? 'View per minggu' : 'View per hari'}
+      <div className={css.plot} key={range} role="group" aria-label={(metric === 'clone' ? 'Clone' : 'View') + (weekly ? ' per minggu' : ' per hari')}
         style={{ minWidth: Math.min(n * 15, 640) }}>
         {buckets.map((b, i) => {
           const label = b.total === null ? 'Tidak ada data' :
-            b.total + ' view. ' + groups.map((group, j) => group.name + ' ' +
+            b.total + ' ' + (metric ?? 'view') + '. ' + groups.map((group, j) => group.name + ' ' +
               (b.available[j] ? b.values[j] : 'tidak ada data')).join(', ')
           const tick = new Date(b.to)
           const firstOfMonth = tick.getUTCDate() <= (weekly ? (b.to - b.from) / DAY + 1 : 1)
@@ -117,7 +117,7 @@ export default function Chart({ days, projects, range }: Props) {
             }}>
               {groups.map((group, j) => b.values[j] > 0 && <span key={j} className={css.segment}
                 style={{ flex: b.values[j], color: group.color }} />)}
-              {peaks.includes(b) && <span className={css.peak}>{number.format(b.total)}</span>}
+              {(metric && n <= 14 || peaks.includes(b)) && <span className={css.peak}>{number.format(b.total)}</span>}
             </span>}
             {mark && <span className={css.tick} style={{
               transform: i < n * .035 ? 'translateX(-10%)' : i > n * .965 ? 'translateX(-90%)' : 'translateX(-50%)',
@@ -133,7 +133,7 @@ export default function Chart({ days, projects, range }: Props) {
           <i style={{ backgroundColor: group.color }} /><span>{group.name}</span>
           <b>{active.available[j] ? number.format(active.values[j]) : '—'}</b>
         </div>)}
-        <div className={css.sum}>Total view <b>{number.format(active.total)}</b></div>
+        <div className={css.sum}>Total {metric ?? 'view'} <b>{number.format(active.total)}</b></div>
         {!!active.missing && <small>{active.missing} hari tanpa data</small>}
       </>}
     </div>}
