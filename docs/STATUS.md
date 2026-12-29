@@ -3,9 +3,15 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-29
-**Tahap sekarang:** Tahap 4 selesai lokal, menunggu tinjauan pemilik.
+**Tahap sekarang:** Tahap 5A selesai lokal, tunggu tinjauan pemilik sebelum mockup Tahap 5B.
 
 ## Udah jadi
+
+Tahap 5A memakai Graphify 0.9.136 dan parser SQL di .venv. Dua tabel graph_snapshots dan graph_parts terpasang di Neon. Rakitin terhubung lewat hook lokal. Commit 1c0b2d2 memuat 390 node dan 659 garis, snapshot gzip 21.704 byte termasuk dokumen serta dependensi, setara sekitar 21,7 MB per 1.000 snapshot seukuran ini sebelum overhead database. Panduan di graph-sync/README.md.
+
+Build dan TypeScript lulus, 46 tes Vitest dan 8 tes Python lulus. Uji Windows di repo sementara menjalankan commit, pull, post-rewrite, hook lama, antrean offline, retry HTTP 503 serta pemeriksaan field dan penanda kode, skrip paket dan .env. Uji PostgreSQL sementara mencakup kiriman terpotong, duplikat dan skema asing. Snapshot pertama dikirim ulang ke Neon lewat server lokal.
+
+Task Windows Rakitin-WeeklyBackup aktif. Cek setiap hari pukul 09.00 lokal, simpan tiap tujuh hari ke Documents/Rakitin/backups. Uji jalan langsung menghasilkan kode 0. Download lokal, pencegahan backup ganda dan exporter cadangan saat localhost menolak koneksi sudah diuji. Belum melewati tujuh hari kalender.
 
 Detail Project tersedia lewat kedua daftar di Home. Statistik dari Neon, commit, struktur folder, dependensi dan README dari GitHub. Uji Chrome pada tiga repo publik menghasilkan kombinasi Next.js dengan Socket.IO, Next.js dengan PostgreSQL, serta Astro dengan Tailwind CSS. File asal ditautkan ke commit yang diperiksa. Lebar 320, 390, 820 dan 1440 px tidak meluber. Screenshot di tmp/detail-1440.png dan tmp/detail-390.png.
 
@@ -23,7 +29,7 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Bahas Tahap 5a setelah pemilik menyetujui hasil Tahap 4. Tombol graph dan paket konteks hanya tampil untuk pemilik dan belum aktif. Backup masih manual. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
+Tahap 5B perlu contoh tampilan Graph disetujui dulu. Tombol graph dan paket konteks hanya tampil untuk pemilik dan belum aktif. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
 Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada.
 
@@ -34,6 +40,8 @@ Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan 
 - Usulan dan detail di `DECISIONS.md` yang belum dikonfirmasi, sesuai tahapnya
 
 ## Keputusan kecil yang diambil agent
+
+RAKITIN_URL masih mengarah ke server lokal port 3105. Jika mati, antrean menunggu pemicu berikutnya atau sync manual. Saat rilis, set GRAPH_SYNC_KEY dan BACKUP_SYNC_KEY di server sesuai .env lokal, lalu ganti RAKITIN_URL di laptop ke HTTPS production. Belum ada perubahan environment Vercel. Jadwal cek backup pukul 09.00 terpisah dari cron traffic, dengan fallback ke exporter Node hanya jika server lokal menolak koneksi.
 
 Detail memakai marked untuk membaca Markdown, React merender elemen terpilih tanpa HTML mentah dan gambar berupa tautan. Pengunjung memakai API GitHub anonim. Jika kuota habis atau koneksi gagal, statistik tetap tersedia sesuai verifikasi Neon. Batas per halaman 15 detik untuk GitHub, 2.000 folder, 16 manifest masing-masing 128 KiB, README 512 KiB. Deteksi berdasarkan pola dependensi yang dikenal, konfigurasi dinamis bisa terlewat.
 
@@ -47,7 +55,7 @@ Next.js App Router di app/ dari root repo. CRON_SECRET acak tersimpan di .env lo
 
 ## Ditemukan, belum dikerjain
 
-Graphify lokal 0.9.133 menolak opsi `--history`. Pembaruan biasa berhasil tanpa menyimpan riwayat. Target graph-sync 0.9.136 sesuai DATA.md. Belum ada perubahan instalasi. Ukur snapshot di Tahap 5 dan bahas posisi node di Tahap 6.
+Graphify global 0.9.133 tetap terpasang. Gunakan .venv/Scripts/graphify.exe untuk --history. Bahas posisi node di Tahap 6.
 
 ## Hasil ukur token
 

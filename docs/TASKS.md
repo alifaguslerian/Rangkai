@@ -63,8 +63,8 @@ Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 
 Kerjain per bagian, tiap bagian ditunjukin ke pemilik:
 
-- [ ] **5a. graph-sync** dan endpoint penerima, plus perintah buat hubungin project.
-- [ ] **5a.** Ukur ulang ukuran snapshot terkompresi per commit di project pemilik. Uji backup statistik otomatis mingguan ke luar repo tanpa bergantung pada aktivitas Git.
+- [x] **5a. graph-sync** dan endpoint penerima, plus perintah buat hubungin project.
+- [x] **5a.** Ukur ulang ukuran snapshot terkompresi per commit di project pemilik. Uji backup statistik otomatis mingguan ke luar repo tanpa bergantung pada aktivitas Git.
 - [ ] **5b. Halaman Graph.** Contoh tampilan disetujui dulu. Tampilan semua node, tampilan per bagian, klik node, pencarian, tombol config dan library.
 - [ ] **5c. "Kalau ini diubah?"** dan tombol salin.
 - [ ] **5d. Graph gabungan** dipasang di Home. Uji lima besar lifetime tanpa pengganti dan info graph yang belum ada khusus pemilik.

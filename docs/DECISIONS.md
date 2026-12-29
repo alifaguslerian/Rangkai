@@ -90,6 +90,10 @@ Pemilik menyetujui tampilan adaptif pada 29 Desember 2026 karena ruang tengah bi
 
 Pada 29 Desember 2026 pemilik menyetujui mockup Detail Project karena tampilannya sudah cocok. Pakai gaya kertas Home, catatan commit terakhir, grafik view dan clone berdampingan, teknologi beserta file asal dan struktur folder, lalu README. Kolom ditumpuk di layar kecil.
 
+### D-056 — Tahap 5A
+
+Pada 29 Desember 2026 pemilik menyetujui hasil Tahap 4, pemasangan Graphify 0.9.136 di environment khusus Rakitin agar riwayat bisa dipakai tanpa mengganti versi global, serta dua tabel baru di Neon untuk snapshot dan bagian kiriman. Tabel statistik tetap utuh. Hanya commit lokal.
+
 ## Format keputusan baru
 
 ```
