@@ -2,12 +2,12 @@
 
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
-**Terakhir diubah:** 2026-12-28
-**Tahap sekarang:** Home Tahap 3 sudah dibuat lokal atas arahan pemilik sambil menunggu bukti cron 2D. Menunggu review tampilan pemilik.
+**Terakhir diubah:** 2026-12-29
+**Tahap sekarang:** Tahap 4, tunggu persetujuan contoh Detail Project di tmp/detail.png sebelum implementasi.
 
 ## Udah jadi
 
-Vercel Hobby production READY dari commit 0bdfa70 di main lewat integrasi GitHub. Cron /api/cron/collect aktif dengan jadwal 0 1 * * * UTC. Uji manual lewat Vercel pada 28 Desember 2026 pukul 16.34 WIB berhasil untuk kedua metrik semua repo yang dilacak di Neon. Home belum di-push atau di-deploy.
+Cron /api/cron/collect aktif dengan jadwal 0 1 * * * UTC. Pada 29 Desember 2026, log request Vercel mencatat HTTP 204 pukul 08.21.55 WIB dan Neon mencatat kedua metrik berhasil pukul 08.22.06–08.22.54 WIB. Pemilik menyetujui Home adaptif.
 
 Home memakai data asli Neon dan profil publik GitHub. Migrasi 002-owner.sql dan 003-colors.sql sudah diterapkan di Neon dengan izin pemilik. Build, TypeScript dan 28 tes lulus termasuk isolasi data private dan batas 48 jam. Chrome lokal diuji pada 320, 390, 820, 1280 dan 1440 px. Filter, pencarian, urutan, login sementara, download backup dan logout berhasil. Angka Home cocok dengan Neon. Tangkapan layar lokal ada di tmp/ dan diabaikan Git.
 
@@ -19,9 +19,9 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Cek log Vercel dan waktu penarikan Neon untuk jendela otomatis pertama 29 Desember 2026 pukul 08.00–08.59 WIB (01.00–01.59 UTC). Backup masih manual. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
+Setelah contoh disetujui, hubungkan Home ke Detail Project dan uji pada tiga repo. Backup masih manual. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
-Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada. Tinjau Home bersama pemilik sebelum Tahap 4.
+Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada.
 
 ## Perlu ditanyain ke pemilik
 

@@ -82,6 +82,10 @@ Catatan di atas tetap sebagai riwayat. D-021 sudah disetujui. D-023 dikonfirmasi
 | D-052 | Animasi halus saat masuk dan berinteraksi, hormati reduced motion | Jaga karakter tenang referensi |
 | D-053 | Pemilik mengizinkan tiga tabel baru di Neon untuk sesi, batas percobaan login dan warna | Login dan warna konsisten lintas proses tanpa mengubah tabel statistik |
 
+### D-054 — Home selama graph belum tersedia
+
+Pemilik menyetujui tampilan adaptif pada 29 Desember 2026 karena ruang tengah bisa dipakai kompas dan catatan untuk sementara. Saat graph tersedia, keduanya kembali ke bawah angka clone sesuai home.jpg.
+
 ## Format keputusan baru
 
 ```

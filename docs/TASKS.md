@@ -25,7 +25,7 @@ Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 - [x] Export dan import statistik, termasuk perintah backup manual ke folder laptop di luar repo.
 - [x] Siapkan konfigurasi cron harian, endpoint terproteksi, dan logika cek keterlambatan di server. Uji lokal.
 - [x] Setelah pemilik OK deploy, aktifkan jadwal di hosting dengan Neon yang sama.
-- [ ] Buktikan minimal satu eksekusi otomatis lewat log Vercel dan catatan penarikan Neon. Uji manual tidak dihitung.
+- [x] Buktikan minimal satu eksekusi otomatis lewat log Vercel dan catatan penarikan Neon. Uji manual tidak dihitung.
 - [x] Test buat aturan simpan di `DATA.md`.
 
 **Selesai kalau:**
@@ -42,7 +42,7 @@ Paling mendesak. Hari yang udah lewat 14 hari nggak bisa balik.
 - [x] Profil, total, rentang waktu, batang harian, kompas, catatan tempel, project.
 - [x] Versi pengunjung dan versi pemilik, tombol "Tarik sekarang" khusus pemilik. Uji batas 48 jam termasuk saat collector mati.
 - [x] Tempat graph disiapin, tapi graph-nya dipasang di tahap 5.
-- [ ] Pemilik meninjau tampilan adaptif dan membandingkan dengan desain.
+- [x] Pemilik meninjau tampilan adaptif dan membandingkan dengan desain.
 
 **Selesai kalau:**
 - Dibandingin sebelahan sama `docs/desain/home.jpg`, pemilik bilang cocok.
