@@ -3,7 +3,7 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-31
-**Tahap sekarang:** Tahap 6C selesai lokal, tunggu tinjauan pemilik.
+**Tahap sekarang:** Tahap 6D selesai lokal, tunggu tinjauan pemilik.
 
 ## Tentang project
 
@@ -14,6 +14,10 @@ Rakitin adalah dashboard GitHub pribadi yang menyimpan statistik view dan clone 
 Di folder project dengan Node.js 22.18+ dan konfigurasi lokal yang sudah siap, jalankan npm ci lalu npm run dev. Untuk server penerima graph lokal di port 3105, ikuti graph-sync/README.md.
 
 ## Udah jadi
+
+Tahap 6D menguji tiga audit kecil di commit c940673. Keenam jawaban lulus, total token mentah dengan Graphify naik 7,87%. Penghematan belum terbukti. Uji paket konteks terpisah lulus. Lihat bagian Hasil ukur token dan docs/UJI-TOKEN.md.
+
+TypeScript, build, 82 tes Vitest dan 21 tes Python lulus. Saat mengulangi uji, simpan salinan di luar folder yang dipindai Vitest agar tes tidak terhitung berulang.
 
 Tahap 6C memasang database/005-positions.sql di Neon. Halaman Graph khusus pemilik membaca satu snapshot dan pendahulunya, menyimpan koordinat saat diperlukan dan membandingkan node serta garis sesuai filter. Posisi awal dihitung di server menggantikan Web Worker 5B. Slider mempertahankan kamera. Rapikan posisi meminta konfirmasi dan hanya bisa dijalankan dari commit terbaru. ID yang berubah bisa terbaca sebagai node hilang dan baru.
 
@@ -63,7 +67,7 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Bahas tiga tugas untuk pengukuran perbandingan token di 6D. Uji geser dan zoom di project terbesar saat sudah terhubung. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
+Tunggu persetujuan pemilik sebelum membahas Tahap 7. Uji geser dan zoom di project terbesar saat sudah terhubung. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
 Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada.
 
@@ -97,7 +101,36 @@ Graphify global 0.9.133 tetap terpasang. Gunakan .venv/Scripts/graphify.exe untu
 
 ## Hasil ukur token
 
-Diisi di tahap 6.
+31 Desember 2026. Protokol dan kunci penilaian dikunci di commit 968c6c2 sebelum uji. Enam sesi baru tanpa riwayat percakapan memakai gpt-6.3-astra, penalaran medium, salinan identik dari c940673 dan AGENTS.md yang sama. A tanpa graph. B memakai Graphify 0.9.136 dan pencarian teks. Hanya B diberi graph.json. Pembuatan graph, koordinasi sesi dan uji paket terpisah tidak masuk hitungan.
 
-| Tugas | Token tanpa graph | Token dengan graph | Hasil bener? |
-|---|---|---|---|
+| Tugas | A tanpa graph | B dengan graph | Selisih B − A | Lulus A / B |
+|---|---:|---:|---:|---|
+| 1. Ambang grafik mingguan | 95.720 | 120.914 | +25.194 | Ya / Ya |
+| 2. Verifikasi repo public | 121.177 | 120.883 | −294 | Ya / Ya |
+| 3. Dampak perubahan layout | 119.863 | 121.457 | +1.594 | Ya / Ya |
+| Total | 336.760 | 363.254 | +26.494 | 3/3 dan 3/3 |
+
+Token mentah adalah seluruh input, termasuk konteks berulang dan cache, ditambah output. Angka diambil dari total_token_usage terakhir di tiap sesi yang selesai. Jumlah last_token_usage per panggilan cocok dengan total untuk keempat penghitung. Output sudah mencakup penalaran. Kolom akhir mengurangi input cache dari total mentah.
+
+| Sesi | Panggilan model | Input | Input cache | Output | Total mentah | Tanpa input cache |
+|---|---:|---:|---:|---:|---:|---:|
+| A1 | 4 | 95.248 | 69.715 | 472 | 95.720 | 26.005 |
+| B1 | 5 | 120.309 | 116.119 | 605 | 120.914 | 4.795 |
+| B2 | 5 | 120.353 | 116.691 | 530 | 120.883 | 4.192 |
+| A2 | 5 | 120.657 | 116.996 | 520 | 121.177 | 4.181 |
+| A3 | 5 | 119.348 | 116.141 | 515 | 119.863 | 3.722 |
+| B3 | 5 | 120.878 | 116.740 | 579 | 121.457 | 4.717 |
+| A | 14 | 335.253 | 302.852 | 1.507 | 336.760 | 33.908 |
+| B | 15 | 361.540 | 349.550 | 1.714 | 363.254 | 13.704 |
+
+**Interpretasi.** A1 memulai panggilan pertama dengan nol token cache. Lima sesi lain masing-masing sudah memperoleh 22.018 token cache pada panggilan pertama. Selisih awal ini lebih besar daripada selisih total tanpa cache sebesar 20.204 token. Turunnya angka tanpa cache sebesar 59,58% tidak bisa diatribusikan ke Graphify. Pada dua pasangan yang cache awalnya sama, A2+A3 memakai 7.903 dan B2+B3 memakai 8.909 token di luar cache. Ini pemeriksaan tambahan, semua pasangan tetap masuk hasil utama. B1 juga memakai satu panggilan lebih banyak dan menyumbang 25.194 dari 26.494 token kenaikan mentah. Satu pasangan per soal di satu repo belum cukup untuk menyimpulkan efek umum, biaya atau kecepatan.
+
+**File yang dibaca.** Semua sesi membaca AGENTS.md serta cuplikan atau hasil pencarian docs/STATUS.md, docs/TASKS.md dan docs/DECISIONS.md. B1–B3 juga memakai graphify-out/graph.json lewat Graphify. Daftar di bawah mencakup isi yang dibuka dan baris yang muncul dari pencarian. Nama yang hanya muncul sebagai referensi Graphify atau daftar path tidak dihitung sebagai isi file.
+
+- A1 dan B1 membaca app/Chart.tsx, app/Home.tsx, tests/chart.test.ts dan app/home-data.ts. A1 juga melihat baris app/graph/renderer.ts. B1 memeriksa dampak app/home-data.ts dan app/Chart.tsx. Keduanya menemukan 180 hari harian, 181 mingguan, chartIsWeekly, judul Home, chartBuckets dan tes ambang.
+- A2 dan B2 membaca database/public.ts, app/home-data.ts, app/home-graph.ts dan app/project/data.ts. A2 juga melihat baris collector/collect.ts, database/001-traffic.sql, database/backup.ts, app/graph/data.ts dan app/graph/history-data.ts. B2 memeriksa dampak empat file sasaran. Keduanya menemukan keempat syarat SQL dan pengecualian pemilik.
+- A3 dan B3 membaca app/graph/positions.ts, app/graph/history-data.ts, tests/graph-layout.test.ts dan tests/history-data.test.ts. B3 memeriksa dampak positions.ts. Keduanya menemukan tiga pemanggil langsung di tingkat file, syarat posisi kosong atau penataan ulang serta penggunaan kembali posisi tersimpan.
+
+**Pelaksanaan.** Percobaan awal A1 melalui Codex CLI gagal membuat proses baca di sandbox Windows. Tidak ada file terbaca atau jawaban substantif. Sebanyak 107.764 token percobaan teknis itu dikeluarkan. Seluruh enam sesi terukur dijalankan di Codex desktop sebagai agent baru tanpa mewarisi percakapan. Sesi dimulai sesuai urutan protokol, sebagian waktunya tumpang tindih. Prompt hanya berbeda pada direktori A/B dalam tiap pasangan. Pemeriksaan perintah menunjukkan tidak ada pemakaian memori, web atau agent lanjutan dalam keenam sesi. Tidak ada jawaban substantif yang diulang.
+
+**Uji paket.** Agent ketujuh hanya membaca Markdown hasil makePacket dari snapshot Neon c940673 (perkiraan lokal 3.987 token). Agent menjelaskan dashboard statistik GitHub, peta kode dan dampak, tahap 6C selesai serta rencana pengukuran 6D. Agent juga membedakan nama repo dari nama produk. Setelah mendapat akses folder, agent memeriksa SHA checkout dan graph, lalu menjalankan `graphify affected "app/graph/positions.ts"`. Semua 7 baris cocok dengan pemeriksaan terpisah, termasuk urutan, relasi, file dan nomor baris.
