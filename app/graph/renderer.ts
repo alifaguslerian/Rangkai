@@ -72,9 +72,39 @@ export function mount(
   const context = paths.getContext('2d')
   // Sigma's standard edge program draws solid lines. Paint only the
   // traversed edges here so inferred routes stay dashed during pan and zoom.
+  function drawChanges() {
+    const changes = current?.changes
+    if (!changes || !context) return
+    for (const link of changes.minus) {
+      const a = sigma.getNodeDisplayData(link.source), b = sigma.getNodeDisplayData(link.target)
+      if (!a || !b) continue
+      const start = sigma.framedGraphToViewport(a), end = sigma.framedGraphToViewport(b)
+      context.strokeStyle = '#b44c3e90'
+      context.lineWidth = 1
+      context.setLineDash([3, 4])
+      context.beginPath()
+      context.moveTo(start.x, start.y)
+      context.lineTo(end.x, end.y)
+      context.stroke()
+    }
+    for (const nodes of [changes.added, changes.removed]) {
+      const removed = nodes === changes.removed
+      context.strokeStyle = removed ? '#ae4e40' : '#318064'
+      context.lineWidth = 1.4
+      context.setLineDash(removed ? [3, 2] : [])
+      for (const id of nodes.keys()) {
+        const node = sigma.getNodeDisplayData(id)
+        if (!node) continue
+        const point = sigma.framedGraphToViewport(node)
+        context.beginPath()
+        context.arc(point.x, point.y, sigma.scaleSize(node.size) + 2.7, 0, Math.PI * 2)
+        context.stroke()
+      }
+    }
+  }
   function drawImpact() {
     const hits = current?.hits
-    if (!context || !hits?.length) return
+    if (!context || paths.hidden) return
     const ratio = window.devicePixelRatio || 1
     const width = Math.round(el.clientWidth * ratio),
       height = Math.round(el.clientHeight * ratio)
@@ -84,6 +114,7 @@ export function mount(
     }
     context.setTransform(ratio, 0, 0, ratio, 0, 0)
     context.clearRect(0, 0, el.clientWidth, el.clientHeight)
+    if (!hits) return drawChanges()
     for (const hit of hits) {
       const a = sigma.getNodeDisplayData(hit.id),
         b = sigma.getNodeDisplayData(hit.edge.target)
@@ -178,15 +209,17 @@ export function mount(
   const leave = () => hover(null)
   el.addEventListener('pointermove', pointer)
   el.addEventListener('pointerleave', leave)
-  sigma.on('clickNode', ({ node }) => select(node))
+  sigma.on('clickNode', ({ node }) => { if (current?.nodes.has(node)) select(node) })
   sigma.on('clickStage', ({ event }) => {
     const hit = nearby(event, 12)
-    if (hit) select(hit)
+    if (hit && current?.nodes.has(hit)) select(hit)
   })
 
   function update(scene: Scene, selected: string | null, group: number | null) {
+    const keepCamera = current && current.sha !== scene.sha
+    const changes = !selected && group === null ? scene.changes : undefined
     current = scene
-    paths.hidden = !scene.hits?.length
+    paths.hidden = !scene.hits?.length && !changes
     chosen = selected
     section = group
     hover(null)
@@ -244,6 +277,10 @@ export function mount(
           : ink(n.color, active(n.id) ? 1 : 0.16),
       })
     }
+    changes?.removed.forEach(n => {
+      graph.addNode(n.id, { ...base(n), size: Math.max(1.6, n.size * factor), color: ink('#ba5848', .34) })
+    })
+    const addedEdges = new Set(changes?.plus)
     for (const l of scene.links) {
       const n = scene.nodes.get(l.source)!
       if (scene.hits && steps.has(l.source) && focus?.has(l.target)) continue
@@ -255,11 +292,13 @@ export function mount(
           : n.community === scene.nodes.get(l.target)?.community
             ? 0.6
             : 0.47
-      graph.addDirectedEdge(l.source, l.target, { color: ink(n.color, alpha), size: strong ? 2 : 1.35 })
+      graph.addDirectedEdge(l.source, l.target, {
+        color: addedEdges.has(l) ? '#509879' : ink(n.color, alpha), size: strong ? 2 : 1.35,
+      })
     }
     sigma.setCustomBBox({ x: [0, width], y: [0, height] })
     sigma.refresh()
-    camera.setState({
+    if (!keepCamera) camera.setState({
       x: 0.5 + (center.x - width / 2) / 1360,
       y: 0.5 + (center.y - height / 2) / 1360 - (mobile && main ? 0.18 : 0),
       ratio: main ? (mobile ? 0.96 : 0.76) : group !== null ? 0.54 : 1,

@@ -3,7 +3,7 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-31
-**Tahap sekarang:** Tahap 6B selesai lokal, tunggu tinjauan pemilik.
+**Tahap sekarang:** Tahap 6C selesai lokal, tunggu tinjauan pemilik.
 
 ## Tentang project
 
@@ -14,6 +14,12 @@ Rakitin adalah dashboard GitHub pribadi yang menyimpan statistik view dan clone 
 Di folder project dengan Node.js 22.18+ dan konfigurasi lokal yang sudah siap, jalankan npm ci lalu npm run dev. Untuk server penerima graph lokal di port 3105, ikuti graph-sync/README.md.
 
 ## Udah jadi
+
+Tahap 6C memasang database/005-positions.sql di Neon. Halaman Graph khusus pemilik membaca satu snapshot dan pendahulunya, menyimpan koordinat saat diperlukan dan membandingkan node serta garis sesuai filter. Posisi awal dihitung di server menggantikan Web Worker 5B. Slider mempertahankan kamera. Rapikan posisi meminta konfirmasi dan hanya bisa dijalankan dari commit terbaru. ID yang berubah bisa terbaca sebagai node hilang dan baru.
+
+Perintah history di graph-sync/README.md memproses hingga 50 commit secara merata di jalur first-parent secara default. Rekonstruksi Rakitin sebelum commit 6C mencakup 19 dari 19 commit. Dari 6.778 kemunculan, 705 ID unik dan 6.073 kemunculan ulang memiliki koordinat tetap, termasuk saat muat ulang. Tiga penghapusan terdeteksi. Riwayat dashboard diurutkan menurut waktu commit, lalu waktu penerimaan dan SHA. Perubahan di antara snapshot yang tidak tersimpan tidak ditampilkan satu per satu.
+
+Build, TypeScript, 82 tes Vitest dan 21 tes Python lulus. Chrome lokal dengan sesi sementara diuji pada 320, 390, 820 dan 1440 px. Pengunjung mendapat 404. Zoom 125% dan kanvas tetap saat berpindah. Rincian perubahan, kembali ke terbaru, pembatalan penataan dan panel dampak diuji. Penataan ulang diuji di tabel sementara dengan rollback. Screenshot di tmp/history-*.png.
 
 Tahap 6B menambahkan `& $python $sync init` untuk menyiapkan AGENTS.md, docs/STATUS.md dan docs/DECISIONS.md di repo Git tujuan. Perintah ini hanya membuat file baru dengan mode eksklusif. Dokumen di root mendapat prioritas. File yang dihapus tetapi masih tercatat di index atau HEAD dilewati. Usulan aturan Graphify untuk AGENTS.md lama hanya muncul di terminal. Panduan di graph-sync/README.md.
 
@@ -57,7 +63,7 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Bahas penyimpanan koordinat tetap sesuai D-061 sebelum implementasi riwayat di 6C. Pengukuran perbandingan token menunggu 6D. Uji geser dan zoom di project terbesar saat sudah terhubung. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
+Bahas tiga tugas untuk pengukuran perbandingan token di 6D. Uji geser dan zoom di project terbesar saat sudah terhubung. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
 Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada.
 

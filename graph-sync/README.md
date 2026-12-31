@@ -27,11 +27,27 @@ Isi deskripsi, cara menjalankan, progres dan langkah berikutnya di STATUS.md. Ca
 
 ## Hubungkan dan sinkronkan project
 
-1. Terapkan `database/004-graphs.sql` setelah skema statistik. Pastikan collector sudah mengenali repo lewat origin GitHub.
+1. Terapkan `database/004-graphs.sql` lalu `database/005-positions.sql` setelah skema statistik. Pastikan collector sudah mengenali repo lewat origin GitHub.
 2. Buat dua kunci acak berbeda, masing-masing minimal 32 karakter. Simpan `GRAPH_SYNC_KEY` dan `BACKUP_SYNC_KEY` di environment server dan di `.env` lokal Rakitin. Jangan taruh di repo yang dilacak. Set `RAKITIN_URL` di laptop ke URL HTTPS dashboard. Untuk lokal pakai `http://127.0.0.1:3105` dengan `npm run start -- -H 127.0.0.1 -p 3105` setelah build.
 3. Buka folder project yang dipilih di shell yang sama. Jalankan `& $python $sync connect`. Snapshot HEAD dikirim dulu. Jika berhasil, hook post-commit, post-merge dan post-rewrite dipasang. Hook lama tetap dijalankan dari file berakhiran .before-rakitin. Instalasi menolak hook Graphify ganda dan direktori hook bersama di luar Git.
 4. `& $python $sync measure` mengukur HEAD tanpa mengirim. `& $python $sync sync` mengirim ulang antrean dan HEAD. Jika origin berubah, periksa antrean di direktori Git sebelum menghubungkan ulang. Kiriman tertunda diproses lagi pada pemicu berikutnya.
 5. `& $python $sync backup` mengecek jadwal. Tambahkan `--force` untuk mengunduh sekarang. `& $python $sync schedule` mendaftarkan Rakitin-WeeklyBackup di Windows sekali saja. Cek harian pukul 09.00 waktu laptop dan saat laptop aktif kembali, unduh bila sudah tujuh hari. Untuk macOS/Linux jadwalkan perintah backup harian via launchd/cron dengan path absolut. Jika server lokal menolak koneksi, gunakan exporter Node lokal dengan DATABASE_URL. Untuk HTTPS yang gagal, tunggu percobaan berikutnya. Arsip di Documents/Rakitin/backups bisa memuat data privat dan tidak terenkripsi.
+
+## Rekonstruksi riwayat project lama
+
+Di repo tujuan, cek SHA yang akan diproses dengan `& $python $sync history --dry-run`. Perintah ini hanya membaca daftar commit lokal. Periksa juga isi dokumen lama sebelum mengirim, termasuk informasi yang sudah dihapus dari versi terbaru.
+
+Untuk mengisi riwayat dashboard, gunakan konfigurasi yang sama dengan `connect`, lalu jalankan dari repo tujuan.
+
+```powershell
+& $python $sync history
+```
+
+Secara default, sampai 50 commit dipilih merata dari yang tertua sampai HEAD mengikuti orang tua pertama tiap merge (`--first-parent`). Hanya commit yang tersedia di laptop yang bisa dipilih. Gunakan `--limit 10` untuk memilih sampai sepuluh commit atau `--limit 1` untuk HEAD saja. Opsi ini juga berlaku bersama `--dry-run`.
+
+Setiap SHA diproses di worktree sementara dengan `graphify update . --history --force`. Riwayat Graphify untuk rekonstruksi terpisah dari antrean dan history.json milik hook. Kiriman hanya berupa snapshot terkompresi tiap commit. Dashboard mempertahankan snapshot yang sudah ada untuk SHA yang sama.
+
+Kalau proses berhenti, periksa SHA terakhir dan pesan kesalahan lalu jalankan ulang perintah yang sama. Commit yang berhasil sebelumnya tetap tersimpan. Selisih antar-snapshot terpilih bisa mencakup lebih dari satu commit.
 
 ## Batas
 

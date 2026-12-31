@@ -79,7 +79,7 @@ def upload(url, key, name, sha, data):
     raise ValueError("Server belum mengonfirmasi snapshot.")
 
 
-def build(root, name, sha, history=None):
+def build(root, name, sha, history=None, *, force=False):
     timestamp = git(root, "show", "-s", "--format=%cI", sha)
     exe = Path(sys.executable).with_name("graphify.exe" if os.name == "nt" else "graphify")
     with tempfile.TemporaryDirectory(prefix="rakitin-") as tmp:
@@ -96,7 +96,10 @@ def build(root, name, sha, history=None):
             # Only committed files are checked out. Never forward dashboard credentials.
             env = {k: v for k, v in os.environ.items() if k not in
                    ("GRAPH_SYNC_KEY", "BACKUP_SYNC_KEY", "DATABASE_URL", "GITHUB_TOKEN", "CRON_SECRET", "OWNER_PASSWORD_HASH")}
-            subprocess.run([str(exe), "update", ".", "--history"], cwd=checkout, env=env,
+            command = [str(exe), "update", ".", "--history"]
+            if force:
+                command.append("--force")
+            subprocess.run(command, cwd=checkout, env=env,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, timeout=900)
             result = snapshot(checkout, name, sha, timestamp)
             if history:
@@ -145,13 +148,70 @@ def sync(root, queued=False, measure=False):
             print(f"{item.name[:8]} tersimpan: {nodes} node, {links} garis, {len(data)} byte gzip")
 
 
+def sample_commits(commits, limit):
+    if limit < 1:
+        raise ValueError("Gunakan --limit minimal 1.")
+    if len(commits) <= limit:
+        return commits
+    if limit == 1:
+        return commits[-1:]
+    return [commits[round(i * (len(commits) - 1) / (limit - 1))] for i in range(limit)]
+
+
+def reconstruct(root, limit=50, dry_run=False):
+    try:
+        commits = git(root, "rev-list", "--reverse", "--first-parent", "HEAD").splitlines()
+    except subprocess.CalledProcessError:
+        raise ValueError("Riwayat belum bisa dibaca. Periksa commit HEAD di repo ini.") from None
+    selected = sample_commits(commits, limit)
+    print(f"Terpilih {len(selected)} dari {len(commits)} commit di jalur utama HEAD.")
+    if dry_run:
+        for sha in selected:
+            print(sha)
+        return
+
+    name = origin(root)
+    binding = hooks.queue_dir(root).parent / "origin"
+    if binding.exists() and binding.read_text().strip().lower() != name.lower():
+        raise ValueError("Origin berubah. Periksa repo tujuan sebelum merekonstruksi riwayat.")
+    url, key = settings("GRAPH_SYNC_KEY")
+    # The hook owns its own queue and history. Replay the selected SHAs into
+    # a different history file so a concurrent commit cannot interleave.
+    with tempfile.TemporaryDirectory(prefix="rakitin-history-") as tmp:
+        history = Path(tmp) / "history.json"
+        for index, sha in enumerate(selected, 1):
+            step = f"[{index}/{len(selected)}] {sha[:8]}"
+            try:
+                data, nodes, links = build(root, name, sha, history, force=True)
+            except (OSError, subprocess.SubprocessError, KeyError):
+                raise ValueError(f"{step} gagal dibangun. Periksa Git dan Graphify 0.9.136.") from None
+            except ValueError as exc:
+                raise ValueError(f"{step} gagal dibangun. {exc}") from None
+            try:
+                upload(url, key, name, sha, data)
+            except OSError:
+                raise ValueError(f"{step} gagal dikirim. Periksa koneksi lalu ulangi history.") from None
+            except ValueError as exc:
+                raise ValueError(f"{step} gagal dikirim. {exc}") from None
+            print(f"{step} dikonfirmasi. {nodes} node, {links} garis.", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["init","connect","hook","sync","measure","backup","schedule"])
+    parser.add_argument("action", choices=["init","connect","hook","sync","measure","backup","schedule","history"])
+    parser.add_argument("--limit", type=int, help="Jumlah maksimum commit history (default 50)")
+    parser.add_argument("--dry-run", action="store_true", help="Tampilkan SHA history tanpa membangun atau mengirim")
     parser.add_argument("--queued", action="store_true")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
-    if args.action == "init":
+    if args.action != "history" and (args.dry_run or args.limit is not None):
+        parser.error("--dry-run dan --limit hanya berlaku untuk history.")
+    if args.action == "history":
+        if args.force or args.queued:
+            parser.error("history tidak menerima --force atau --queued.")
+        root = Path(git(Path.cwd(), "rev-parse", "--show-toplevel"))
+        reconstruct(root, 50 if args.limit is None else args.limit, args.dry_run)
+    elif args.action == "init":
         if args.force or args.queued:
             parser.error("init tidak menerima --force atau --queued.")
         initialize(Path(git(Path.cwd(), "rev-parse", "--show-toplevel")))

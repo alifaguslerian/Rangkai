@@ -34,18 +34,24 @@ export async function readSnapshot(db: Client, name: string): Promise<Snapshot |
   const row = rows[0]
   if (!row) return null
   if (!row.commit_sha || !row.payload_gzip) return undefined
+  return decodeSnapshot(row.full_name, row.commit_sha, row.payload_gzip)
+}
 
+export async function decodeSnapshot(repo: string, sha: string, payload: Buffer): Promise<Snapshot> {
   // Isi snapshot sudah divalidasi saat diunggah.
-  const bytes = await decompress(row.payload_gzip, { maxOutputLength: 64 * 1024 * 1024 })
+  const bytes = await decompress(payload, { maxOutputLength: 64 * 1024 * 1024 })
   const data = JSON.parse(bytes.toString('utf8'))
-  if (data.graph?.schema_version !== 1 || data.built_at_commit !== row.commit_sha)
+  if (data.graph?.schema_version !== 1 || data.built_at_commit !== sha)
     throw new Error('Snapshot graph tidak sesuai.')
-  return { ...data, repo: row.full_name, sha: row.commit_sha }
+  return { ...data, repo, sha }
 }
 
 export async function readGraph(db: Client, name: string): Promise<GraphData | null | undefined> {
   const data = await readSnapshot(db, name)
-  if (!data) return data
+  return data && graphProjection(data)
+}
+
+export function graphProjection(data: Snapshot): GraphData {
   return {
     repo: data.repo,
     sha: data.sha,

@@ -1,10 +1,12 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { adjacent, makeScene, type Group, type Point, type Scene } from './scene'
+import { adjacent, makeScene, type Group, type Scene } from './scene'
+import Timeline, { useTimeline, type TimelineState } from './Timeline'
+import { compareScenes } from './history-diff'
 import { affected } from './impact'
 import ImpactPanel from './ImpactPanel'
-import type { GraphData, GraphNode } from './types'
+import type { GraphNode } from './types'
 import type { MapView, Tip } from './renderer'
 import './explorer.css'
 
@@ -17,56 +19,19 @@ function Back({ name }: { name: string }) {
 }
 
 export default function Explorer({ name }: { name: string }) {
-  const [snapshot, setSnapshot] = useState<{ data: GraphData; points: Point[] }>()
-  const [message, setMessage] = useState('Memuat graph…')
-  useEffect(() => {
-    const request = new AbortController()
-    let worker: Worker | undefined
-    const failure = () => {
-      if (!request.signal.aborted) setMessage('Graph gagal dimuat. Coba muat ulang halaman.')
-    }
-    async function load() {
-      const res = await fetch('/api/graph/' + encodeURIComponent(name), {
-        cache: 'no-store',
-        signal: request.signal,
-      })
-      if (res.status === 204)
-        return setMessage('Belum ada graph. Hubungkan project ini lewat graph-sync di laptop.')
-      if (res.status === 404) return setMessage('Project nggak ditemukan.')
-      if (!res.ok) return failure()
-      const data: GraphData = await res.json()
-      if (request.signal.aborted) return
-      if (!data.nodes.length) return setMessage('Snapshot ini belum punya node.')
-      worker = new Worker(new URL('./layout.worker.ts', import.meta.url))
-      worker.onerror = failure
-      worker.onmessage = ({ data: points }: MessageEvent<Point[]>) => {
-        setSnapshot({ data, points })
-        worker?.terminate()
-      }
-      worker.postMessage(data)
-    }
-    void load().catch(failure)
-    const restore = (e: PageTransitionEvent) => {
-      if (e.persisted) location.reload()
-    }
-    window.addEventListener('pageshow', restore)
-    return () => {
-      request.abort()
-      worker?.terminate()
-      window.removeEventListener('pageshow', restore)
-    }
-  }, [name])
+  const state = useTimeline(name)
+  const { snapshot, message } = state
   return (
     <div className="graphPage">
       {snapshot ? (
-        <Workspace {...snapshot} name={name} />
+        <Workspace state={state} name={name} />
       ) : (
         <>
           <header>
             <Back name={name} />
           </header>
           <main className="message" role="status">
-            {message}
+            {message || 'Memuat graph…'}
           </main>
         </>
       )}
@@ -92,7 +57,8 @@ function Tag({ group }: { group: Group }) {
   )
 }
 
-function Workspace({ data, points, name }: { data: GraphData; points: Point[]; name: string }) {
+function Workspace({ state, name }: { state: TimelineState; name: string }) {
+  const { data, points, previous } = state.snapshot!
   const storage = 'graph-names:' + data.repo.toLowerCase()
   const [aliases, setAliases] = useState<Record<string, string>>(() => {
     try {
@@ -110,14 +76,25 @@ function Workspace({ data, points, name }: { data: GraphData; points: Point[]; n
   const [scale, setScale] = useState(100)
   const [view, setView] = useState<MapView>()
   const [impact, setImpact] = useState(false)
+  const [shown, setShown] = useState(data.sha)
+  if (shown !== data.sha) {
+    setShown(data.sha)
+    setImpact(false)
+    setSelected(null)
+    setSection(null)
+    setQuery('')
+  }
   const hits = useMemo(
     () => (impact && selected && data.impactVersion === 1 ? affected(data, selected) : undefined),
     [data, impact, selected],
   )
-  const scene = useMemo(
-    () => makeScene(data, points, aliases, config, external, hits),
-    [data, points, aliases, config, external, hits],
-  )
+  const baseline = useMemo(() => makeScene(data, points, aliases, config, external),
+    [data, points, aliases, config, external])
+  const changes = useMemo(() => previous && compareScenes(baseline,
+    makeScene(previous.data, previous.points, aliases, config, external)),
+    [baseline, previous, aliases, config, external])
+  const scene = useMemo(() => hits ? { ...makeScene(data, points, aliases, config, external, hits), sha: data.sha }
+    : { ...baseline, changes, sha: data.sha }, [baseline, changes, data, points, aliases, config, external, hits])
   const node = selected ? scene.nodes.get(selected) : null
   const group = section !== null && scene.groups.has(section) ? section : null
   const matches = query.trim()
@@ -227,9 +204,7 @@ function Workspace({ data, points, name }: { data: GraphData; points: Point[]; n
         </div>
       </header>
       <main>
-        {!scene.nodes.size ? (
-          <p className="message">Aktifkan konfigurasi atau library untuk melihat node.</p>
-        ) : boxes ? (
+        {boxes ? (
           <div id="parts">
             {[...scene.groups].map(([id, part]) => (
               <div key={id} className="box">
@@ -265,6 +240,9 @@ function Workspace({ data, points, name }: { data: GraphData; points: Point[]; n
             scale={setScale}
             ready={setView}
           />
+        )}
+        {!scene.nodes.size && (boxes || !changes?.removed.size) && (
+          <p className="empty-history">{data.nodes.length ? 'Aktifkan konfigurasi atau library untuk melihat node.' : 'Snapshot ini belum punya node.'}</p>
         )}
         {node && related && !boxes && (
           <aside key={node.id + String(impact)}>
@@ -327,6 +305,7 @@ function Workspace({ data, points, name }: { data: GraphData; points: Point[]; n
           </aside>
         )}
       </main>
+      <Timeline state={state} changes={changes} />
       <footer>
         <div className="filters">
           <label>
@@ -406,13 +385,15 @@ function Canvas({
   const [view, setView] = useState<MapView>()
   const [error, setError] = useState(false)
   const [tip, setTip] = useState<Tip | null>(null)
+  const onSelect = useRef(select)
+  useEffect(() => { onSelect.current = select }, [select])
   useEffect(() => {
     let disposed = false,
       renderer: MapView | undefined
     import('./renderer')
       .then(({ mount }) => {
         if (!disposed && el.current) {
-          renderer = mount(el.current, select, setTip, scale)
+          renderer = mount(el.current, id => onSelect.current(id), setTip, scale)
           setView(renderer)
           ready(renderer)
         }
@@ -425,11 +406,11 @@ function Canvas({
       renderer?.kill()
       ready(undefined)
     }
-  }, [select, scale, ready])
+  }, [scale, ready])
   useEffect(() => {
     view?.update(scene, selected, section)
   }, [view, scene, selected, section])
-  const n = tip && scene.nodes.get(tip.id)
+  const n = tip && (scene.nodes.get(tip.id) ?? scene.changes?.removed.get(tip.id))
   if (error) return <p className="message">Graph gagal dibuka. Pastikan WebGL aktif di browser.</p>
   return (
     <div className="stage">
@@ -442,7 +423,8 @@ function Canvas({
         >
           {n.label}
           <small>
-            <Tag group={scene.groups.get(n.community)!} />
+            {scene.changes?.removed.has(n.id) ? 'Hilang · ' + n.source_file :
+              <>{scene.changes?.added.has(n.id) && 'Baru · '}<Tag group={scene.groups.get(n.community)!} /></>}
           </small>
         </div>
       )}

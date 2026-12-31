@@ -1,5 +1,6 @@
 import type { GraphData, GraphNode } from './types.ts'
 import type { Hit } from './impact.ts'
+import type { Changes } from './history-diff.ts'
 
 const colors = ['#7498D6', '#6EBBA9', '#F4A351', '#E98375', '#B079B0', '#85B382', '#F4BE51']
 export const libraryColor = '#AA9486'
@@ -7,6 +8,8 @@ export const libraryColor = '#AA9486'
 export type Point = { x: number; y: number }
 export type Group = { key: string; name: string; color: string; size: number }
 export type Scene = {
+  changes?: Changes
+  sha?: string
   hits?: Hit[]
   nodes: Map<string, GraphNode & Point & { color: string; size: number }>
   links: GraphData['links']

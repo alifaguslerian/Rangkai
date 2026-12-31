@@ -419,6 +419,95 @@
     min-width: 0;
     position: relative;
   }
+  .empty-history {
+    position: absolute;
+    inset: 42% 0 auto;
+    text-align: center;
+    pointer-events: none;
+  }
+  .history {
+    margin: 0 4.45% 10px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .history-info, .scrubber {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .history strong { color: var(--ink); font-weight: 570 }
+  .history button { min-height: 30px }
+  .history button:disabled { cursor: default; text-decoration: none; opacity: .4 }
+  .scrubber button { width: 30px; font-size: 20px }
+  .track { position: relative; flex: 1; min-width: 0; display: flex }
+  .ticks {
+    position: absolute;
+    inset: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .ticks i { width: 4px; height: 4px; border-radius: 50%; background: #aa9486 }
+  .scrubber input {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+    margin: 0;
+    height: 28px;
+    appearance: none;
+    background: linear-gradient(#aa9486, #aa9486) center / 100% 1px no-repeat;
+  }
+  .scrubber input::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--gold);
+  }
+  .scrubber input::-moz-range-thumb { background: var(--ink); border-radius: 50% }
+  .added { color: #25654f }
+  .removed { color: #a33e33 }
+  .delta { position: relative }
+  .delta summary { list-style: none; cursor: pointer }
+  .delta summary:hover { text-decoration: underline; text-underline-offset: 4px }
+  .delta > div {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(100% + 8px);
+    z-index: 4;
+    width: min(370px, 87vw);
+    max-height: 48dvh;
+    padding: 16px 20px;
+    background: var(--paper);
+    border: 1px solid #aa948688;
+    overflow: auto;
+    overflow-wrap: anywhere;
+  }
+  .delta p { margin: 6px 0 12px }
+  .delta small { display: block }
+  @media (max-width: 850px) {
+    .history { font-size: 12px; margin: 0 5% 4px }
+    .history-info { flex-wrap: wrap; gap: 0 8px }
+    .history-info > div:first-child { width: 100% }
+    .history-info > div[role=status] { min-width: 0; flex: 1 }
+    .delta > div { left: 0; transform: none }
+    .scrubber { gap: 6px }
+  }
+  @media (max-width: 750px) {
+    .history-info button span, footer > span { display: none }
+    .history-info button::first-letter { text-transform: uppercase }
+  }
+  @media (max-width: 390px) {
+    .history, footer { font-size: 11px }
+    .filters, .zoom { gap: 6px }
+    .filters label { gap: 4px }
+    .zoom output { width: 32px }
+  }
   #scene {
     position: relative;
   }

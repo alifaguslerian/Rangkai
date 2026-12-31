@@ -122,6 +122,10 @@ Pada 31 Desember 2026 pemilik memilih B untuk 6A. Pertahankan enam bagian dan pe
 
 Pada 31 Desember 2026 pemilik menerima 6A dan menyetujui perintah init untuk 6B. Buat hanya dokumen yang belum ada agar catatan dan aturan lama tetap utuh. Kalau AGENTS.md sudah ada, tampilkan usulan aturan Graphify yang belum terdeteksi di terminal untuk ditinjau pemilik.
 
+### D-064 — Posisi graph di Neon
+
+Pada 31 Desember 2026 pemilik memilih B dan mengizinkan tabel graph_positions untuk menyimpan satu pasangan koordinat per ID node per repo. D-061 berlaku lintas perangkat tanpa menyalin koordinat ke tiap snapshot. Rapikan posisi hanya setelah konfirmasi pemilik dan berlaku untuk seluruh riwayat.
+
 ## Format keputusan baru
 
 ```
