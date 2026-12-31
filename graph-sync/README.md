@@ -11,6 +11,22 @@ $sync = (Resolve-Path graph-sync\rakitin.py).Path
 
 Di macOS atau Linux gunakan path absolut ke `.venv/bin/python` dan `graph-sync/rakitin.py`.
 
+## Siapkan dokumen project
+
+Setelah menyiapkan `$python` dan `$sync` di atas, pindah ke repo Git tujuan dalam sesi PowerShell yang sama. Jalankan perintah berikut dari root atau subfolder repo.
+
+```powershell
+& $python $sync init
+```
+
+Perintah ini bisa dijalankan sebelum ada commit atau remote. File baru dibuat di root repo sebagai `AGENTS.md`, `docs/STATUS.md` dan `docs/DECISIONS.md`. Kalau STATUS atau DECISIONS sudah ada di root, file itu mendapat prioritas seperti saat membuat snapshot. File yang sudah ada, termasuk file kosong, tetap utuh. File yang dihapus tetapi masih tercatat di index Git atau HEAD juga dilewati.
+
+Kalau aturan Graphify di AGENTS.md belum terdeteksi, baca usulan di terminal dan pilih sendiri yang cocok. Tidak ada aturan yang ditambahkan otomatis ke file lama. Kalau lokasi tujuan berupa tautan atau junction, periksa jalurnya dulu.
+
+Isi deskripsi, cara menjalankan, progres dan langkah berikutnya di STATUS.md. Catat keputusan yang sudah disetujui beserta alasannya di DECISIONS.md, mulai dari D-001. Periksa perubahan dengan `git status` dan baca dokumen sebelum commit. Hindari isi rahasia karena STATUS dan DECISIONS ikut dalam snapshot. Perintah init tidak melakukan staging, commit, memasang hook atau mengirim data.
+
+## Hubungkan dan sinkronkan project
+
 1. Terapkan `database/004-graphs.sql` setelah skema statistik. Pastikan collector sudah mengenali repo lewat origin GitHub.
 2. Buat dua kunci acak berbeda, masing-masing minimal 32 karakter. Simpan `GRAPH_SYNC_KEY` dan `BACKUP_SYNC_KEY` di environment server dan di `.env` lokal Rakitin. Jangan taruh di repo yang dilacak. Set `RAKITIN_URL` di laptop ke URL HTTPS dashboard. Untuk lokal pakai `http://127.0.0.1:3105` dengan `npm run start -- -H 127.0.0.1 -p 3105` setelah build.
 3. Buka folder project yang dipilih di shell yang sama. Jalankan `& $python $sync connect`. Snapshot HEAD dikirim dulu. Jika berhasil, hook post-commit, post-merge dan post-rewrite dipasang. Hook lama tetap dijalankan dari file berakhiran .before-rakitin. Instalasi menolak hook Graphify ganda dan direktori hook bersama di luar Git.

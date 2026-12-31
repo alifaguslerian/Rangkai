@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from urllib.request import Request, build_opener
 
 import hooks
+from project_init import initialize
 from snapshot import snapshot
 import weekly
 
@@ -146,11 +147,15 @@ def sync(root, queued=False, measure=False):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["connect","hook","sync","measure","backup","schedule"])
+    parser.add_argument("action", choices=["init","connect","hook","sync","measure","backup","schedule"])
     parser.add_argument("--queued", action="store_true")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
-    if args.action == "backup":
+    if args.action == "init":
+        if args.force or args.queued:
+            parser.error("init tidak menerima --force atau --queued.")
+        initialize(Path(git(Path.cwd(), "rev-parse", "--show-toplevel")))
+    elif args.action == "backup":
         print(weekly.backup(*settings("BACKUP_SYNC_KEY"), force=args.force) or "Backup belum jatuh tempo.")
     elif args.action == "schedule":
         settings("BACKUP_SYNC_KEY")

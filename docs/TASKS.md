@@ -80,7 +80,7 @@ Kerjain per bagian, tiap bagian ditunjukin ke pemilik:
 ## Tahap 6: Paket konteks dan riwayat
 
 - [x] Paket konteks, target maksimal 4.000 token.
-- [ ] Perintah buat nambahin `DECISIONS.md`, `STATUS.md`, dan aturan agent ke project lain, tanpa nimpa file yang udah ada.
+- [x] Perintah buat nambahin `DECISIONS.md`, `STATUS.md`, dan aturan agent ke project lain, tanpa nimpa file yang udah ada.
 - [ ] Bahas cara menjaga posisi node dengan pemilik sebelum implementasi riwayat. Rekonstruksi riwayat project lama dan slider riwayat.
 - [ ] Ukur token.
 

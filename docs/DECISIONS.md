@@ -118,6 +118,10 @@ Pada 31 Desember 2026 pemilik memilih B. Kunci posisi node lama dan tempatkan no
 
 Pada 31 Desember 2026 pemilik memilih B untuk 6A. Pertahankan enam bagian dan perintah Graphify lengkap. Bagikan ruang yang tersisa sesuai kebutuhan project dengan prioritas progres, keputusan, peta, stack, lalu deskripsi. Target maksimal 4.000 token berdasarkan perkiraan. Tandai bagian yang diringkas agar pemilik tahu apa yang perlu dicek di sumber asli.
 
+### D-063 — Persiapan dokumen tanpa menimpa file
+
+Pada 31 Desember 2026 pemilik menerima 6A dan menyetujui perintah init untuk 6B. Buat hanya dokumen yang belum ada agar catatan dan aturan lama tetap utuh. Kalau AGENTS.md sudah ada, tampilkan usulan aturan Graphify yang belum terdeteksi di terminal untuk ditinjau pemilik.
+
 ## Format keputusan baru
 
 ```

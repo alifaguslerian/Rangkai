@@ -3,7 +3,7 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-31
-**Tahap sekarang:** Tahap 6A selesai lokal, tunggu tinjauan pemilik.
+**Tahap sekarang:** Tahap 6B selesai lokal, tunggu tinjauan pemilik.
 
 ## Tentang project
 
@@ -14,6 +14,10 @@ Rakitin adalah dashboard GitHub pribadi yang menyimpan statistik view dan clone 
 Di folder project dengan Node.js 22.18+ dan konfigurasi lokal yang sudah siap, jalankan npm ci lalu npm run dev. Untuk server penerima graph lokal di port 3105, ikuti graph-sync/README.md.
 
 ## Udah jadi
+
+Tahap 6B menambahkan `& $python $sync init` untuk menyiapkan AGENTS.md, docs/STATUS.md dan docs/DECISIONS.md di repo Git tujuan. Perintah ini hanya membuat file baru dengan mode eksklusif. Dokumen di root mendapat prioritas. File yang dihapus tetapi masih tercatat di index atau HEAD dilewati. Usulan aturan Graphify untuk AGENTS.md lama hanya muncul di terminal. Panduan di graph-sync/README.md.
+
+Build, TypeScript, 75 tes Vitest dan 17 tes Python lulus. Tujuh tes init mencakup repo sementara Windows, pemanggilan ulang dari subfolder, file lama dan kosong, penghapusan sebelum dan sesudah staging, penulisan bersamaan, konflik file docs serta junction ke luar repo.
 
 Tahap 6A mengaktifkan Paket konteks dari Detail khusus pemilik. Pratinjau, salinan dan unduhan Markdown memakai satu snapshot terbaru. Enam bagian berbagi target 4.000 token. Perkiraan lokal menghitung potongan kata, angka dan tanda baca, sehingga hasil tokenizer model bisa berbeda. Jika README kosong, bagian Tentang project dan Cara menjalankan di STATUS.md bisa jadi sumber dengan atribusi. Snapshot lama tetap seperti saat direkam.
 
@@ -53,7 +57,7 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Bahas 6B untuk menyiapkan dokumen dan aturan agent tanpa menimpa file yang ada. Riwayat menunggu 6C dan pengukuran perbandingan token menunggu 6D. Uji geser dan zoom di project terbesar saat sudah terhubung. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
+Bahas penyimpanan koordinat tetap sesuai D-061 sebelum implementasi riwayat di 6C. Pengukuran perbandingan token menunggu 6D. Uji geser dan zoom di project terbesar saat sudah terhubung. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
 Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada.
 
