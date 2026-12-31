@@ -106,6 +106,10 @@ Pada 29 Desember 2026 pemilik menyetujui mockup revisi sesuai D-057. Kanvas tanp
 
 Pada 29 Desember 2026 pemilik menerima Tahap 5B dan menyetujui Tahap 5C dengan syarat hasil dampak sama persis dengan graphify affected. D-039 berlaku pada graph yang sama supaya pemilik dan agent mengambil keputusan dari hasil yang konsisten. Commit lokal saja.
 
+### D-060 — Persetujuan graph gabungan Tahap 5D
+
+Pada 31 Desember 2026 pemilik menerima hasil 5C dan menyetujui 5D. Home mengikuti home.jpg saat ada graph dan tetap memakai layout adaptif saat kosong. Peringkat lifetime tetap sama supaya graph dan daftar project mewakili lima besar yang sama. Commit lokal saja.
+
 ## Format keputusan baru
 
 ```

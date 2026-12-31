@@ -10,7 +10,14 @@ export type Project = {
 
 export type Day = { date: string, values: number[], missingGroups?: number[] }
 
+export type HomeGraph = {
+  nodes: { x: number, y: number, r: number, color: string, label?: string, project?: string }[]
+  edges: [number, number][]
+}
+
 export type HomeData = {
+  graph?: HomeGraph
+  missingGraphs?: string[]
   name: string
   login: string
   bio: string

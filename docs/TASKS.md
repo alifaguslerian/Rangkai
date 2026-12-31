@@ -67,7 +67,7 @@ Kerjain per bagian, tiap bagian ditunjukin ke pemilik:
 - [x] **5a.** Ukur ulang ukuran snapshot terkompresi per commit di project pemilik. Uji backup statistik otomatis mingguan ke luar repo tanpa bergantung pada aktivitas Git.
 - [x] **5b. Halaman Graph.** Contoh tampilan disetujui dulu. Tampilan semua node, tampilan per bagian, klik node, pencarian, tombol config dan library.
 - [x] **5c. "Kalau ini diubah?"** dan tombol salin.
-- [ ] **5d. Graph gabungan** dipasang di Home. Uji lima besar lifetime tanpa pengganti dan info graph yang belum ada khusus pemilik.
+- [x] **5d. Graph gabungan** dipasang di Home. Uji lima besar lifetime tanpa pengganti dan info graph yang belum ada khusus pemilik.
 
 **Selesai kalau:**
 - Commit dan `git pull` sama-sama bikin graph ke-update, dites di Windows.

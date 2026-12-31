@@ -2,10 +2,14 @@
 
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
-**Terakhir diubah:** 2026-12-29
-**Tahap sekarang:** Tahap 5C selesai lokal, tunggu tinjauan pemilik sebelum Tahap 5D.
+**Terakhir diubah:** 2026-12-31
+**Tahap sekarang:** Tahap 5D selesai lokal, tunggu tinjauan pemilik.
 
 ## Udah jadi
+
+Tahap 5D memasang graph gabungan di Home. Maksimal 600 titik termasuk teknologi bersama. Graph memakai file app dari lima besar lifetime tanpa pengganti. Teknologi coklat perlu bukti impor di dua project dan mengarah ke project terkait dengan peringkat tertinggi. Posisi deterministik disimpan di memori server per kelompok akses sampai urutan, nama, warna atau snapshot berubah. Akses dicek lagi sebelum memakai cache. Pengunjung hanya menerima geometri dan warna. Pemilik bisa melihat project yang belum terhubung, sorot file, pakai tombol panah dan buka halaman Graph.
+
+Build, TypeScript, 67 tes Vitest termasuk PostgreSQL dan perbandingan Graphify, serta 10 tes Python lulus. Dua tes hook yang gagal di sandbox lulus saat diulang di luar sandbox Windows. Saat uji Chrome dengan sesi sementara, satu dari lima project punya graph, 50 titik dan 65 garis. Semua titik bisa dijangkau di delapan lebar layar dari 320 sampai 1920 px. Screenshot di tmp/home5d-*.png. Gabungan lintas project, batas titik, peringkat keenam, kondisi kosong dan privasi diuji dengan data tes.
 
 Tahap 5C menampilkan dampak dua langkah di panel pemilik. Hitung dari seluruh snapshot walau filter aktif. Biru untuk langkah satu, oranye untuk langkah dua, garis putus-putus untuk jalur perkiraan. Salinan memuat file, baris dan relasi. Hasil dikelompokkan per file dan test dipisah.
 
@@ -37,7 +41,7 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Bahas Tahap 5D untuk graph gabungan di Home. Paket konteks tetap menunggu Tahap 6. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
+Uji geser dan zoom di project terbesar saat sudah terhubung. Bahas Tahap 6 untuk paket konteks dan riwayat setelah persetujuan pemilik. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
 Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada.
 
@@ -57,7 +61,7 @@ RAKITIN_URL masih mengarah ke server lokal port 3105. Jika mati, antrean menungg
 
 Detail memakai marked untuk membaca Markdown, React merender elemen terpilih tanpa HTML mentah dan gambar berupa tautan. Pengunjung memakai API GitHub anonim. Jika kuota habis atau koneksi gagal, statistik tetap tersedia sesuai verifikasi Neon. Batas per halaman 15 detik untuk GitHub, 2.000 folder, 16 manifest masing-masing 128 KiB, README 512 KiB. Deteksi berdasarkan pola dependensi yang dikenal, konfigurasi dinamis bisa terlewat.
 
-Terapkan D-024 dan D-026 sesuai DATA.md dan UI.md atas arahan langsung mengerjakan UI. Warna disimpan per kelompok akses. Graph gabungan menunggu Tahap 5. Pakai SOURCE_REPO_URL untuk footer lokal atau metadata Git Vercel. Font lokal dari Fontsource.
+Terapkan D-024 dan D-026 sesuai DATA.md dan UI.md atas arahan langsung mengerjakan UI. Warna disimpan per kelompok akses. Pakai SOURCE_REPO_URL untuk footer lokal atau metadata Git Vercel. Font lokal dari Fontsource.
 
 Node 22.18+ dengan dukungan TypeScript bawaan, tanpa transpiler tambahan. Skema dibuat saat perintah pertama dijalankan. Setelah daftar public lengkap berhasil diterima, repo public lama yang hilang dari daftar ditandai arsip dan visibilitasnya jadi unknown. Riwayatnya tetap disimpan.
 

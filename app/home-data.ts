@@ -1,6 +1,7 @@
 import type { Client } from 'pg'
 import { collectorClient, readCollectionState } from '../collector/schedule.ts'
 import { publicRepoIds } from '../database/public.ts'
+import { readHomeGraph } from './home-graph.ts'
 import type { Day, HomeData } from './home-types.ts'
 
 export const colors = ['#7498D6', '#6EBBA9', '#F4A351', '#E98375', '#B079B0', '#AA9486']
@@ -150,7 +151,13 @@ async function loadHome(owner: boolean) {
   const db = collectorClient()
   try {
     await db.connect()
-    return await readHome(db, owner)
+    const stats = await readHome(db, owner)
+    const top = stats.rows.slice(0, 5).map(({ id, full_name }) => ({
+      id, fullName: full_name, color: colors[stats.slots.indexOf(id)],
+    }))
+    // Jangan tahan lock warna selama membaca dan menata snapshot.
+    const map = await readHomeGraph(db, top, owner, colors[5]).catch(() => ({}))
+    return { ...stats, map }
   } finally {
     await db.end()
   }
@@ -158,7 +165,7 @@ async function loadHome(owner: boolean) {
 
 export async function getHomeData(owner: boolean): Promise<HomeData> {
   try {
-    const { rows, slots, state } = await loadHome(owner)
+    const { rows, slots, state, map } = await loadHome(owner)
     const login = process.env.GITHUB_USERNAME?.trim() || rows[0]?.full_name.split('/')[0] || ''
     const { name, bio, languages } = await profile(login, rows.map(r => r.id))
     const projects = rows.map(row => {
@@ -170,7 +177,7 @@ export async function getHomeData(owner: boolean): Promise<HomeData> {
       }
     })
     return {
-      ...summarize(rows), projects, name, login, bio,
+      ...summarize(rows), ...map, projects, name, login, bio,
       warning: state?.warn ? 'Sebagian statistik belum diperbarui. Coba tarik sekarang.' : null,
       retry: state?.retry ?? false,
     }

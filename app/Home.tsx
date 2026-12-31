@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Account from './Account'
+import HomeGraph from './HomeGraph'
 import Chart, { chartIsWeekly } from './Chart'
 import type { HomeData, Project } from './home-types'
 import s from './Home.module.css'
@@ -102,7 +103,8 @@ function Projects({ projects }: { projects: Project[] }) {
 
 export default function Home({ data, owner, source }: { data: HomeData, owner: boolean, source: string }) {
   const [range, setRange] = useState(0)
-  const { projects, days, name, login, bio, last } = data
+  const { projects, days, name, login, bio, last, graph, missingGraphs } = data
+  const mapped = !!graph?.nodes.length
   const sum = (metric: 'views' | 'clones') => projects.reduce((n, project) => n + project[metric], 0)
   const initial = Array.from((name || login || 'R').trim())[0]?.toLocaleUpperCase('id')
   return <main className={s.page}>
@@ -120,20 +122,25 @@ export default function Home({ data, owner, source }: { data: HomeData, owner: b
       </div>
     </header>
     {data.warning && <p className={s.warning} role="status">{data.warning}</p>}
-    <section className={s.hero} aria-label="Statistik sepanjang waktu">
+    <section className={mapped ? s.hero + ' ' + s.mapped : s.hero} aria-label="Statistik sepanjang waktu">
       <div className={s.stats}>
         <div className={s.views}>{days.length ? <Count value={sum('views')} /> : '—'}</div>
         <p>view{days.length ? ' sejak ' + date.format(new Date(days[0].date)) : ''}</p>
         <div className={s.clones}>{last ? <Count value={sum('clones')} /> : '—'}</div>
         <p>clone</p>
       </div>
-      {/* Area graph gabungan diisi pada Tahap 5. Tanpa graph, kompas menempati ruang tengah. */}
-      <div className={s.graph} hidden />
+      {mapped && <HomeGraph graph={graph} owner={owner} />}
       <div className={s.observation}>
         <Compass data={data} />
         <p className={s.note}>Catatan:<br/>{days.length ? <>{data.active} project aktif<br/>minggu ini</> : 'Belum ada data'}</p>
       </div>
     </section>
+    {graph?.nodes.some(n => n.color === '#AA9486') &&
+      <p className={s.mapInfo}>Coklat: teknologi yang dipakai bareng</p>}
+    {owner && !!missingGraphs?.length && <details className={s.mapInfo}>
+      <summary>Belum terhubung ke graph ({missingGraphs.length})</summary>
+      {missingGraphs.map(project => <a key={project} href={'/project/' + encodeURIComponent(project)}>{project}</a>)}
+    </details>}
     <section className={s.chart} aria-label="Grafik view">
       <h2>{chartIsWeekly(days, range) ? 'View per minggu' : 'View per hari'}</h2>
       <Chart key={range} days={days} projects={projects} range={range} />
