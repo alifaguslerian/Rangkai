@@ -19,6 +19,32 @@ test('akses graph dan backup terpisah dan tidak bisa memakai kunci cron', () => 
   } finally { vi.unstubAllEnvs() }
 })
 
+test('metadata dampak menerima versi lama dan menolak override di luar snapshot', async () => {
+  async function submit(graphFields: object, overrides?: unknown) {
+    const sha = 'a'.repeat(40), repo = 'test/sample'
+    const bytes = gzipSync(JSON.stringify({
+      repo, built_at_commit:sha, committed_at:'2026-01-01T12:00:00Z',
+      graph:{schema_version:1,graphify_version:'0.9.136',...graphFields},
+      nodes:[{id:'base',label:'run',kind:'app'}, {id:'impl',label:'run',kind:'app',overrides}],
+      links:[{source:'impl',target:'base',relation:'calls',source_location:'L4,L11'}],
+      documents:{}, dependencies:[],
+    }))
+    const client = {query:async (sql:string) => {
+      if (sql.startsWith('SELECT github_repo_id')) return {rowCount:1,rows:[{github_repo_id:'1'}]}
+      if (sql.startsWith('SELECT part_index')) return {rows:[{part_index:0,content:bytes}]}
+      return {rowCount:0}
+    }} as unknown as pg.Client
+    const digest = createHash('sha256').update(bytes).digest('hex')
+    return receive(client,{sha,repo,index:0,count:1,digest},bytes)
+  }
+  expect(await submit({})).toBe(204)
+  expect(await submit({impact_version:1},['base'])).toBe(204)
+  expect(await submit({impact_version:2})).toBe(422)
+  expect(await submit({},['base'])).toBe(422)
+  for (const invalid of [null,'base',[],['missing'],['impl'],['base','base'],[{}]])
+    expect(await submit({impact_version:1},invalid)).toBe(422)
+})
+
 test.skipIf(!process.env.RAKITIN_TEST_URL)('snapshot atomik, tahan retry dan menolak schema asing', async () => {
   const db = new pg.Client({ connectionString: process.env.RAKITIN_TEST_URL })
   await db.connect()

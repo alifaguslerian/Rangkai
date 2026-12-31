@@ -33,12 +33,16 @@ export async function readGraph(db: Client, name: string): Promise<GraphData | n
   return {
     repo: row.full_name,
     sha: row.commit_sha,
+    impactVersion: data.graph.impact_version === 1 ? 1 : 0,
     nodes: data.nodes.map((n: GraphNode) => ({
       id: n.id, label: n.label, community: n.community ?? -1, community_name: n.community_name ?? '',
       source_file: n.source_file ?? '', source_location: n.source_location ?? '', kind: n.kind,
+      overrides: n.overrides,
     })),
     links: data.links.map((l: GraphLink) => ({
       source: l.source, target: l.target, relation: l.relation, confidence: l.confidence ?? '',
+      source_file: l.source_location ? l.source_file : undefined,
+      source_location: l.source_location || undefined,
     })),
   }
 }

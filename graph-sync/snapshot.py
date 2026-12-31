@@ -91,20 +91,56 @@ def dependencies(root):
             yield {"file": file, "name": name, "version": spec}
 
 
+def impact_rows(path: Path, data):
+    # Lazy imports keep the foreground Git hook cheap. The pinned Graphify
+    # version resolves override signatures locally, without shipping metadata.
+    from graphify.affected import _overridden_members, load_graph
+    from graphify.build import edge_lines
+
+    # NetworkX groups parallel edges by neighbour. Iterating graph.edges()
+    # instead would reorder incoming callers by the source node order.
+    pairs = dict.fromkeys((e["source"], e["target"]) for e in data["links"])
+    graph = load_graph(path)
+    nodes = [{k: attrs[k] for k in NODE if k in attrs} | {"id": key, "kind": kind(attrs)}
+             for key, attrs in graph.nodes(data=True) if safe(attrs.get("source_file"))]
+    ids = {n["id"] for n in nodes}
+    links, methods = [], set()
+    for source, target in pairs:
+        if source not in ids or target not in ids:
+            continue
+        entries = graph[source][target]
+        for attrs in entries.values() if graph.is_multigraph() else (entries,):
+            if not safe(attrs.get("source_file")):
+                continue
+            edge = {k: attrs[k] for k in LINK if k in attrs} | {"source": source, "target": target}
+            if edge.get("source_location"):
+                lines = edge_lines(attrs)
+                if len(lines) > 1:
+                    edge["source_location"] = ",".join(f"L{line}" for line in lines)
+            if edge.get("relation") == "method":
+                methods.add(target)
+            links.append(edge)
+    bases, members = {}, {}
+    for node in nodes:
+        if node["id"] in methods:
+            targets = _overridden_members(graph, node["id"], bases, members)
+            overrides = list(dict.fromkeys(key for key in targets if key in ids))
+            if overrides:
+                node["overrides"] = overrides
+    return nodes, links
+
+
 def snapshot(root: Path, repo, sha, timestamp):
-    data = json.loads((root / "graphify-out/graph.json").read_bytes())
+    path = root / "graphify-out/graph.json"
+    data = json.loads(path.read_bytes())
     meta = data["graph"]
     if meta.get("schema_version") != 1:
         raise ValueError("schema_version Graphify belum didukung.")
     if meta.get("graphify_version") != VERSION or data.get("built_at_commit") != sha:
         raise ValueError("Versi Graphify atau SHA berbeda dari commit yang diminta.")
-    nodes = [{k: n[k] for k in NODE if k in n} | {"kind": kind(n)}
-             for n in data["nodes"] if safe(n.get("source_file"))]
-    ids = {n["id"] for n in nodes}
-    links = [{k: l[k] for k in LINK if k in l} for l in data["links"]
-             if l["source"] in ids and l["target"] in ids and safe(l.get("source_file"))]
+    nodes, links = impact_rows(path, data)
     payload = {"repo": repo, "built_at_commit": sha, "committed_at": timestamp,
-               "graph": {"schema_version": 1, "graphify_version": VERSION},
+               "graph": {"schema_version": 1, "graphify_version": VERSION, "impact_version": 1},
                "nodes": nodes, "links": links, "documents": documents(root),
                "dependencies": list(dependencies(root))}
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))

@@ -3,9 +3,13 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-29
-**Tahap sekarang:** Tahap 5B selesai lokal, tunggu tinjauan pemilik sebelum Tahap 5C.
+**Tahap sekarang:** Tahap 5C selesai lokal, tunggu tinjauan pemilik sebelum Tahap 5D.
 
 ## Udah jadi
+
+Tahap 5C menampilkan dampak dua langkah di panel pemilik. Hitung dari seluruh snapshot walau filter aktif. Biru untuk langkah satu, oranye untuk langkah dua, garis putus-putus untuk jalur perkiraan. Salinan memuat file, baris dan relasi. Hasil dikelompokkan per file dan test dipisah.
+
+Build dan TypeScript lulus. Sebelum commit, 60 tes Vitest dan 10 tes Python lulus. Enam pembandingan CLI Graphify 0.9.136 (snapshot.py, readHome, readGraph, isOwner, mount, receive) cocok termasuk urutan. Uji library pada 612 node menghasilkan 1.484 hasil tanpa selisih ID, langkah, relasi, file dan baris. Ulangi setelah memperbarui graph lokal dengan $env:RAKITIN_PARITY='1' lalu npm.cmd test -- tests/impact-parity.test.ts --reporter=verbose. Di Chrome lokal salinan untuk readHome, isOwner dan readGraph cocok dengan CLI pada snapshot uji. Screenshot di tmp/impact-*.png.
 
 Tahap 5B mengaktifkan Buka graph di Detail Project khusus pemilik. Halaman /graph/[name] dan GET /api/graph/[name] memeriksa sesi secara terpisah dan memberi 404 ke pengunjung. Snapshot terbaru dibaca dari Neon tanpa dokumen dan dependensi. Sigma.js dan Graphology memakai posisi yang dihitung di Web Worker. Lisensi di public/graph-licenses.txt.
 
@@ -33,7 +37,7 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Bahas Tahap 5C untuk dampak dan salin. Paket konteks tetap menunggu Tahap 6. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
+Bahas Tahap 5D untuk graph gabungan di Home. Paket konteks tetap menunggu Tahap 6. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
 Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada.
 
@@ -44,6 +48,8 @@ Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan 
 - Usulan dan detail di `DECISIONS.md` yang belum dikonfirmasi, sesuai tahapnya
 
 ## Keputusan kecil yang diambil agent
+
+Snapshot 5C menandai graph.impact_version=1, menyimpan lokasi pemanggilan gabungan dan ID method yang di-override. Tidak ada perubahan skema SQL. Graph lama tetap bisa dilihat, tapi tombol dampak menunggu snapshot baru karena lokasi tambahan sudah hilang. Gunakan server penerima versi 5C sebelum sync commit baru. Snapshot lama tidak ditimpa.
 
 Nama bagian bawaan dari Graphify. Nama ubahan disimpan di localStorage browser per repo dengan penanda file dominan atau ID node, bukan nomor komunitas. Perubahan file dominan bisa membuat nama kembali ke bawaan. Belum ada sinkronisasi nama antarperangkat atau perubahan skema Neon.
 

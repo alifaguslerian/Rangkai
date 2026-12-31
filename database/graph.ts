@@ -30,7 +30,8 @@ function validate(bytes: Buffer, part: Part) {
     if (!object(data) || !only(data, ['repo','built_at_commit','committed_at','graph','nodes','links','documents','dependencies']) ||
         data.repo !== part.repo || data.built_at_commit !== part.sha || !str(data.committed_at) ||
         !Number.isFinite(Date.parse(data.committed_at)) || !object(data.graph) ||
-        !only(data.graph,['schema_version','graphify_version']) || data.graph.schema_version !== 1 ||
+        !only(data.graph,['schema_version','graphify_version','impact_version']) || data.graph.schema_version !== 1 ||
+        ('impact_version' in data.graph && data.graph.impact_version !== 1) ||
         data.graph.graphify_version !== '0.9.136' || !Array.isArray(data.nodes) || !Array.isArray(data.links) ||
         !object(data.documents) || !only(data.documents,['README','DECISIONS','STATUS']) ||
         !Object.values(data.documents).every(t => typeof t === 'string' && t.length <= 524288) ||
@@ -38,16 +39,23 @@ function validate(bytes: Buffer, part: Part) {
           only(d,['file','name','version']) && path(d.file) && str(d.name) && str(d.version))) return null
     const ids = new Set<string>()
     for (const n of data.nodes) {
-      if (!object(n) || !only(n,['id','label','file_type','source_file','source_location','community','community_name','kind']) ||
+      if (!object(n) || !only(n,['id','label','file_type','source_file','source_location','community','community_name','kind','overrides']) ||
           !str(n.id) || !n.id || ids.has(n.id) || !str(n.label) || !path(n.source_file ?? '') ||
           !['app','test','docs','config','external'].includes(String(n.kind)) ||
-          !Object.entries(n).every(([k,v]) => v == null || (k === 'community' ? Number.isInteger(v) : str(v)))) return null
+          !Object.entries(n).every(([k,v]) => k === 'overrides' || v == null || (k === 'community' ? Number.isInteger(v) : str(v)))) return null
       ids.add(n.id)
+    }
+    for (const { id, overrides } of data.nodes) {
+      if (overrides === undefined) continue
+      if (data.graph.impact_version !== 1 || !Array.isArray(overrides) || !overrides.length ||
+          overrides.length >= ids.size || new Set(overrides).size !== overrides.length ||
+          !overrides.every(key => str(key) && key !== id && ids.has(key))) return null
     }
     for (const l of data.links) {
       if (!object(l) || !only(l,['source','target','relation','confidence','source_file','source_location']) ||
           !str(l.source) || !str(l.target) || !ids.has(l.source) || !ids.has(l.target) || !str(l.relation) ||
-          !path(l.source_file ?? '') || !Object.values(l).every(v => v == null || str(v))) return null
+          !path(l.source_file ?? '') || !Object.entries(l).every(([k,v]) => v == null || str(v) ||
+            (k === 'source_location' && typeof v === 'string' && /^L\d+(,L\d+)+$/.test(v)))) return null
     }
     return new Date(data.committed_at)
   } catch { return null }

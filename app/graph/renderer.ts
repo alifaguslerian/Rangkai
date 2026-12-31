@@ -66,6 +66,46 @@ export function mount(
   const accents = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
   accents.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'
   el.prepend(accents)
+  const paths = document.createElement('canvas')
+  paths.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'
+  el.insertBefore(paths, ring)
+  const context = paths.getContext('2d')
+  // Sigma's standard edge program draws solid lines. Paint only the
+  // traversed edges here so inferred routes stay dashed during pan and zoom.
+  function drawImpact() {
+    const hits = current?.hits
+    if (!context || !hits?.length) return
+    const ratio = window.devicePixelRatio || 1
+    const width = Math.round(el.clientWidth * ratio),
+      height = Math.round(el.clientHeight * ratio)
+    if (paths.width !== width || paths.height !== height) {
+      paths.width = width
+      paths.height = height
+    }
+    context.setTransform(ratio, 0, 0, ratio, 0, 0)
+    context.clearRect(0, 0, el.clientWidth, el.clientHeight)
+    for (const hit of hits) {
+      const a = sigma.getNodeDisplayData(hit.id),
+        b = sigma.getNodeDisplayData(hit.edge.target)
+      if (!a || !b) continue
+      const from = sigma.framedGraphToViewport(a),
+        to = sigma.framedGraphToViewport(b)
+      const distance = Math.hypot(to.x - from.x, to.y - from.y)
+      const start = sigma.scaleSize(a.size) + 1,
+        end = sigma.scaleSize(b.size) + 1
+      if (distance <= start + end) continue
+      const dx = (to.x - from.x) / distance,
+        dy = (to.y - from.y) / distance
+      context.beginPath()
+      context.strokeStyle = a.color
+      context.lineWidth = hit.depth === 1 ? 1.9 : 1.35
+      context.setLineDash(hit.inferred ? [5, 4] : [])
+      context.moveTo(from.x + dx * start, from.y + dy * start)
+      context.lineTo(to.x - dx * end, to.y - dy * end)
+      context.stroke()
+    }
+  }
+  sigma.on('afterRender', drawImpact)
   function mark() {
     const id = hovered ?? chosen
     const node = id && sigma.getNodeDisplayData(id)
@@ -87,23 +127,24 @@ export function mount(
     const node = sigma.getNodeDisplayData(id)
     if (node) {
       const { x, y } = sigma.framedGraphToViewport(node)
-      graph.forEachNeighbor(id, (other) => {
-        const neighbor = sigma.getNodeDisplayData(other)
-        if (!neighbor) return
-        const p = sigma.framedGraphToViewport(neighbor)
-        const line = document.createElementNS(accents.namespaceURI, 'line')
-        for (const [key, value] of Object.entries({
-          x1: x,
-          y1: y,
-          x2: p.x,
-          y2: p.y,
-          stroke: node.color,
-          'stroke-width': 1.4,
-        })) {
-          line.setAttribute(key, String(value))
-        }
-        accents.append(line)
-      })
+      if (!current?.hits)
+        graph.forEachNeighbor(id, (other) => {
+          const neighbor = sigma.getNodeDisplayData(other)
+          if (!neighbor) return
+          const p = sigma.framedGraphToViewport(neighbor)
+          const line = document.createElementNS(accents.namespaceURI, 'line')
+          for (const [key, value] of Object.entries({
+            x1: x,
+            y1: y,
+            x2: p.x,
+            y2: p.y,
+            stroke: node.color,
+            'stroke-width': 1.4,
+          })) {
+            line.setAttribute(key, String(value))
+          }
+          accents.append(line)
+        })
       const pad = Math.min(120, el.clientWidth / 2)
       tip({ id, x: Math.max(pad, Math.min(el.clientWidth - pad, x)), y })
     }
@@ -145,6 +186,7 @@ export function mount(
 
   function update(scene: Scene, selected: string | null, group: number | null) {
     current = scene
+    paths.hidden = !scene.hits?.length
     chosen = selected
     section = group
     hover(null)
@@ -154,7 +196,12 @@ export function mount(
       height = mobile ? 1360 : 640
     const base = ({ x, y }: Point) => (mobile ? { x: y, y: x } : { x, y: 640 - y })
     const main = selected ? scene.nodes.get(selected) : undefined
-    const focus = main ? adjacent(scene, main.id).focus : null
+    const steps = new Map(scene.hits?.map((h) => [h.id, h.depth]))
+    const focus = main
+      ? scene.hits
+        ? new Set([main.id, ...scene.hits.flatMap((h) => [h.id, h.edge.target])])
+        : adjacent(scene, main.id).focus
+      : null
     const active = (id: string) =>
       focus ? focus.has(id) : group === null || scene.nodes.get(id)?.community === group
     const center = main ? base(main) : { x: width / 2, y: height / 2 }
@@ -165,13 +212,19 @@ export function mount(
         return Math.atan2(p.y - center.y, p.x - center.x)
       }
       const others = [...focus].filter((i) => i !== main.id).sort((a, b) => angle(a) - angle(b))
-      others.forEach((id, i) => {
-        const t = (2 * Math.PI * i) / others.length + 0.84 * Math.PI
-        orbit.set(id, {
-          x: center.x + Math.cos(t) * (mobile ? 142 : 230),
-          y: center.y + Math.sin(t) * (mobile ? 190 : 150),
-        })
-      })
+      const rings = scene.hits
+        ? [0, 1, 2].map((depth) => others.filter((id) => (steps.get(id) ?? 0) === depth))
+        : [others]
+      rings.forEach((ring, depth) =>
+        ring.forEach((id, i) => {
+          const radius = scene.hits ? [0.31, 0.74, 1.36][depth] : 1
+          const t = (2 * Math.PI * i) / ring.length + 0.84 * Math.PI + depth * 0.79
+          orbit.set(id, {
+            x: center.x + Math.cos(t) * (mobile ? 142 : 230) * radius,
+            y: center.y + Math.sin(t) * (mobile ? 190 : 150) * radius,
+          })
+        }),
+      )
     } else if (group !== null) {
       const points = [...scene.nodes.values()].filter((n) => n.community === group).map(base)
       if (points.length) {
@@ -184,12 +237,17 @@ export function mount(
       graph.addNode(n.id, {
         ...(orbit.get(n.id) ?? base(n)),
         size: Math.max(1.6, n.size * factor + (main === n ? 2 : 0)),
-        color: ink(n.color, active(n.id) ? 1 : 0.16),
+        color: steps.has(n.id)
+          ? steps.get(n.id) === 1
+            ? '#7498D6'
+            : '#F4A351'
+          : ink(n.color, active(n.id) ? 1 : 0.16),
       })
     }
     for (const l of scene.links) {
       const n = scene.nodes.get(l.source)!
-      const strong = !!focus && (l.source === selected || l.target === selected)
+      if (scene.hits && steps.has(l.source) && focus?.has(l.target)) continue
+      const strong = !scene.hits && !!focus && (l.source === selected || l.target === selected)
       const alpha = strong
         ? 1
         : focus || !active(l.source) || !active(l.target)
@@ -221,6 +279,7 @@ export function mount(
       else void camera.animate(target, { duration: 160 })
     },
     kill() {
+      paths.remove()
       accents.remove()
       ring.remove()
       el.removeEventListener('pointermove', pointer)

@@ -1,4 +1,5 @@
 import type { GraphData, GraphNode } from './types.ts'
+import type { Hit } from './impact.ts'
 
 const colors = ['#7498D6', '#6EBBA9', '#F4A351', '#E98375', '#B079B0', '#85B382', '#F4BE51']
 export const libraryColor = '#AA9486'
@@ -6,6 +7,7 @@ export const libraryColor = '#AA9486'
 export type Point = { x: number; y: number }
 export type Group = { key: string; name: string; color: string; size: number }
 export type Scene = {
+  hits?: Hit[]
   nodes: Map<string, GraphNode & Point & { color: string; size: number }>
   links: GraphData['links']
   groups: Map<number, Group>
@@ -44,11 +46,14 @@ export function makeScene(
   aliases: Record<string, string>,
   config: boolean,
   external: boolean,
+  hits?: Hit[],
 ): Scene {
   const groups = groupsFor(data, aliases)
+  const required = new Set(hits?.flatMap((h) => [h.id, h.edge.target]))
   const nodes: Scene['nodes'] = new Map()
   data.nodes.forEach((n, i) => {
-    if ((!external && n.kind === 'external') || (!config && n.kind === 'config')) return
+    if (!required.has(n.id) && ((!external && n.kind === 'external') || (!config && n.kind === 'config')))
+      return
     const group = groups.get(n.community)!
     group.size++
     nodes.set(n.id, {
@@ -65,7 +70,7 @@ export function makeScene(
   }
   for (const n of nodes.values()) n.size = Math.min(10, 2 + Math.pow(n.size, 0.83) * 0.43)
   for (const [k, g] of groups) if (!g.size) groups.delete(k)
-  return { nodes, links, groups }
+  return { nodes, links, groups, hits }
 }
 
 export function adjacent(scene: Scene, id: string) {

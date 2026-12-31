@@ -9,6 +9,7 @@ const empty = (status: number) => new Response(null, { status, headers })
 function* chunks(graph: GraphData) {
   const encoder = new TextEncoder()
   let batch = '{"repo":' + JSON.stringify(graph.repo) + ',"sha":' + JSON.stringify(graph.sha)
+  batch += ',"impactVersion":' + JSON.stringify(graph.impactVersion ?? 0)
   for (const key of ['nodes', 'links'] as const) {
     batch += ',"' + key + '":['
     for (const [index, item] of graph[key].entries()) {

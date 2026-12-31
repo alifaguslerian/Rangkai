@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { adjacent, makeScene, type Group, type Point, type Scene } from './scene'
+import { affected } from './impact'
+import ImpactPanel from './ImpactPanel'
 import type { GraphData, GraphNode } from './types'
 import type { MapView, Tip } from './renderer'
 import './explorer.css'
@@ -107,9 +109,14 @@ function Workspace({ data, points, name }: { data: GraphData; points: Point[]; n
   const [query, setQuery] = useState('')
   const [scale, setScale] = useState(100)
   const [view, setView] = useState<MapView>()
+  const [impact, setImpact] = useState(false)
+  const hits = useMemo(
+    () => (impact && selected && data.impactVersion === 1 ? affected(data, selected) : undefined),
+    [data, impact, selected],
+  )
   const scene = useMemo(
-    () => makeScene(data, points, aliases, config, external),
-    [data, points, aliases, config, external],
+    () => makeScene(data, points, aliases, config, external, hits),
+    [data, points, aliases, config, external, hits],
   )
   const node = selected ? scene.nodes.get(selected) : null
   const group = section !== null && scene.groups.has(section) ? section : null
@@ -124,11 +131,21 @@ function Workspace({ data, points, name }: { data: GraphData; points: Point[]; n
         .slice(0, 30)
     : []
   const open = useCallback((id: string | null = null, part: number | null = null) => {
+    setImpact(false)
     setSelected(id)
     setSection(part)
     setBoxes(false)
     setQuery('')
   }, [])
+  const selectNode = useCallback(
+    (id: string) => {
+      const kind = data.nodes.find((n) => n.id === id)?.kind
+      if (kind === 'config') setConfig(true)
+      if (kind === 'external') setExternal(true)
+      open(id)
+    },
+    [data, open],
+  )
   useEffect(() => {
     function escape(e: KeyboardEvent) {
       if (e.key === 'Escape') open()
@@ -150,7 +167,7 @@ function Workspace({ data, points, name }: { data: GraphData; points: Point[]; n
   function item(id: string) {
     const n = scene.nodes.get(id)!
     return (
-      <button key={id} className="item" onClick={() => open(id)}>
+      <button key={id} className="item" onClick={() => selectNode(id)}>
         {n.label}
         <Location node={n} />
       </button>
@@ -201,7 +218,7 @@ function Workspace({ data, points, name }: { data: GraphData; points: Point[]; n
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && matches.length) open(matches[0].id)
+              if (e.key === 'Enter' && matches.length) selectNode(matches[0].id)
             }}
           />
           {query.trim() && (
@@ -244,13 +261,13 @@ function Workspace({ data, points, name }: { data: GraphData; points: Point[]; n
             scene={scene}
             selected={node?.id ?? null}
             section={group}
-            select={open}
+            select={selectNode}
             scale={setScale}
             ready={setView}
           />
         )}
         {node && related && !boxes && (
-          <aside key={node.id}>
+          <aside key={node.id + String(impact)}>
             <div className="row">
               <Tag group={scene.groups.get(node.community)!} />
               <button className="close" aria-label="Tutup" onClick={() => open()}>
@@ -277,14 +294,36 @@ function Workspace({ data, points, name }: { data: GraphData; points: Point[]; n
                 Lihat di GitHub ↗
               </a>
             )}
-            <h3>
-              Dipakai oleh <span>{related.incoming.length}</span>
-            </h3>
-            {related.incoming.map(item)}
-            <h3>
-              Memakai <span>{related.outgoing.length}</span>
-            </h3>
-            {related.outgoing.map(item)}
+            {hits ? (
+              <ImpactPanel
+                data={data}
+                seed={node}
+                hits={hits}
+                back={() => setImpact(false)}
+                select={selectNode}
+              />
+            ) : (
+              <>
+                {data.impactVersion === 1 ? (
+                  <button className="impact-open" onClick={() => setImpact(true)}>
+                    Kalau ini diubah? <span aria-hidden="true">→</span>
+                  </button>
+                ) : (
+                  <p className="legacy">
+                    Snapshot lama belum menyimpan semua lokasi pemanggilan. Dampak tersedia setelah graph-sync
+                    terbaru mengirim commit baru.
+                  </p>
+                )}
+                <h3>
+                  Dipakai oleh <span>{related.incoming.length}</span>
+                </h3>
+                {related.incoming.map(item)}
+                <h3>
+                  Memakai <span>{related.outgoing.length}</span>
+                </h3>
+                {related.outgoing.map(item)}
+              </>
+            )}
           </aside>
         )}
       </main>
