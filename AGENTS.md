@@ -80,6 +80,8 @@ graphify query "<pertanyaan>"            # cari bagian yang relevan
 3. Kalau ada keputusan baru dari pemilik, tambahin ke `docs/DECISIONS.md` lengkap sama alasannya.
 4. Kalau Graphify udah kepasang, jalanin `graphify update . --history`.
 
+Pisahkan commit lokal per kelompok perubahan yang punya satu tujuan dan bisa ditinjau sendiri. Satukan implementasi dengan tes yang relevan. Periksa isi staging sebelum tiap commit. Pemilik sendiri yang push ke GitHub.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

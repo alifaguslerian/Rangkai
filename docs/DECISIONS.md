@@ -126,6 +126,10 @@ Pada 31 Desember 2026 pemilik menerima 6A dan menyetujui perintah init untuk 6B.
 
 Pada 31 Desember 2026 pemilik memilih B dan mengizinkan tabel graph_positions untuk menyimpan satu pasangan koordinat per ID node per repo. D-061 berlaku lintas perangkat tanpa menyalin koordinat ke tiap snapshot. Rapikan posisi hanya setelah konfirmasi pemilik dan berlaku untuk seluruh riwayat.
 
+### D-065 — Commit lokal per kelompok
+
+Mulai Tahap 6D, pemilik meminta commit lokal dipisah per kelompok perubahan agar tiap tujuan bisa ditinjau sendiri. Berlaku juga untuk pekerjaan berikutnya. Push tetap dilakukan pemilik sesuai D-047.
+
 ## Format keputusan baru
 
 ```
