@@ -110,6 +110,14 @@ Pada 29 Desember 2026 pemilik menerima Tahap 5B dan menyetujui Tahap 5C dengan s
 
 Pada 31 Desember 2026 pemilik menerima hasil 5C dan menyetujui 5D. Home mengikuti home.jpg saat ada graph dan tetap memakai layout adaptif saat kosong. Peringkat lifetime tetap sama supaya graph dan daftar project mewakili lima besar yang sama. Commit lokal saja.
 
+### D-061 — Posisi node di riwayat
+
+Pada 31 Desember 2026 pemilik memilih B. Kunci posisi node lama dan tempatkan node baru dekat tetangganya. Pertahankan koordinat node yang hilang supaya perubahan mudah dibandingkan saat slider digeser. Implementasi dan penyimpanan posisi menunggu 6C.
+
+### D-062 — Batas token fleksibel
+
+Pada 31 Desember 2026 pemilik memilih B untuk 6A. Pertahankan enam bagian dan perintah Graphify lengkap. Bagikan ruang yang tersisa sesuai kebutuhan project dengan prioritas progres, keputusan, peta, stack, lalu deskripsi. Target maksimal 4.000 token berdasarkan perkiraan. Tandai bagian yang diringkas agar pemilik tahu apa yang perlu dicek di sumber asli.
+
 ## Format keputusan baru
 
 ```

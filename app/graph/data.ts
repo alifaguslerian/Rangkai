@@ -6,8 +6,18 @@ import type { GraphData, GraphLink, GraphNode } from './types.ts'
 const decompress = promisify(gunzip)
 type Row = { full_name: string, commit_sha: string | null, payload_gzip: Buffer | null }
 
-// null = repo tidak ditemukan, undefined = repo belum terhubung ke graph-sync.
-export async function readGraph(db: Client, name: string): Promise<GraphData | null | undefined> {
+export type Snapshot = {
+  repo: string
+  sha: string
+  nodes: GraphNode[]
+  links: GraphLink[]
+  documents: Partial<Record<'README' | 'STATUS' | 'DECISIONS', string>>
+  dependencies: { name: string, file: string, version: string }[]
+  graph: { impact_version?: number }
+}
+
+// Khusus server. null = repo tidak ditemukan, undefined = belum terhubung.
+export async function readSnapshot(db: Client, name: string): Promise<Snapshot | null | undefined> {
   if (!/^[A-Za-z0-9_.-]{1,100}$/.test(name) || name === '.' || name === '..') return null
   const { rows } = await db.query<Row>(`
     SELECT r.full_name, g.commit_sha, g.payload_gzip
@@ -25,14 +35,20 @@ export async function readGraph(db: Client, name: string): Promise<GraphData | n
   if (!row) return null
   if (!row.commit_sha || !row.payload_gzip) return undefined
 
-  // Isi snapshot sudah divalidasi saat diunggah. Pilih hanya field untuk kanvas.
+  // Isi snapshot sudah divalidasi saat diunggah.
   const bytes = await decompress(row.payload_gzip, { maxOutputLength: 64 * 1024 * 1024 })
   const data = JSON.parse(bytes.toString('utf8'))
   if (data.graph?.schema_version !== 1 || data.built_at_commit !== row.commit_sha)
     throw new Error('Snapshot graph tidak sesuai.')
+  return { ...data, repo: row.full_name, sha: row.commit_sha }
+}
+
+export async function readGraph(db: Client, name: string): Promise<GraphData | null | undefined> {
+  const data = await readSnapshot(db, name)
+  if (!data) return data
   return {
-    repo: row.full_name,
-    sha: row.commit_sha,
+    repo: data.repo,
+    sha: data.sha,
     impactVersion: data.graph.impact_version === 1 ? 1 : 0,
     nodes: data.nodes.map((n: GraphNode) => ({
       id: n.id, label: n.label, community: n.community ?? -1, community_name: n.community_name ?? '',

@@ -3,9 +3,21 @@
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
 **Terakhir diubah:** 2026-12-31
-**Tahap sekarang:** Tahap 5D selesai lokal, tunggu tinjauan pemilik.
+**Tahap sekarang:** Tahap 6A selesai lokal, tunggu tinjauan pemilik.
+
+## Tentang project
+
+Rakitin adalah dashboard GitHub pribadi yang menyimpan statistik view dan clone sepanjang waktu. Pemilik juga bisa menjelajahi peta kode, memeriksa dampak perubahan dan membawa konteks project ke sesi AI lain.
+
+## Cara menjalankan
+
+Di folder project dengan Node.js 22.18+ dan konfigurasi lokal yang sudah siap, jalankan npm ci lalu npm run dev. Untuk server penerima graph lokal di port 3105, ikuti graph-sync/README.md.
 
 ## Udah jadi
+
+Tahap 6A mengaktifkan Paket konteks dari Detail khusus pemilik. Pratinjau, salinan dan unduhan Markdown memakai satu snapshot terbaru. Enam bagian berbagi target 4.000 token. Perkiraan lokal menghitung potongan kata, angka dan tanda baca, sehingga hasil tokenizer model bisa berbeda. Jika README kosong, bagian Tentang project dan Cara menjalankan di STATUS.md bisa jadi sumber dengan atribusi. Snapshot lama tetap seperti saat direkam.
+
+Build, TypeScript, 75 tes Vitest dan 10 tes Python lulus. Di Chrome dengan sesi sementara, pengunjung mendapat 404, pemilik membuka paket dari Detail, dan salinan sama dengan unduhan. Snapshot d5f485b menghasilkan perkiraan 3.971 token. Diuji pada 320, 390 dan 1440 px. Screenshot lokal di tmp/context-*.png.
 
 Tahap 5D memasang graph gabungan di Home. Maksimal 600 titik termasuk teknologi bersama. Graph memakai file app dari lima besar lifetime tanpa pengganti. Teknologi coklat perlu bukti impor di dua project dan mengarah ke project terkait dengan peringkat tertinggi. Posisi deterministik disimpan di memori server per kelompok akses sampai urutan, nama, warna atau snapshot berubah. Akses dicek lagi sebelum memakai cache. Pengunjung hanya menerima geometri dan warna. Pemilik bisa melihat project yang belum terhubung, sorot file, pakai tombol panah dan buka halaman Graph.
 
@@ -41,7 +53,7 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Uji geser dan zoom di project terbesar saat sudah terhubung. Bahas Tahap 6 untuk paket konteks dan riwayat setelah persetujuan pemilik. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
+Bahas 6B untuk menyiapkan dokumen dan aturan agent tanpa menimpa file yang ada. Riwayat menunggu 6C dan pengukuran perbandingan token menunggu 6D. Uji geser dan zoom di project terbesar saat sudah terhubung. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
 Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada.
 
@@ -71,7 +83,7 @@ Next.js App Router di app/ dari root repo. CRON_SECRET acak tersimpan di .env lo
 
 ## Ditemukan, belum dikerjain
 
-Graphify global 0.9.133 tetap terpasang. Gunakan .venv/Scripts/graphify.exe untuk --history. Bahas posisi node di Tahap 6.
+Graphify global 0.9.133 tetap terpasang. Gunakan .venv/Scripts/graphify.exe untuk --history. Ikuti D-061 untuk posisi node saat 6C.
 
 ## Hasil ukur token
 

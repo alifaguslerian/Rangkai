@@ -1,0 +1,45 @@
+.page {
+  width: min(88%, 1180px);
+  min-height: 100svh;
+  margin: auto;
+  padding: 42px 0 88px;
+  font-size: 15px;
+  line-height: 1.65;
+  letter-spacing: -.018em;
+  overflow-wrap: anywhere;
+}
+.page a:hover { text-decoration: underline; text-underline-offset: 4px }
+.page h1 { font-size: clamp(33px,4vw,54px); line-height: 1.2; font-weight: 650; letter-spacing: -.06em; margin: 52px 0 10px }
+.page header, .actions { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px }
+.page header { margin-bottom: 32px }
+.page p, .page nav { color: var(--muted) }
+.page pre, .page code, .page span { font-family: 'IBM Plex Mono', monospace }
+.export { text-align: right; font-size: 14px }
+.actions { align-items: center; justify-content: flex-start; flex-wrap: wrap; font-weight: 550 }
+.actions button { background: var(--ink); color: var(--paper); padding: 11px 20px; border-radius: 30px }
+.actions button:hover { background: #483c30 }
+.actions label { flex-basis: 100%; text-align: left }
+.actions textarea { display: block; width: 100%; height: 120px; background: var(--paper) }
+.export p { margin-top: 12px }
+.notice { font-size: 14px; margin-bottom: 20px }
+.preview { display: grid; grid-template-columns: 24% 1fr; gap: 7%; border-top: 1px solid #aa9486; padding-top: 35px }
+.preview nav { position: sticky; top: 32px; align-self: start; font-size: 14px }
+.preview nav a, .preview h2 { display: flex; align-items: baseline; gap: 16px }
+.preview nav a { padding: 7px 0 }
+.preview span { color: #866333; font-size: 13px; font-weight: 400 }
+.preview section { scroll-margin-top: 28px; padding-bottom: 32px }
+.preview section + section { border-top: 1px solid #aa948673; padding-top: 30px }
+.preview h2 { font-size: 22px; font-weight: 600; letter-spacing: -.04em }
+.preview ul { margin: 14px 0 0; padding-left: 33px; list-style: none }
+.preview li { margin-bottom: 12px; white-space: pre-wrap }
+.preview li:last-child { margin-bottom: 0 }
+@media(max-width: 800px) {
+  .page { padding-top: 25px; font-size: 14px }
+  .page header { flex-direction: column; align-items: flex-start; margin-bottom: 20px }
+  .page h1 { margin-top: 36px }
+  .export { text-align: left }
+  .preview { display: block; padding-top: 26px }
+  .preview nav { display: none }
+  .preview h2 { font-size: 19px; gap: 10px }
+  .preview ul { padding-left: 0 }
+}
