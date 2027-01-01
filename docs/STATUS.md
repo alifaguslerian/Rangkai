@@ -15,6 +15,8 @@ Dengan Node.js 22.18+, jalankan npm ci lalu npm run dev. Buka /demo tanpa konfig
 
 ## Udah jadi
 
+Workflow lokal sudah disiapkan di lima repo publik. Actions aktif dan keberadaan secret RAKITIN_PROJECT_KEY terverifikasi di kelimanya. GRAPH_SYNC_KEY sudah disimpan sebagai sensitive khusus production di Vercel. Kelima workflow lolos actionlint. Simulasi dari salinan dangkal kelima commit utama berhasil membuat snapshot dan mengirimnya ke server lokal dengan kunci per repo. Eksekusi di runner GitHub dan penerimaan di production masih menunggu push pemilik.
+
 Detail Project menyediakan login langsung untuk pengunjung. Pemilik melihat waktu penyimpanan snapshot dan tautan ke Graph serta Paket konteks. Di Next.js development localhost saja, pemilik bisa menghubungkan atau memperbarui repo yang terdaftar di .rakitin-projects.json. Daftar lokal ini diabaikan Git. API memeriksa origin HTTP, sesi, aksi dan origin Git. Pada pemeriksaan lokal kelima project teratas memiliki snapshot dan hook, termasuk dua clone baru di folder Rakitin-projects di luar repo. Sinkronisasi mengikuti folder yang terdaftar, bukan semua clone dari repo yang sama.
 
 Chrome dengan sesi sementara berhasil login dari Detail, membuka kanvas, melihat lima project di graph Home dan logout. Jalur sinkronisasi lokal berhasil mengirim ulang HEAD yang sama. Typecheck, build, 88 tes Vitest dan 22 tes Python lulus. Workflow push diuji dengan repo sementara dan simulasi upload. Belum ada eksekusi di GitHub Actions.
@@ -83,7 +85,7 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Setelah kode tersedia di GitHub dan kunci server dikonfigurasi, pasang workflow dan secret RAKITIN_PROJECT_KEY per repo publik tepercaya sesuai graph-sync/README.md. Hanya push ke branch default yang disinkronkan oleh template. Verifikasi run nyata di Actions. Belum ada workflow yang dipasang di repo tujuan.
+Pemilik push dashboard dulu, cek deployment production untuk SHA baru sudah Ready dan workflow berhasil, lalu push empat repo lainnya. Satu repo melarang commit oleh agent sehingga pemilik perlu commit file workflow di sana dulu. Verifikasi tiap run di Actions dan cocokkan snapshot di Detail Project.
 
 Uji README dari folder kosong dengan akun GitHub lain dan database khusus yang terpisah. Verifikasi penarikan langsung, login dan detail repo. Uji geser dan zoom di project terbesar saat sudah terhubung. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 

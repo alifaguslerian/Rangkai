@@ -138,6 +138,10 @@ Mulai Tahap 6D, pemilik meminta commit lokal dipisah per kelompok perubahan agar
 
 2027-01-01. Pemilik meminta proporsi Home mengikuti home.jpg agar graph tidak mendorong grafik batang dan lima project keluar dari layar laptop. Sesuaikan dengan tinggi ruang browser. Daftar lengkap, konten panjang dan layar HP tetap boleh digulir. Pemilihan graph tetap mengikuti D-060.
 
+### D-068 — Sinkronisasi saat push untuk lima repo publik
+
+2027-01-01. Pemilik menyetujui GitHub Actions di lima repo yang sekarang terhubung agar graph tetap diperbarui saat laptop mati. Setiap push ke branch utama mengirim snapshot commit terakhir. Tiap repo memakai kunci sendiri, sedangkan kunci induk ada di server dan konfigurasi lokal pemilik. Perubahan peringkat Home tidak memasang atau mencabut workflow. Pemilik tetap mengatur password dan melakukan push sendiri.
+
 ## Format keputusan baru
 
 ```

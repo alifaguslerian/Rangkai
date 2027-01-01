@@ -45,6 +45,10 @@ Perintah pertama di repo tujuan membuat `.github/workflows/rakitin.yml` tanpa me
 
 Tinjau workflow, lalu commit dan push sendiri. Cek hasil di Actions. Job mengambil kedua repo publik tanpa token, membuat snapshot tanpa kunci, lalu memakai kunci khusus repo saat upload. Kunci ini membatasi pengiriman ke nama repo tersebut. Orang yang dapat mengubah workflow bisa memakai kredensial repo, jadi batasi akses tulis. Workflow tidak aktif hanya dengan memasang hook lokal.
 
+Untuk pemasangan pertama, push dashboard dulu. Tunggu deployment production dengan GRAPH_SYNC_KEY berstatus Ready sebelum push repo lain. Workflow mencoba upload sampai lima kali selama deployment berlangsung. Kalau masih gagal, cek log langkah yang gagal lalu jalankan ulang lewat Actions → Sinkronkan graph Rakitin → Run workflow di branch utama. Setiap push menyinkronkan commit terakhir. Perubahan lima besar di Home tidak mengubah daftar repo yang menjalankan workflow.
+
+Kalau memakai salinan dashboard sendiri, sesuaikan RAKITIN_URL di workflow bawaan dengan domain HTTPS milikmu sebelum memasang secret. Untuk salinan dengan riwayat Git baru, sesuaikan juga TOOLS_SHA dengan commit yang memuat graph-sync di GitHub.
+
 ## Siapkan dokumen project
 
 Setelah menyiapkan `$python` dan `$sync` di atas, pindah ke repo Git tujuan dalam sesi PowerShell yang sama. Jalankan perintah berikut dari root atau subfolder repo.
