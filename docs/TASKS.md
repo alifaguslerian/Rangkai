@@ -90,9 +90,9 @@ Kerjain per bagian, tiap bagian ditunjukin ke pemilik:
 
 ## Tahap 7: Siap dipakai orang lain
 
-- [ ] README: apa ini, tangkapan layar, cara jalanin lokal, cara deploy, izin token.
-- [ ] Lisensi dipilih pemilik.
-- [ ] Data contoh buat nyoba tanpa token, ditandai jelas sebagai contoh.
-- [ ] Cek seluruh riwayat git dari token dan data pribadi.
+- [x] README: apa ini, tangkapan layar, cara jalanin lokal, cara deploy, izin token.
+- [x] Lisensi dipilih pemilik.
+- [x] Data contoh buat nyoba tanpa token, ditandai jelas sebagai contoh.
+- [x] Cek seluruh riwayat git dari token dan data pribadi.
 
 **Selesai kalau:** dari folder kosong dan akun GitHub lain, aplikasi jalan cuma dengan ngikutin README.

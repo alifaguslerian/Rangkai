@@ -2,8 +2,8 @@
 
 Di-update tiap selesai kerja. Tulis singkat, cukup buat AI atau orang baru langsung lanjut.
 
-**Terakhir diubah:** 2026-12-31
-**Tahap sekarang:** Tahap 6D selesai lokal, tunggu tinjauan pemilik.
+**Terakhir diubah:** 2027-01-01
+**Tahap sekarang:** Tahap 7 sudah diimplementasikan lokal. Uji langsung dengan akun GitHub kedua masih terbuka.
 
 ## Tentang project
 
@@ -11,9 +11,15 @@ Rakitin adalah dashboard GitHub pribadi yang menyimpan statistik view dan clone 
 
 ## Cara menjalankan
 
-Di folder project dengan Node.js 22.18+ dan konfigurasi lokal yang sudah siap, jalankan npm ci lalu npm run dev. Untuk server penerima graph lokal di port 3105, ikuti graph-sync/README.md.
+Dengan Node.js 22.18+, jalankan npm ci lalu npm run dev. Buka /demo tanpa konfigurasi. Untuk data asli ikuti README.md. Untuk penerima graph lokal di port 3105, ikuti graph-sync/README.md.
 
 ## Udah jadi
+
+Tahap 7 menambahkan lisensi MIT atas nama kontributor Rakitin, pemberitahuan lisensi font, panduan instalasi dan dua screenshot demo. Enam project fiktif tersedia di /demo. Data asli tetap di rute semula. Backup manual menolak folder di dalam repo Git, termasuk worktree. Audit di docs/AUDIT.md menemukan email langsung di metadata commit.
+
+Clone bersih tanpa .env di Windows dengan Node 26.10.0 lulus npm ci, typecheck, build, dev dan start. TypeScript gagal menemukan library di jalur sementara sandbox yang panjang pada percobaan awal. Clone di jalur sementara biasa berhasil. Tes standar clone lulus 78 dengan 7 tes bersyarat dilewati. Uji terpisah pada clone menjalankan SQL 001–005 di tabel sementara PostgreSQL dengan respons GitHub simulasi dan menolak perubahan akun. Suite lengkap di repo utama lulus 85 tes Vitest termasuk parity Graphify serta 21 tes Python.
+
+Chrome menguji Home, Detail, Graph dan Paket demo di 320, 390 dan 1440 px tanpa luapan horizontal atau permintaan API pemilik. Filter, slider, salin dan unduh berhasil. Pencarian bukaRute dan tombol dampak diuji di dev 390 px. Pengunjung menerima 404 pada graph, paket dan dua API graph asli.
 
 Tahap 6D menguji tiga audit kecil di commit c940673. Keenam jawaban lulus, total token mentah dengan Graphify naik 7,87%. Penghematan belum terbukti. Uji paket konteks terpisah lulus. Lihat bagian Hasil ukur token dan docs/UJI-TOKEN.md.
 
@@ -67,14 +73,13 @@ Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --ve
 
 ## Langkah berikutnya
 
-Tunggu persetujuan pemilik sebelum membahas Tahap 7. Uji geser dan zoom di project terbesar saat sudah terhubung. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
+Uji README dari folder kosong dengan akun GitHub lain dan database khusus yang terpisah. Verifikasi penarikan langsung, login dan detail repo. Uji geser dan zoom di project terbesar saat sudah terhubung. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
 Pemilik perlu menetapkan sandi lewat npm run password, restart server lokal dan memasang OWNER_PASSWORD_HASH sebagai secret production sebelum rilis. Login ditutup ketika hash belum ada.
 
 ## Perlu ditanyain ke pemilik
 
 - D-022 masih terbuka untuk repo kolaborasi. Belum ikut penarikan 2A.
-- Lisensi (tahap 7)
 - Usulan dan detail di `DECISIONS.md` yang belum dikonfirmasi, sesuai tahapnya
 
 ## Keputusan kecil yang diambil agent
