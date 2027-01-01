@@ -1,6 +1,6 @@
 .wrap, .empty {
   position: relative;
-  height: 240px;
+  height: var(--chart-height, 240px);
   color: #595146;
 }
 .empty { display: grid; place-items: center; font-size: 14px; }
@@ -12,8 +12,8 @@
 }
 .plot {
   display: flex;
-  height: calc(100% - 84px);
-  margin: 32px 0 52px;
+  height: calc(100% - 32px - var(--chart-bottom, 52px));
+  margin: 32px 0 var(--chart-bottom, 52px);
   border-bottom: 1px solid #aa9486;
   padding: 0 5px;
 }

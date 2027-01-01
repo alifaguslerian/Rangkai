@@ -186,6 +186,85 @@
   .top a { display: grid; grid-template-rows: auto 1fr auto }
   .identity strong { font-size: 14px }
 }
+/* Fit the overview to the usable desktop height. Longer content can still scroll. */
+@media (min-width: 801px) {
+  .page {
+    min-height: calc(100svh - var(--banner-height, 0px));
+    padding: clamp(12px, 3.6svh - 10px, 48px) 0 8px;
+    font-size: clamp(13px, min(1.04vw, 2svh), 16px);
+  }
+  .avatar { width: clamp(40px, 5svh, 60px) }
+  .hero {
+    flex: 1 0 auto;
+    padding: clamp(12px, 5svh - 18px, 56px) 0 clamp(8px, 3svh - 10px, 32px);
+  }
+  .mapped { gap: clamp(12px, 8svh - 60px, 48px); justify-content: space-evenly }
+  .views { font-size: clamp(54px, min(6.4vw, 9svh), 112px) }
+  .clones { font-size: clamp(30px, min(3.2vw, 4.6svh), 56px); margin-top: clamp(8px, 1.7svh, 24px) }
+  .stats p { font-size: clamp(14px, min(1.25vw, 2.1svh), 20px); margin-top: .3em }
+  .mapped .observation {
+    --dial: clamp(68px, min(7vw, 10svh), 112px);
+    align-items: flex-start;
+    min-height: clamp(116px, 12svh, 132px);
+  }
+  .mapped .compass svg { width: var(--dial) }
+  .mapped .note { left: calc(var(--dial) + 16px); top: 54px; font-size: clamp(11px, 1.25svh, 14px) }
+  .mapped .note::after { width: 28%; top: 8% }
+  .graph { top: calc(-5svh - 48px); bottom: -9svh; left: 24%; width: 66% }
+  .chart {
+    --chart-height: clamp(128px, 21svh, 270px);
+    --chart-bottom: 38px;
+    padding-top: 12px;
+    margin-inline: -3vw;
+  }
+  .chart h2 { right: 3vw; top: -6px; font-size: 13px }
+  .top { margin-top: clamp(6px, 3svh - 14px, 28px); gap: 2.5vw }
+  .top a { display: grid; grid-template-rows: auto 1fr auto }
+  .top i { margin-bottom: clamp(4px, 1svh, 12px); width: 9px; height: 9px }
+  .identity { line-height: 1.3 }
+  .identity strong { font-size: clamp(14px, min(1.18vw, 2.1svh), 19px) }
+  .counts { margin-top: clamp(5px, 1.3svh, 16px); font-size: clamp(18px, min(1.7vw, 2.6svh), 28px); line-height: 1.25 }
+  .page .identity small, .counts small { font-size: clamp(12px, 1.6svh, 14px) }
+  .toggle { margin: 8px auto 0; padding: 3px 10px; font-size: 13px }
+  .footer { padding-top: 12px }
+  .page:has(.toggle[aria-expanded=false]) .footer {
+    margin-top: -33px;
+    height: 33px;
+    padding: 0;
+    pointer-events: none;
+  }
+  .footer a { pointer-events: auto }
+}
+@media (min-width: 801px) and (max-height: 940px) {
+  .mapped .observation { min-height: 96px }
+  .mapped .note { top: 47px; padding: .35em .85em; line-height: 1.2 }
+  .mapped .compass div { font-size: 13px }
+  .mapInfo { font-size: 12px }
+  .filters button { padding-block: 3px }
+  .graph { top: -60px }
+  .chart { padding-top: 4px }
+  .chart h2 { top: -12px }
+  .toggle { margin-top: 3px }
+}
+@media (min-width: 801px) and (max-height: 680px) {
+  .page { padding-block: 10px 4px }
+  .hero { padding-block: 8px 4px }
+  .mapped { gap: 8px }
+  .clones { margin-top: 7px }
+  .top { margin-top: 4px }
+  .counts { margin-top: 4px }
+}
+@media (min-width: 801px) and (max-height: 800px) {
+  /* Leave room for the extra graph legend or the owner's missing-project list. */
+  .page:has(.mapInfo) .mapped .stats {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: baseline;
+    column-gap: 2vw;
+    max-width: 36%;
+  }
+  .page:has(.mapInfo) .mapped .clones { grid-area: 1/2; margin: 0 }
+}
 @media (max-width: 800px) {
   .page { width: 90% }
   .profile { max-width: none }
