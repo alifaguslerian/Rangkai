@@ -13,8 +13,12 @@ test.skipIf(!process.env.RAKITIN_TEST_URL)('aturan simpan dan visibilitas Postgr
   try {
     await db.query('BEGIN')
     await db.query('SET LOCAL search_path TO pg_temp')
-    const schema = await readFile(new URL('../database/001-traffic.sql', import.meta.url), 'utf8')
-    await db.query(schema.replaceAll('CREATE TABLE IF NOT EXISTS', 'CREATE TEMP TABLE'))
+    // Ikuti urutan instalasi README, tetap di dalam transaksi uji.
+    for (const file of ['001-traffic', '002-owner', '003-colors', '004-graphs', '005-positions']) {
+      const schema = await readFile(new URL('../database/' + file + '.sql', import.meta.url), 'utf8')
+      await db.query(schema.replace(/^(BEGIN|COMMIT);\r?$/gm, '')
+        .replaceAll('CREATE TABLE IF NOT EXISTS', 'CREATE TEMP TABLE'))
+    }
     // Collector mengelola transaksi per metrik. Gunakan savepoint di dalam tes.
     const commands = new Map([['BEGIN', 'SAVEPOINT step'], ['COMMIT', 'RELEASE SAVEPOINT step'],
       ['ROLLBACK', 'ROLLBACK TO SAVEPOINT step']])
@@ -25,8 +29,9 @@ test.skipIf(!process.env.RAKITIN_TEST_URL)('aturan simpan dan visibilitas Postgr
     let repos = [repo(1)]
     let count = 5
     const day = new Date().toISOString().slice(0, 10)
+    let account = 10
     vi.stubGlobal('fetch', async (url: string) => {
-      if (url.endsWith('/user')) return Response.json({ id: 10 })
+      if (url.endsWith('/user')) return Response.json({ id: account })
       if (url.includes('/user/repos?')) return Response.json(repos)
       if (url.includes('/r2/')) return new Response(null, { status: 403 })
       const kind = url.includes('/views?') ? 'views' : 'clones'
@@ -40,6 +45,10 @@ test.skipIf(!process.env.RAKITIN_TEST_URL)('aturan simpan dan visibilitas Postgr
     expect(await run()).toEqual({ repos: 1, failed: 0 })
     expect(await readCollectionState(db)).toMatchObject({ retry: false, warn: false })
     expect(await totals()).toEqual({ n: 28, total: 10, uniques: 8 })
+    account = 20
+    await expect(run()).rejects.toThrow('Database terhubung ke pemilik lain')
+    expect(await publicRepoIds(db)).toEqual(['1'])
+    account = 10
     count = 2
     repos.push(repo(2), repo(3))
     expect(await run()).toEqual({ repos: 3, failed: 2 })
