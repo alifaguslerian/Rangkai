@@ -55,13 +55,13 @@ function Compass({ data }: { data: HomeData }) {
   </div>
 }
 
-function Projects({ projects }: { projects: Project[] }) {
+function Projects({ projects, demo }: { projects: Project[], demo: boolean }) {
   const [expanded, setExpanded] = useState(false)
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<'views' | 'clones' | 'name'>('views')
   const filtered = projects.filter(p => p.name.toLowerCase().includes(query.trim().toLowerCase()))
     .sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name, 'id') : b[sort] - a[sort])
-  const href = (p: Project) => '/project/' + encodeURIComponent(p.name)
+  const href = (p: Project) => (demo ? '/demo' : '') + '/project/' + encodeURIComponent(p.name)
   const language = (p: Project) => [p.language || '—', p.private ? 'privat' : ''].filter(Boolean).join(', ')
   if (!projects.length) return <p className={s.empty}>Belum ada project untuk ditampilkan.</p>
   return <section aria-label="Project">
@@ -101,7 +101,7 @@ function Projects({ projects }: { projects: Project[] }) {
   </section>
 }
 
-export default function Home({ data, owner, source }: { data: HomeData, owner: boolean, source: string }) {
+export default function Home({ data, owner, source, demo = false }: { demo?: boolean, data: HomeData, owner: boolean, source: string }) {
   const [range, setRange] = useState(0)
   const { projects, days, name, login, bio, last, graph, missingGraphs } = data
   const mapped = !!graph?.nodes.length
@@ -110,7 +110,8 @@ export default function Home({ data, owner, source }: { data: HomeData, owner: b
   return <main className={s.page}>
     <header className={s.header}>
       <div className={s.profile}>
-        <Account initial={initial} owner={owner} retry={data.retry} />
+        {demo ? <span className={s.avatar} style={{display: 'grid', placeItems: 'center'}}>{initial}</span> :
+          <Account initial={initial} owner={owner} retry={data.retry} />}
         <div><h1>{name || login || 'Rakitin'}</h1>{bio && <p>{bio}</p>}</div>
       </div>
       <div className={s.filters}>
@@ -129,7 +130,7 @@ export default function Home({ data, owner, source }: { data: HomeData, owner: b
         <div className={s.clones}>{last ? <Count value={sum('clones')} /> : '—'}</div>
         <p>clone</p>
       </div>
-      {mapped && <HomeGraph graph={graph} owner={owner} />}
+      {mapped && <HomeGraph graph={graph} owner={owner || demo} demo={demo} />}
       <div className={s.observation}>
         <Compass data={data} />
         <p className={s.note}>Catatan:<br/>{days.length ? <>{data.active} project aktif<br/>minggu ini</> : 'Belum ada data'}</p>
@@ -145,7 +146,7 @@ export default function Home({ data, owner, source }: { data: HomeData, owner: b
       <h2>{chartIsWeekly(days, range) ? 'View per minggu' : 'View per hari'}</h2>
       <Chart key={range} days={days} projects={projects} range={range} />
     </section>
-    <Projects projects={projects} />
+    <Projects projects={projects} demo={demo} />
     <footer className={s.footer}><span>Rakitin</span>{source && <a href={source}>GitHub ↗</a>}</footer>
   </main>
 }

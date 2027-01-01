@@ -6,7 +6,7 @@ const date = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta',
 })
 
-export function useTimeline(name: string) {
+export function useTimeline(name: string, demo?: GraphHistory[]) {
   const [snapshot, setSnapshot] = useState<GraphHistory>()
   const [message, setMessage] = useState('Memuat graph…')
   const [pending, setPending] = useState<string>()
@@ -15,6 +15,11 @@ export function useTimeline(name: string) {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   function load(sha?: string, tidy = false) {
+    if (demo) {
+      setMessage('')
+      setSnapshot(demo.find(frame => frame.data.sha === sha) ?? demo.at(-1))
+      return
+    }
     active.current?.abort()
     clearTimeout(timer.current)
     const controller = new AbortController()
@@ -61,8 +66,8 @@ export function useTimeline(name: string) {
       clearTimeout(timer.current)
       window.removeEventListener('pageshow', restore)
     }
-  }, [name])
-  return { snapshot, load, message, pending, tidying }
+  }, [name, demo])
+  return { demo: !!demo, snapshot, load, message, pending, tidying }
 }
 
 export type TimelineState = ReturnType<typeof useTimeline>
@@ -121,7 +126,7 @@ export default function Timeline({ state, changes }: { state: TimelineState, cha
           </details> : last ? 'Snapshot pertama' : 'Baru satu snapshot')}
       </div>
       {index < last ? <button aria-label="Kembali ke terbaru ↗" onClick={() => jump(last)}><span>Kembali ke </span>terbaru ↗</button> :
-        <button disabled={!!pending || !data.nodes.length} onClick={tidy}>Rapikan posisi</button>}
+        !state.demo && <button disabled={!!pending || !data.nodes.length} onClick={tidy}>Rapikan posisi</button>}
     </div>
     <div className="scrubber">
       <button aria-label="Snapshot sebelumnya" disabled={!index || tidying} onClick={() => jump(index - 1)}>←</button>

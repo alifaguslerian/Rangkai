@@ -17,7 +17,8 @@ function Lines({ graph }: { graph: HomeGraph }) {
     <path key={color} stroke={color} fill="none" strokeWidth=".95" opacity=".56" d={segments.join('')} />)
 }
 
-function MapView({ graph, owner }: { graph: HomeGraph, owner: boolean }) {
+function MapView({ graph, owner, demo }: { demo?: boolean, graph: HomeGraph, owner: boolean }) {
+  const first = graph.nodes.findIndex(node => !!node.project)
   const [tip, setTip] = useState<{ text: string, x: number, y: number, below: boolean } | null>(null)
   function show(el: Element, text: string) {
     const box = el.getBoundingClientRect()
@@ -39,8 +40,8 @@ function MapView({ graph, owner }: { graph: HomeGraph, owner: boolean }) {
         const dot = <circle key={i} cx={x} cy={y} r={r} fill={color} />
         if (!owner || !project) return dot
         const text = project + ' · ' + label
-        return <a key={i} href={'/graph/' + encodeURIComponent(project)} aria-label={text}
-          tabIndex={i === 0 ? 0 : -1} onKeyDown={e => move(e, i)}
+        return <a key={i} href={(demo ? '/demo' : '') + '/graph/' + encodeURIComponent(project)} aria-label={text}
+          tabIndex={i === first ? 0 : -1} onKeyDown={e => move(e, i - first)}
           onFocus={e => show(e.currentTarget, text)} onBlur={() => setTip(null)}
           onMouseEnter={e => show(e.currentTarget, text)} onMouseLeave={() => setTip(null)}>
           <circle cx={x} cy={y} r={Math.max(9, r + 3)} fill="transparent" />

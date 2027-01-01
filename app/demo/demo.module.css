@@ -1,0 +1,21 @@
+.demo {
+  --banner-height: 36px;
+}
+
+.banner {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  font-size: 13px;
+  line-height: var(--banner-height);
+}
+
+.banner a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.demo :global(.graphPage) {
+  height: calc(100dvh - var(--banner-height));
+}

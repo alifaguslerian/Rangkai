@@ -8,18 +8,19 @@ import { affected } from './impact'
 import ImpactPanel from './ImpactPanel'
 import type { GraphNode } from './types'
 import type { MapView, Tip } from './renderer'
+import type { GraphHistory } from './history-data'
 import './explorer.css'
 
-function Back({ name }: { name: string }) {
+function Back({ name, demo }: { name: string, demo?: boolean }) {
   return (
-    <a className="back" href={'/project/' + encodeURIComponent(name)}>
+    <a className="back" href={(demo ? '/demo' : '') + '/project/' + encodeURIComponent(name)}>
       <b>←</b>Kembali ke detail project
     </a>
   )
 }
 
-export default function Explorer({ name }: { name: string }) {
-  const state = useTimeline(name)
+export default function Explorer({ name, demo }: { name: string, demo?: GraphHistory[] }) {
+  const state = useTimeline(name, demo)
   const { snapshot, message } = state
   return (
     <div className="graphPage">
@@ -28,7 +29,7 @@ export default function Explorer({ name }: { name: string }) {
       ) : (
         <>
           <header>
-            <Back name={name} />
+            <Back name={name} demo={state.demo} />
           </header>
           <main className="message" role="status">
             {message || 'Memuat graph…'}
@@ -59,7 +60,7 @@ function Tag({ group }: { group: Group }) {
 
 function Workspace({ state, name }: { state: TimelineState; name: string }) {
   const { data, points, previous } = state.snapshot!
-  const storage = 'graph-names:' + data.repo.toLowerCase()
+  const storage = (state.demo ? 'demo:' : '') + 'graph-names:' + data.repo.toLowerCase()
   const [aliases, setAliases] = useState<Record<string, string>>(() => {
     try {
       return JSON.parse(localStorage.getItem(storage) || '{}') ?? {}
@@ -156,7 +157,7 @@ function Workspace({ state, name }: { state: TimelineState; name: string }) {
     <>
       <header>
         <div>
-          <Back name={name} />
+          <Back name={name} demo={state.demo} />
           <div className="title">
             <h1>{name}</h1>
             <span>
@@ -254,7 +255,7 @@ function Workspace({ state, name }: { state: TimelineState; name: string }) {
             </div>
             <h2>{node.label}</h2>
             <Location node={node} />
-            {path && (
+            {!state.demo && path && (
               <a
                 href={
                   'https://github.com/' +
