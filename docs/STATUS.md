@@ -15,6 +15,8 @@ Dengan Node.js 22.18+, jalankan npm ci lalu npm run dev. Buka /demo tanpa konfig
 
 ## Udah jadi
 
+Home menyesuaikan ukuran statistik, graph, grafik batang dan lima project dengan tinggi layar desktop. Chrome lokal pada Home publik dan demo tanpa daftar terbuka muat satu layar di sembilan ukuran desktop termasuk 1280×600, 1382×637 dan 1920×876. Di 320 dan 390 px tetap bisa digulir vertikal. Filter dan buka-tutup daftar berfungsi. Typecheck, build, 85 tes Vitest dan 21 tes Python lulus. Screenshot demo README diperbarui tanpa data akun asli.
+
 Penataan folder setelah Tahap 7 memisahkan rute, fitur, komponen bersama dan server di src/. Migrasi SQL tetap di database/. Perintah npm memakai scripts/. Tes TypeScript mengikuti fitur di tests/ dan tes Python ada di graph-sync/tests/. Lihat struktur di docs/ARCHITECTURE.md. Folder web/ lokal yang kosong sudah dibersihkan. Path di catatan pengukuran lama tetap merujuk commit yang diuji. Karena ID Graphify bergantung pada path, riwayat di titik pemindahan bisa menunjukkan node lama hilang dan node baru muncul.
 
 Typecheck, 85 tes Vitest termasuk parity CLI, dan 21 tes Python lulus. Instalasi bersih, build produksi dan pemeriksaan Chrome pada 320, 390 dan 1440 px lulus. Perintah collect, backup dan restore diuji tanpa kredensial sampai validasi input. Kalau cache Next.js lama masih merujuk app/ di root, jalankan npx next typegen sebelum npm run check.

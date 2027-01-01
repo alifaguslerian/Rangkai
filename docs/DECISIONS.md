@@ -134,6 +134,10 @@ Mulai Tahap 6D, pemilik meminta commit lokal dipisah per kelompok perubahan agar
 
 2027-01-01. Pemilik memilih MIT agar orang lain mudah memakai, memodifikasi dan membagikan salinan Rakitin dengan menyertakan pemberitahuan hak cipta dan lisensi. Komponen pihak ketiga tetap mengikuti lisensinya masing-masing.
 
+### D-067 — Ringkasan Home satu layar di desktop
+
+2027-01-01. Pemilik meminta proporsi Home mengikuti home.jpg agar graph tidak mendorong grafik batang dan lima project keluar dari layar laptop. Sesuaikan dengan tinggi ruang browser. Daftar lengkap, konten panjang dan layar HP tetap boleh digulir. Pemilihan graph tetap mengikuti D-060.
+
 ## Format keputusan baru
 
 ```
