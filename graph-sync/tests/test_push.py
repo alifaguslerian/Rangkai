@@ -38,7 +38,9 @@ class PushTest(unittest.TestCase):
             git(project, "fetch", "--depth", "1", str(source), sha)
             key = push.project_key("test" * 8, "Sample/Repo")
             self.assertNotEqual(key, push.project_key("test" * 8, "sample/other"))
-            with patch.object(Path, "cwd", return_value=base), patch.dict(os.environ, {
+            # Restoring os.environ in place on Windows drops empty Git config values.
+            with patch.object(Path, "cwd", return_value=base), patch.object(os, "environ", {
+                **os.environ,
                 "GITHUB_SHA": sha, "GITHUB_REPOSITORY": "sample/repo",
                 "RAKITIN_URL": "https://example.org",
             }):
