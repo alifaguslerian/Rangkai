@@ -1,10 +1,25 @@
-import { createHash } from 'node:crypto'
+import { createHash, createHmac } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import pg from 'pg'
 import { expect, test, vi } from 'vitest'
 import { authorize } from '../../src/server/sync-auth.ts'
 import { parsePart, receive } from '../../src/server/database/graph.ts'
+
+test('kunci Actions dibatasi untuk graph satu repo, termasuk saat kapitalisasi berubah', () => {
+  const key = 'k'.repeat(32)
+  const token = createHmac('sha256', key).update('rakitin:graph:v1:sample/one').digest('hex')
+  const req = (repo: string) => new Request('https://example.org', {
+    headers: { authorization: 'Bearer ' + token, 'x-repository': repo },
+  })
+  try {
+    vi.stubEnv('GRAPH_SYNC_KEY', key)
+    vi.stubEnv('BACKUP_SYNC_KEY', 'b'.repeat(32))
+    expect(authorize(req('Sample/One'), 'graph')).toBe(0)
+    expect(authorize(req('sample/two'), 'graph')).toBe(401)
+    expect(authorize(req('sample/one'), 'backup')).toBe(401)
+  } finally { vi.unstubAllEnvs() }
+})
 
 test('akses graph dan backup terpisah dan tidak bisa memakai kunci cron', () => {
   const request = new Request('http://localhost', {headers:{ authorization:'Bearer ' + 'a'.repeat(32) }})

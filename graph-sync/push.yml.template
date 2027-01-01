@@ -1,0 +1,34 @@
+name: Sinkronkan graph Rakitin
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  graph:
+    if: github.ref_name == github.event.repository.default_branch && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Ambil alat dan commit publik tanpa token
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q tools
+          git -C tools fetch --depth 1 "https://github.com/__TOOLS_REPO__.git" __TOOLS_SHA__
+          git -C tools checkout -q --detach __TOOLS_SHA__
+          git init -q project
+          git -C project remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git -C project fetch --depth 1 origin "$GITHUB_SHA"
+          python3 -m venv venv
+          venv/bin/python -m pip install -r tools/graph-sync/requirements.txt
+      - name: Susun snapshot tanpa kunci
+        run: venv/bin/python tools/graph-sync/push.py build
+      - name: Kirim snapshot ke Rakitin
+        env:
+          RAKITIN_PROJECT_KEY: ${{ secrets.RAKITIN_PROJECT_KEY }}
+          RAKITIN_URL: __SITE__
+        run: venv/bin/python tools/graph-sync/push.py upload
