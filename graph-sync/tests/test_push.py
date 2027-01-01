@@ -29,7 +29,12 @@ class PushTest(unittest.TestCase):
                     push.prepare(source, "https://example.org")
                 workflow = (source / ".github/workflows/rakitin.yml").read_text()
                 self.assertIn(sha, workflow)
-                self.assertIn("https://github.com/sample/repo.git", workflow)
+                self.assertIn("TOOLS_REPO: sample/repo", workflow)
+                self.assertIn('https://github.com/$TOOLS_REPO.git', workflow)
+                self.assertIn('github.event.repository.default_branch', workflow)
+                self.assertIn('!github.event.deleted', workflow)
+                self.assertIn('for delay in', workflow)
+                self.assertEqual(workflow.count('secrets.RAKITIN_PROJECT_KEY'), 1)
                 self.assertNotIn("GRAPH_SYNC_KEY", workflow)
                 self.assertNotIn("__SITE__", workflow)
             project = base / "project"
