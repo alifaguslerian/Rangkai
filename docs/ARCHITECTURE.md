@@ -31,27 +31,28 @@ Dokumen ini ngunci bagian, batas, dan stack Rakitin yang disetujui pemilik di Ta
 
 ```
 Rakitin/
-├─ AGENTS.md
-├─ README.md            # dibikin di tahap 7
-├─ .env.example
-├─ .gitignore
-├─ docs/
-│  ├─ PRD.md
-│  ├─ ARCHITECTURE.md
-│  ├─ DATA.md
-│  ├─ UI.md
-│  ├─ TASKS.md
-│  ├─ DECISIONS.md
-│  ├─ STATUS.md
-│  └─ desain/home.jpg
-├─ app/                 # halaman dan API Next.js App Router
-├─ collector/
-├─ graph-sync/
-├─ database/            # struktur tabel
-└─ tests/
+├─ src/
+│  ├─ app/              # rute halaman, layout, CSS global dan API Next.js
+│  ├─ components/       # komponen yang dipakai lintas fitur
+│  ├─ features/         # tampilan, gaya dan logika masing-masing fitur
+│  │  ├─ context/
+│  │  ├─ demo/
+│  │  ├─ graph/
+│  │  ├─ home/
+│  │  └─ project/
+│  └─ server/           # sesi pemilik, autentikasi sync dan tautan repo
+│     ├─ collector/     # penarikan traffic dan penjadwalan
+│     └─ database/      # akses publik, penerimaan graph dan backup
+├─ database/            # migrasi SQL menurut nomor urut
+├─ scripts/             # perintah terminal untuk collect, backup, restore dan sandi
+├─ graph-sync/          # CLI dan hook Python di laptop
+│  └─ tests/            # tes Python
+├─ tests/               # tes web dan server, dikelompokkan per fitur
+├─ public/              # aset statis dan lisensi pihak ketiga
+└─ docs/                # spesifikasi, keputusan, status dan referensi desain
 ```
 
-Folder kode boleh disesuaiin sama stack yang dipilih, asal batas keempat bagian tetap jelas.
+Untuk menambah halaman, daftarkan rutenya di `src/app` dan simpan komponen khusus halaman itu di `src/features`. Pindahkan komponen ke `src/components` setelah lebih dari satu fitur memakainya. Kode yang membaca rahasia atau membuka koneksi database hanya boleh berjalan di server atau CLI. Konfigurasi Next.js, npm, TypeScript, Vercel dan `.env` tetap di akar repo.
 
 ## Kenapa graph dibikin di laptop
 

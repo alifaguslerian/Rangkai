@@ -15,6 +15,10 @@ Dengan Node.js 22.18+, jalankan npm ci lalu npm run dev. Buka /demo tanpa konfig
 
 ## Udah jadi
 
+Penataan folder setelah Tahap 7 memisahkan rute, fitur, komponen bersama dan server di src/. Migrasi SQL tetap di database/. Perintah npm memakai scripts/. Tes TypeScript mengikuti fitur di tests/ dan tes Python ada di graph-sync/tests/. Lihat struktur di docs/ARCHITECTURE.md. Folder web/ lokal yang kosong sudah dibersihkan. Path di catatan pengukuran lama tetap merujuk commit yang diuji. Karena ID Graphify bergantung pada path, riwayat di titik pemindahan bisa menunjukkan node lama hilang dan node baru muncul.
+
+Typecheck, 85 tes Vitest termasuk parity CLI, dan 21 tes Python lulus. Instalasi bersih, build produksi dan pemeriksaan Chrome pada 320, 390 dan 1440 px lulus. Perintah collect, backup dan restore diuji tanpa kredensial sampai validasi input. Kalau cache Next.js lama masih merujuk app/ di root, jalankan npx next typegen sebelum npm run check.
+
 Tahap 7 menambahkan lisensi MIT atas nama kontributor Rakitin, pemberitahuan lisensi font, panduan instalasi dan dua screenshot demo. Enam project fiktif tersedia di /demo. Data asli tetap di rute semula. Backup manual menolak folder di dalam repo Git, termasuk worktree. Audit di docs/AUDIT.md menemukan email langsung di metadata commit.
 
 Clone bersih tanpa .env di Windows dengan Node 26.10.0 lulus npm ci, typecheck, build, dev dan start. TypeScript gagal menemukan library di jalur sementara sandbox yang panjang pada percobaan awal. Clone di jalur sementara biasa berhasil. Tes standar clone lulus 78 dengan 7 tes bersyarat dilewati. Uji terpisah pada clone menjalankan SQL 001–005 di tabel sementara PostgreSQL dengan respons GitHub simulasi dan menolak perubahan akun. Suite lengkap di repo utama lulus 85 tes Vitest termasuk parity Graphify serta 21 tes Python.
@@ -98,7 +102,7 @@ Node 22.18+ dengan dukungan TypeScript bawaan, tanpa transpiler tambahan. Skema 
 
 Restore membaca RESTORE_DATABASE_URL terpisah dan hanya menerima database kosong. Batas JSON 256 MiB berlaku saat export dan import. Mode --verify-only membatalkan transaksi setelah verifikasi.
 
-Next.js App Router di app/ dari root repo. CRON_SECRET acak tersimpan di .env lokal yang diabaikan Git. Kunci transaksi terpisah dari transaksi per metrik.
+Next.js App Router sekarang di src/app/. CRON_SECRET acak tersimpan di .env lokal yang diabaikan Git. Kunci transaksi terpisah dari transaksi per metrik.
 
 ## Ditemukan, belum dikerjain
 
