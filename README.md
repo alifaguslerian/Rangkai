@@ -79,7 +79,9 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
 ## Peta kode dan backup
 
-Graph lengkap, dampak perubahan, riwayat dan paket konteks tersedia setelah login dan sinkronisasi. Pengunjung hanya melihat pratinjau graph tanpa label di Home. Laptop memerlukan Python 3.11+ untuk [memasang graph-sync dan menghubungkan project](graph-sync/README.md). Tinjau isi dokumen project sebelum dikirim sebagai bagian snapshot.
+Di Detail Project, pilih **Masuk untuk buka graph** dengan sandi pemilik. Setelah login, pilih **Buka graph** atau **Paket konteks**. Pengunjung hanya melihat bentuk graph di Home. Gabungan memakai lima project dengan view terbanyak sepanjang waktu. Project tanpa snapshot dilewati. Peringkat berubah otomatis saat data diperbarui.
+
+Laptop memerlukan Python 3.11+ untuk [memasang graph-sync dan mendaftarkan folder lokal](graph-sync/README.md#tombol-di-detail-project). Di server pengembangan lokal, pemilik bisa memilih **Hubungkan Graphify** sekali lalu **Perbarui graph** jika perlu. Hook Git mengantrekan commit baru. Untuk push dari perangkat lain, siapkan [GitHub Actions per repo](graph-sync/README.md#push-dari-perangkat-lain). Tinjau isi dokumen project sebelum dikirim sebagai bagian snapshot.
 
 - Isi `GRAPH_SYNC_KEY` dan `BACKUP_SYNC_KEY` dengan dua kunci berbeda, masing-masing minimal 32 karakter, di laptop dan server.
 - Di laptop, arahkan `RAKITIN_URL` ke domain HTTPS instalasi sendiri. Untuk server lokal, contoh memakai `http://127.0.0.1:3105` setelah `npm run build` lalu `npm run start -- -H 127.0.0.1 -p 3105`.

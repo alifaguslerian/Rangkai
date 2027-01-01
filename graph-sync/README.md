@@ -11,6 +11,40 @@ $sync = (Resolve-Path graph-sync\rakitin.py).Path
 
 Di macOS atau Linux gunakan path absolut ke `.venv/bin/python` dan `graph-sync/rakitin.py`.
 
+## Tombol di Detail Project
+
+Setelah menyiapkan Python di atas, ikuti konfigurasi database dan kunci pada bagian Hubungkan dan sinkronkan project. Di laptop, buat file lokal `.rakitin-projects.json` di akar Rakitin. Contoh dua folder tepercaya di Windows berikut memakai garis miring biasa.
+
+```json
+{
+  "akun/contoh": "C:/Projects/contoh",
+  "akun/contoh-lain": "C:/Projects/contoh-lain"
+}
+```
+
+Isi hanya dengan folder Git yang kamu percaya. Jangan commit atau unggah file ini. Rakitin memeriksa nama lengkap terhadap origin GitHub. Folder harus menunjuk akar repo. Saat menambahkan repo, pertahankan pasangan lain yang sudah ada. Cukup muat ulang Detail setelah mengedit daftar.
+
+Jalankan `npm run dev` dari Rakitin. Buka localhost, klik project dan masuk sebagai pemilik. **Hubungkan Graphify** mengirim snapshot HEAD dan memasang hook setelah konfirmasi. **Perbarui graph** memproses antrean dan HEAD. Kedua aksi tersedia pada server development localhost. Deployment Vercel tidak menjalankan program di laptop. Waktu terakhir disimpan berasal dari database. Mengirim ulang SHA yang sama tidak membuat snapshot baru.
+
+Untuk memakai satu server selama pengembangan, samakan `RAKITIN_URL` di .env dengan server Next.js lokal, misalnya `http://127.0.0.1:3000`. Kalau memakai port 3105 di contoh, jalankan penerimanya juga. Saat server mati, hook menyimpan antrean sampai pemicu berikutnya. Untuk pengiriman ke deployment HTTPS, deploy kode yang sama dan isi kunci server lebih dulu.
+
+## Push dari perangkat lain
+
+Opsional untuk repo publik dengan pengelola tepercaya. Workflow berjalan saat push ke branch default dan mengirim snapshot commit ujung push. Hook lokal tetap menangani commit individual. Hanya pasang setelah Rakitin beserta commit alat yang dipakai sudah tersedia publik dan server HTTPS sudah dikonfigurasi.
+
+Di PowerShell dari Rakitin, siapkan `$python` seperti di atas, lalu ganti contoh folder dan domain dengan milikmu.
+
+```powershell
+$push = (Resolve-Path graph-sync/push.py).Path
+Set-Location "C:/Projects/contoh"
+& $python $push prepare https://dashboard.example.org
+& $python $push key
+```
+
+Perintah pertama di repo tujuan membuat `.github/workflows/rakitin.yml` tanpa menimpa file lama. Cek domain dan commit alat yang dipatok di sana. Perintah kedua di Windows menyalin kunci khusus repo ke clipboard. Tempel sebagai **RAKITIN_PROJECT_KEY** di GitHub → Settings → Secrets and variables → Actions → New repository secret, lalu bersihkan clipboard dan riwayatnya. Di macOS/Linux perintah key memakai GitHub CLI yang sudah login untuk menyimpan secret langsung. Jangan masukkan kunci master ke repo tujuan. Jika master berubah, buat ulang semua kunci project.
+
+Tinjau workflow, lalu commit dan push sendiri. Cek hasil di Actions. Job mengambil kedua repo publik tanpa token, membuat snapshot tanpa kunci, lalu memakai kunci khusus repo saat upload. Kunci ini membatasi pengiriman ke nama repo tersebut. Orang yang dapat mengubah workflow bisa memakai kredensial repo, jadi batasi akses tulis. Workflow tidak aktif hanya dengan memasang hook lokal.
+
 ## Siapkan dokumen project
 
 Setelah menyiapkan `$python` dan `$sync` di atas, pindah ke repo Git tujuan dalam sesi PowerShell yang sama. Jalankan perintah berikut dari root atau subfolder repo.

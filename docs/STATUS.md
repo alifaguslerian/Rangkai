@@ -15,6 +15,10 @@ Dengan Node.js 22.18+, jalankan npm ci lalu npm run dev. Buka /demo tanpa konfig
 
 ## Udah jadi
 
+Detail Project menyediakan login langsung untuk pengunjung. Pemilik melihat waktu penyimpanan snapshot dan tautan ke Graph serta Paket konteks. Di Next.js development localhost saja, pemilik bisa menghubungkan atau memperbarui repo yang terdaftar di .rakitin-projects.json. Daftar lokal ini diabaikan Git. API memeriksa origin HTTP, sesi, aksi dan origin Git. Pada pemeriksaan lokal kelima project teratas memiliki snapshot dan hook, termasuk dua clone baru di folder Rakitin-projects di luar repo. Sinkronisasi mengikuti folder yang terdaftar, bukan semua clone dari repo yang sama.
+
+Chrome dengan sesi sementara berhasil login dari Detail, membuka kanvas, melihat lima project di graph Home dan logout. Jalur sinkronisasi lokal berhasil mengirim ulang HEAD yang sama. Typecheck, build, 88 tes Vitest dan 22 tes Python lulus. Workflow push diuji dengan repo sementara dan simulasi upload. Belum ada eksekusi di GitHub Actions.
+
 Home menyesuaikan ukuran statistik, graph, grafik batang dan lima project dengan tinggi layar desktop. Chrome lokal pada Home publik dan demo tanpa daftar terbuka muat satu layar di sembilan ukuran desktop termasuk 1280×600, 1382×637 dan 1920×876. Di 320 dan 390 px tetap bisa digulir vertikal. Filter dan buka-tutup daftar berfungsi. Typecheck, build, 85 tes Vitest dan 21 tes Python lulus. Screenshot demo README diperbarui tanpa data akun asli.
 
 Penataan folder setelah Tahap 7 memisahkan rute, fitur, komponen bersama dan server di src/. Migrasi SQL tetap di database/. Perintah npm memakai scripts/. Tes TypeScript mengikuti fitur di tests/ dan tes Python ada di graph-sync/tests/. Lihat struktur di docs/ARCHITECTURE.md. Folder web/ lokal yang kosong sudah dibersihkan. Path di catatan pengukuran lama tetap merujuk commit yang diuji. Karena ID Graphify bergantung pada path, riwayat di titik pemindahan bisa menunjukkan node lama hilang dan node baru muncul.
@@ -78,6 +82,8 @@ Build Next.js, TypeScript dan 16 tes lulus termasuk tes PostgreSQL dengan RAKITI
 Backup pertama di luar repo cocok dengan empat tabel sumber. Restore dengan --verify-only di database Neon terpisah cocok per baris. Uji duplikat gagal sesuai harapan dan rollback terverifikasi. Database uji tetap kosong. Panduan di DATA.md. Aturan pemilihan skill dan sub-agent ada di AGENTS.md.
 
 ## Langkah berikutnya
+
+Setelah kode tersedia di GitHub dan kunci server dikonfigurasi, pasang workflow dan secret RAKITIN_PROJECT_KEY per repo publik tepercaya sesuai graph-sync/README.md. Hanya push ke branch default yang disinkronkan oleh template. Verifikasi run nyata di Actions. Belum ada workflow yang dipasang di repo tujuan.
 
 Uji README dari folder kosong dengan akun GitHub lain dan database khusus yang terpisah. Verifikasi penarikan langsung, login dan detail repo. Uji geser dan zoom di project terbesar saat sudah terhubung. Hanya pemilik yang push ke GitHub. Push ke main memicu deployment production.
 
