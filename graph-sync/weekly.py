@@ -92,7 +92,7 @@ def backup(url: str, key: str, force: bool = False) -> Path | None:
         # Reuse the existing verified exporter. No secrets on the command line.
         project = Path(__file__).resolve().parents[1]
         result = subprocess.run(
-            ["node", "--env-file=.env", "database/backup-cli.ts", "backup"],
+            ["node", "--env-file=.env", "scripts/backup.ts", "backup"],
             cwd=project, capture_output=True, check=True, timeout=180, encoding="utf-8",
         )
         final = Path(result.stdout.strip().split("Backup terverifikasi: ")[-1])

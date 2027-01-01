@@ -11,9 +11,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "backup": "node --env-file-if-exists=.env database/backup-cli.ts backup",
-    "restore": "node --env-file-if-exists=.env database/backup-cli.ts restore",
-    "collect": "node --env-file-if-exists=.env collector/main.ts",
+    "backup": "node --env-file-if-exists=.env scripts/backup.ts backup",
+    "restore": "node --env-file-if-exists=.env scripts/backup.ts restore",
+    "collect": "node --env-file-if-exists=.env scripts/collect.ts",
     "check": "tsc --noEmit",
     "test": "vitest run"
   },
