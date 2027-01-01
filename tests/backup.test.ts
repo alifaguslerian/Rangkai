@@ -1,6 +1,30 @@
 import type { Client } from 'pg'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { checkBackupFolder } from '../database/backup-folder.ts'
 import { expect, test, vi } from 'vitest'
 import { decode, encode, restoreStats, validate } from '../database/backup.ts'
+
+test('backup menolak repo aplikasi, repo lain dan worktree', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'rakitin-backup-'))
+  try {
+    const root = join(base, 'app')
+    await mkdir(root)
+    await expect(checkBackupFolder(root, root)).rejects.toThrow('Rakitin')
+    for (const kind of ['repo', 'worktree']) {
+      const folder = join(base, kind, 'backups')
+      await mkdir(folder, { recursive: true })
+      await expect(checkBackupFolder(folder, root)).resolves.toBeTruthy()
+      const marker = join(base, kind, '.git')
+      if (kind === 'repo') await mkdir(marker)
+      else await writeFile(marker, 'gitdir: elsewhere')
+      await expect(checkBackupFolder(folder, root)).rejects.toThrow('repo Git')
+    }
+  } finally {
+    await rm(base, { recursive: true, force: true })
+  }
+})
 
 function sample() {
   return {

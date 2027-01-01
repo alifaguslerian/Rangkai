@@ -1,6 +1,7 @@
-import { mkdir, readFile, realpath, link, unlink, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, link, unlink, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
-import { isAbsolute, join, relative, sep } from 'node:path'
+import { join } from 'node:path'
+import { checkBackupFolder } from './backup-folder.ts'
 import { fileURLToPath } from 'node:url'
 import { randomUUID } from 'node:crypto'
 import pg from 'pg'
@@ -18,12 +19,9 @@ function connection(key: 'DATABASE_URL' | 'RESTORE_DATABASE_URL') {
 }
 
 async function save(db: pg.Client) {
-  const dir = join(homedir(), 'Documents', 'Rakitin', 'backups')
-  await mkdir(dir, { recursive: true, mode: 0o700 })
-  const root = await realpath(fileURLToPath(new URL('../', import.meta.url)))
-  const path = relative(root, await realpath(dir))
-  if (!isAbsolute(path) && path !== '..' && !path.startsWith('..' + sep))
-    throw new BackupError('Folder backup harus di luar repo.')
+  const folder = join(homedir(), 'Documents', 'Rakitin', 'backups')
+  await mkdir(folder, { recursive: true, mode: 0o700 })
+  const dir = await checkBackupFolder(folder, fileURLToPath(new URL('../', import.meta.url)))
   const archive = await exportStats(db)
   const bytes = await encode(archive)
   const file = join(dir, 'rakitin-' + archive.createdAt.replace(/[:.]/g, '-') + '.json.gz')

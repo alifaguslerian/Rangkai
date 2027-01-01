@@ -14,6 +14,8 @@
 *.sqlite3-*
 /data/
 /exports/
+backup.json
+rakitin-*.json.gz
 
 # Hasil Graphify, bisa berisi struktur repo private
 graphify-out/
