@@ -27,7 +27,9 @@ async function signIn(request: Request) {
   if (typeof body?.password !== 'string' || !body.password || body.password.length > 256)
     return reply(400, 'Periksa kata sandi.')
   const result = await login(body.password)
-  if (result === 'unavailable') return reply(503, 'Login pemilik belum dikonfigurasi.')
+  if (result === 'unavailable') return reply(503, process.env.NODE_ENV === 'development'
+    ? 'Di terminal Rakitin, jalankan npm run password. Setelah itu mulai ulang npm run dev.'
+    : 'Login pemilik belum dikonfigurasi.')
   if (result === 'limited') return reply(429, 'Terlalu banyak percobaan. Coba lagi dalam 5 menit.')
   if (result !== 'ok') return reply(401, 'Kata sandi salah.')
   return reply(200, 'Berhasil masuk.')

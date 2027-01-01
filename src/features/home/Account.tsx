@@ -6,8 +6,8 @@ import s from './Home.module.css'
 
 type Action = 'login' | 'logout' | 'collect' | 'retry' | 'backup'
 
-export default function Account({ initial, owner, retry }: {
-  initial: string, owner: boolean, retry: boolean
+export default function Account({ initial, owner, retry, graphLogin = false }: {
+  initial: string, owner: boolean, retry: boolean, graphLogin?: boolean
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const attempted = useRef(false)
@@ -59,11 +59,11 @@ export default function Account({ initial, owner, retry }: {
     }
   }, [owner, retry])
 
-  const label = owner ? 'Menu pemilik' : 'Masuk sebagai pemilik'
+  const label = graphLogin ? 'Masuk untuk buka graph' : owner ? 'Menu pemilik' : 'Masuk sebagai pemilik'
   const status = busy ? (busy === 'collect' || busy === 'retry' ? 'Menarik data…' : 'Memproses…') : notice
   return <>
-    <button className={s.avatar} aria-label={label} title={label} aria-haspopup="dialog"
-      onClick={() => { setNotice(''); dialog.current?.showModal() }}>{initial}</button>
+    <button className={graphLogin ? undefined : s.avatar} aria-label={label} title={label} aria-haspopup="dialog"
+      onClick={() => { setNotice(''); dialog.current?.showModal() }}>{graphLogin ? label + ' ↗' : initial}</button>
     {owner && status && <span className={s.accountStatus} role="status">{status}</span>}
     <dialog ref={dialog} aria-label={label} className={s.dialog}
       onClose={() => { dialog.current?.querySelector('form')?.reset(); setNotice('') }}

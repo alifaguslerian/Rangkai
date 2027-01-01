@@ -1,5 +1,6 @@
 # Rahasia: jangan pernah masuk git
 .env
+/.rakitin-projects.json
 .env.*
 !.env.example
 *.pem

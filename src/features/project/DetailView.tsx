@@ -1,4 +1,6 @@
 import Chart from '../../components/Chart'
+import Account from '../home/Account'
+import GraphControls, { type GraphStatus } from './GraphControls'
 import type { Day } from '../home/types'
 import type { ProjectInfo } from './github'
 import { detectStack, type StackItem } from './stack'
@@ -60,7 +62,9 @@ function Folders({ folders, base }: { folders: string[], base: string }) {
   </section>
 }
 
-export default function DetailView({ project, info, owner, source, demo = false }: {
+export default function DetailView({ project, info, owner, source, demo = false, graphStatus, updated }: {
+  graphStatus?: GraphStatus
+  updated?: string | null
   project: { name: string, fullName: string, color: string, description: string | null, views: Day[], clones: Day[] }
   info?: ProjectInfo
   owner: boolean
@@ -74,15 +78,16 @@ export default function DetailView({ project, info, owner, source, demo = false 
   const commit = info?.committedAt && new Date(info.committedAt)
   return <main className={s.page}>
     <header><a href={prefix || '/'}>←　Kembali ke Home</a>
-      {(owner || demo) && <nav>
+      {owner || demo ? <nav>
         <a href={prefix + '/graph/' + encodeURIComponent(name)}>Buka graph　↗</a>
         <a href={prefix + '/context/' + encodeURIComponent(name)}>Paket konteks　↗</a>
-      </nav>}
+      </nav> : <Account graphLogin initial="" owner={false} retry={false} />}
     </header>
     <section className={s.identity}>
       <div><h1><i style={{backgroundColor: color}}/>{name}</h1>
         {description && <p>{description}</p>}
         {!demo && <a href={url}>GitHub ↗</a>}
+        {owner && graphStatus && <GraphControls name={name} status={graphStatus} updated={updated ?? null} />}
       </div>
       <aside>Commit terakhir<br/>{commit ? <a href={demo ? undefined : url + '/commit/' + info.sha}>
         {commit.toLocaleDateString('id-ID', {day:'numeric', month:'short',year:'numeric',timeZone:'Asia/Jakarta'})}<br/>
