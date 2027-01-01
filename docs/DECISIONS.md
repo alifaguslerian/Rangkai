@@ -130,6 +130,10 @@ Pada 31 Desember 2026 pemilik memilih B dan mengizinkan tabel graph_positions un
 
 Mulai Tahap 6D, pemilik meminta commit lokal dipisah per kelompok perubahan agar tiap tujuan bisa ditinjau sendiri. Berlaku juga untuk pekerjaan berikutnya. Push tetap dilakukan pemilik sesuai D-047.
 
+### D-066 — Lisensi MIT
+
+2027-01-01. Pemilik memilih MIT agar orang lain mudah memakai, memodifikasi dan membagikan salinan Rakitin dengan menyertakan pemberitahuan hak cipta dan lisensi. Komponen pihak ketiga tetap mengikuti lisensinya masing-masing.
+
 ## Format keputusan baru
 
 ```
