@@ -28,7 +28,7 @@ class HookTests(unittest.TestCase):
         self.script.write_text(f"""
 from pathlib import Path
 import sys
-sys.path.insert(0, {str(Path(__file__).resolve().parent)!r})
+sys.path.insert(0, {str(Path(__file__).resolve().parents[1])!r})
 import hooks
 if sys.argv[1:] == ['hook']:
     hooks.launch(Path.cwd(), Path(__file__))

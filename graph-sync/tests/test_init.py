@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from snapshot import documents
 
-SCRIPT = Path(__file__).resolve().with_name("rakitin.py")
+SCRIPT = Path(__file__).resolve().parents[1] / "rakitin.py"
 
 
 class InitTests(unittest.TestCase):

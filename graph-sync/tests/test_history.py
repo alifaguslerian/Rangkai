@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from hooks import queue_dir
 import rakitin
-from test_hooks import git
+from .test_hooks import git
 
 
 class HistoryTests(unittest.TestCase):

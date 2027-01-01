@@ -12,7 +12,7 @@ from unittest.mock import patch
 from hooks import queue_dir, install
 from rakitin import SCRIPT, origin, sync
 from snapshot import snapshot
-from test_hooks import git
+from .test_hooks import git
 
 
 class SyncTests(unittest.TestCase):
